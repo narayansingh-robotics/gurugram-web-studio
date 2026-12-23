@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="description" content="Gurugram Web Studio by Narayan Singh — websites for local shops and businesses in Gurugram. Menu, photos, location and WhatsApp in one link. Starting at ₹5,000.">
+<meta name="description" content="Gurugram Web Studio by Narayan Singh — customised websites for local shops and businesses in Gurugram, made around your colours, photos, menu and services. Starting at ₹5,000.">
 <link rel="icon" href="data:,">
 <title>Gurugram Web Studio — Websites for local businesses</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -191,6 +191,21 @@ section{padding:96px 0}
   .inc-side{position:static}
 }
 @media(max-width:560px){.inc-list{grid-template-columns:1fr}}
+
+/* made your way — customisation */
+.custom{background:var(--paper);padding-top:8px}
+.custom-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+.custom-side{position:sticky;top:120px}
+.custom-side .sec-head{margin-bottom:0}
+.custom-list{display:grid;grid-template-columns:1fr 1fr;column-gap:36px;border-bottom:1px solid var(--line)}
+.custom-item{padding:24px 4px;border-top:1px solid var(--line)}
+.custom-item .n{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--accent);font-size:.8rem;letter-spacing:.1em}
+.custom-item h3{font-size:1.18rem;font-weight:750;margin:9px 0 6px}
+.custom-item p{color:var(--ink2);font-size:.94rem}
+.custom-note{grid-column:1/-1;padding:20px 4px 4px;color:var(--ink2);font-size:.97rem}
+.custom-note strong{color:var(--ink)}
+@media(max-width:960px){.custom-layout{grid-template-columns:1fr;gap:36px}.custom-side{position:static}}
+@media(max-width:560px){.custom-list{grid-template-columns:1fr}}
 
 /* sample websites */
 .sample-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
@@ -422,7 +437,7 @@ footer{background:var(--dark);color:#b3a48d;border-top:1px solid #2b241b;padding
     <div>
       <p class="hero-eyebrow"><i aria-hidden="true"></i>Websites for local businesses · Gurugram</p>
       <h1>Your shop, open on every phone in <em>Gurugram.</em></h1>
-      <p class="hero-sub">One simple link with your menu or services, photos, prices, location and a WhatsApp button — so customers who find you on Google can order, book and call you in one tap.</p>
+      <p class="hero-sub">One simple link with your menu or services, photos, prices, location and a WhatsApp button — so customers who find you on Google can order, book and call you in one tap. Every website is customised for your business — no two shops get the same website.</p>
       <div class="hero-cta">
         <a class="btn btn-accent" href="#packages">See packages <span class="arr" aria-hidden="true">→</span></a>
         <button class="btn btn-ghost" data-book="starter" type="button">Book my website</button>
@@ -643,12 +658,33 @@ footer{background:var(--dark);color:#b3a48d;border-top:1px solid #2b241b;padding
   </div>
 </section>
 
+<section class="custom" id="customised">
+  <div class="wrap custom-layout">
+    <div class="custom-side reveal">
+      <div class="sec-head">
+        <p class="sec-tag">Made your way</p>
+        <h2>Customised to <em>your business</em></h2>
+        <p>Every website is customised for your business — your colours, photos, menu or catalogue, services and contact details. No two shops get the same website.</p>
+      </div>
+    </div>
+    <div class="custom-list reveal" style="--d:.08s">
+      <div class="custom-item"><div class="n">01</div><h3>Your colours, logo &amp; photos</h3><p>Your shop&rsquo;s own look and pictures, not a fixed template.</p></div>
+      <div class="custom-item"><div class="n">02</div><h3>Menu, price list or catalogue</h3><p>Whatever you sell, shown the way your customers need to see it.</p></div>
+      <div class="custom-item"><div class="n">03</div><h3>WhatsApp order / enquiry</h3><p>Orders and enquiries that land straight on your WhatsApp.</p></div>
+      <div class="custom-item"><div class="n">04</div><h3>Booking or enquiry form</h3><p>Appointments, table bookings or enquiries — as your business needs.</p></div>
+      <div class="custom-item"><div class="n">05</div><h3>Maps, reviews &amp; hours</h3><p>Google Maps directions, your reviews and opening hours.</p></div>
+      <div class="custom-item"><div class="n">06</div><h3>UPI payment, if you need it</h3><p>Let customers pay you by UPI, where it fits your business.</p></div>
+      <p class="custom-note">Tell us what your business needs and we will customise the design and features for you. <strong>Extra features outside your package are quoted clearly before we start — no surprise charges.</strong></p>
+    </div>
+  </div>
+</section>
+
 <section class="pricing" id="packages">
   <div class="wrap">
     <div class="sec-head reveal">
       <p class="sec-tag">Packages</p>
       <h2>Simple, <em>honest pricing</em></h2>
-      <p>Founding prices for my first 3 clients in Gurugram, in exchange for honest feedback and a testimonial. Pay securely on this website by UPI — advance now, balance at launch.</p>
+      <p>Every package is customised for your business — your colours, photos, menu or catalogue, services and contact details. Founding prices for my first 3 clients in Gurugram, in exchange for honest feedback and a testimonial. Pay securely on this website by UPI — advance now, balance at launch.</p>
     </div>
     <div class="price-grid">
       <article class="plan reveal" data-tilt-sm>
@@ -725,6 +761,7 @@ footer{background:var(--dark);color:#b3a48d;border-top:1px solid #2b241b;padding
       <details><summary>What do I need to provide?</summary><p>Just your menu or service list with prices, a few good photos of your shop or work, your timings and your location. I will send you a simple checklist on WhatsApp — phone photos are fine.</p></details>
       <details><summary>How long will it take?</summary><p>Starter websites go live in 3 days, Business in 5–7 days and Growth in 7–10 days, counted from when you send your details.</p></details>
       <details><summary>Who owns the domain?</summary><p>You do. The domain (your website address) is registered in your own name at actual cost, about ₹800–₹1,500 per year. It is never held by me.</p></details>
+      <details><summary>Can I get changes according to my need?</summary><p>Yes. Every website is customised for your business — your colours, logo and photos, menu, price list or catalogue, services and contact details, plus features like WhatsApp ordering, a booking or enquiry form, Google Maps and reviews, or UPI payment if you need it. Tell us what your business needs and we will customise the design and features for you. Extra features outside your package will be quoted clearly before we start — no surprise charges.</p></details>
       <details><summary>What if I want changes?</summary><p>Two rounds of changes are included before launch. After that, small updates like prices, photos and offers are covered by the ₹499/month maintenance plan, or can be done one at a time.</p></details>
       <details><summary>Do you guarantee more sales?</summary><p>Honestly, no — nobody truthfully can. What your website does is make it easy for customers who already find you on Google or Instagram to see your menu and prices and reach you in one tap, instead of going to the next shop.</p></details>
     </div>
