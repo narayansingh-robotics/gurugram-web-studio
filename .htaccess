@@ -1,0 +1,3 @@
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.horizonmarketinsights\.com$ [NC]
+RewriteRule ^(.*)$ https://horizonmarketinsights.com/$1 [R=301,L]
