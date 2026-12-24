@@ -16,7 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Public+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<script src="assets/qrcode.min.js"></script>
+<link rel="preload" as="image" href="assets/cafe.webp" fetchpriority="high">
+<script src="assets/qrcode.min.js" defer></script>
 <style>
 :root{
   color-scheme:dark;
@@ -60,7 +61,7 @@ nav.scrolled .nav-in{background:rgba(20,16,12,.88);box-shadow:0 16px 40px rgba(2
 .logo-mark{width:34px;height:34px;border-radius:10px;background:var(--accent);display:grid;place-items:center;font-size:.82rem;font-weight:900;letter-spacing:.02em;flex:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
 .logo .logo-sub{display:block;font-family:"Public Sans";font-weight:500;font-size:.68rem;opacity:.78;letter-spacing:.09em;text-transform:uppercase;margin-top:2px}
 .nav-links{display:flex;gap:4px;align-items:center;font-weight:600;font-size:.94rem}
-.nav-links a{text-decoration:none;padding:10px 13px;border-radius:999px;transition:background .15s}
+.nav-links a{text-decoration:none;padding:10px 13px;border-radius:999px;transition:background .15s;display:inline-flex;align-items:center;min-height:44px}
 .nav-links a:hover{background:rgba(255,255,255,.12)}
 .nav-links .btn{min-height:44px;padding:10px 20px;margin-left:8px}
 @media(max-width:780px){
@@ -148,13 +149,13 @@ section{padding:96px 0}
 .sec-head h2{font-size:clamp(2.2rem,4.6vw,3.5rem);font-weight:850;font-stretch:116%}
 .sec-head h2 em{font-style:italic;color:var(--accent);font-stretch:100%}
 .sec-head p{margin-top:16px;color:var(--ink2);font-size:1.1rem;max-width:58ch}
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.8,.3,1);transition-delay:var(--d,0s)}
+.reveal{opacity:.9;transform:translateY(8px);transition:opacity .3s ease,transform .3s cubic-bezier(.22,.8,.3,1);transition-delay:min(var(--d,0s),.06s)}
 .reveal.in{opacity:1;transform:none}
 @media(max-width:640px){section{padding:64px 0}.sec-head{margin-bottom:34px}}
 
 /* who — editorial mosaic */
 .who-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
-.who-card{display:block;position:relative;border-radius:var(--radius);overflow:hidden;min-height:300px;color:#fff;background:var(--dark2);text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transform-style:preserve-3d;will-change:transform;box-shadow:0 14px 34px rgba(0,0,0,.4);transition:opacity .7s ease,transform .35s ease-out}
+.who-card{display:block;position:relative;border-radius:var(--radius);overflow:hidden;min-height:300px;color:#fff;background:var(--dark2);text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transform-style:preserve-3d;will-change:transform;box-shadow:0 14px 34px rgba(0,0,0,.4);transition:opacity .35s ease,transform .35s ease-out}
 .who-card:focus-visible{outline:3px solid var(--accent-bright);outline-offset:3px}
 .who-card:nth-child(1){grid-column:span 7}
 .who-card:nth-child(2){grid-column:span 5}
@@ -289,9 +290,9 @@ section{padding:96px 0}
 .sample-filter:not(.active):hover{color:var(--ink)}
 .sample-filter.active{background:#c2410c;border-color:#c2410c;color:#fff}
 .sample-filter.active .count{background:rgba(255,255,255,.24);color:#fff}
-.sample-filter-status{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;color:var(--ink2);font-size:.98rem;margin-bottom:22px}
+.sample-filter-status{scroll-margin-top:104px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;color:var(--ink2);font-size:.98rem;margin-bottom:22px}
 .sample-filter-status strong{color:var(--ink)}
-.sample-show-all{background:none;border:0;padding:6px 2px;color:var(--accent);font-weight:800;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.sample-show-all{background:none;border:0;padding:6px 2px;min-height:44px;display:inline-flex;align-items:center;color:var(--accent);font-weight:800;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .sample-card[hidden]{display:none}
 .sample-empty{background:var(--card);border:1px dashed var(--line);border-radius:26px;padding:46px 30px;text-align:center}
 .sample-empty h3{font-size:clamp(1.5rem,3vw,2rem);font-weight:850}
@@ -340,7 +341,7 @@ section{padding:96px 0}
 /* pricing */
 .pricing{background:linear-gradient(180deg,var(--paper2),var(--paper));position:relative}
 .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch;perspective:1400px}
-.plan{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px 28px;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(0,0,0,.35);transform-style:preserve-3d;will-change:transform;transition:opacity .7s ease,transform .35s ease-out,box-shadow .25s ease}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px 28px;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(0,0,0,.35);transform-style:preserve-3d;will-change:transform;transition:opacity .35s ease,transform .35s ease-out,box-shadow .25s ease}
 .plan.featured{background:linear-gradient(165deg,#3a2510,#1c130b 62%);color:#fff;border-color:#6b4423;box-shadow:0 34px 70px rgba(0,0,0,.5);transform:scale(1.025)}
 .plan.featured .for{color:#d8cbb6}
 .plan.featured ul{color:#e9dfcd}
@@ -413,7 +414,7 @@ footer{background:var(--dark);color:#b3a48d;border-top:1px solid #2b241b;padding
 .foot{display:flex;flex-wrap:wrap;gap:20px 44px;justify-content:space-between;align-items:flex-start}
 .foot-brand{display:flex;gap:12px;align-items:center;color:#fff;font-family:"Archivo";font-weight:800}
 .foot-sub{margin-top:8px;color:#b3a48d;font-family:"Public Sans";font-weight:400;font-size:.9rem}
-.foot a{color:#eadfcb;text-decoration:none;padding:6px 0;display:inline-block}
+.foot a{color:#eadfcb;text-decoration:none;padding:6px 0;display:inline-flex;align-items:center;min-height:44px}
 .foot a:hover{color:#fff;text-decoration:underline}
 .terms{margin-top:26px;padding-top:22px;border-top:1px solid #2b241b;max-width:82ch;line-height:1.65}
 
@@ -664,7 +665,49 @@ html[data-theme="light"] .who-dialog{box-shadow:0 44px 100px rgba(90,60,20,.35)}
 @media(prefers-reduced-motion:reduce){
   .sidebar,.sidebar.open,.sidebar-scrim,.sidebar-scrim.open{transition:none}
 }
+
+/* ---------- phone performance + nav state guarantee ---------- */
+@media(max-width:900px){
+  .nav-in{background:rgba(20,16,12,.92);backdrop-filter:none;-webkit-backdrop-filter:none}
+  nav.scrolled .nav-in{background:rgba(20,16,12,.96)}
+  .btn-ghost,.hero-eyebrow,.who-num,.sample-live,.who-overlay,.who-close,.who-dialog-num,.sidebar-scrim{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .sidebar-scrim{background:rgba(12,8,5,.72)}
+  .hero-bg,.phone,.chip,.who-card,.plan{will-change:auto}
+  .menu-btn,.theme-toggle{min-height:44px;min-width:44px}
+  .nav-links .btn{min-height:44px}
+  .logo{min-height:44px}
+}
+/* The highlighted menu item always matches the page actually shown
+   (body[data-page]), in the top bar and the sidebar alike. */
+body[data-page="home"] .nav-links a[data-nav="home"],
+body[data-page="about"] .nav-links a[data-nav="about"],
+body[data-page="samples"] .nav-links a[data-nav="samples"],
+body[data-page="packages"] .nav-links a[data-nav="packages"],
+body[data-page="qa"] .nav-links a[data-nav="qa"]{background:rgba(255,255,255,.16);color:#fff}
+body[data-page="home"] .nav-links a.active:not([data-nav="home"]),
+body[data-page="about"] .nav-links a.active:not([data-nav="about"]),
+body[data-page="samples"] .nav-links a.active:not([data-nav="samples"]),
+body[data-page="packages"] .nav-links a.active:not([data-nav="packages"]),
+body[data-page="qa"] .nav-links a.active:not([data-nav="qa"]),
+body[data-page="book"] .nav-links a.active{background:transparent}
+body[data-page="home"] .sidebar-links a[data-nav="home"],
+body[data-page="about"] .sidebar-links a[data-nav="about"],
+body[data-page="samples"] .sidebar-links a[data-nav="samples"],
+body[data-page="packages"] .sidebar-links a[data-nav="packages"],
+body[data-page="qa"] .sidebar-links a[data-nav="qa"]{background:#3a2412}
+body[data-page="home"] .sidebar-links a[data-nav="home"] .s-name,
+body[data-page="about"] .sidebar-links a[data-nav="about"] .s-name,
+body[data-page="samples"] .sidebar-links a[data-nav="samples"] .s-name,
+body[data-page="packages"] .sidebar-links a[data-nav="packages"] .s-name,
+body[data-page="qa"] .sidebar-links a[data-nav="qa"] .s-name{color:#ffb38a}
+body[data-page="home"] .sidebar-links a.active:not([data-nav="home"]),
+body[data-page="about"] .sidebar-links a.active:not([data-nav="about"]),
+body[data-page="samples"] .sidebar-links a.active:not([data-nav="samples"]),
+body[data-page="packages"] .sidebar-links a.active:not([data-nav="packages"]),
+body[data-page="qa"] .sidebar-links a.active:not([data-nav="qa"]),
+body[data-page="book"] .sidebar-links a.active{background:transparent}
 </style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body data-page="home">
 <nav aria-label="Main" id="mainNav">
@@ -718,7 +761,7 @@ html[data-theme="light"] .who-dialog{box-shadow:0 44px 100px rgba(90,60,20,.35)}
 <header class="hero">
   
 
-  <div class="hero-bg" id="heroBg"><img src="assets/cafe.webp" alt="Customers inside a busy modern café in India" fetchpriority="high"></div>
+  <div class="hero-bg" id="heroBg"><img decoding="async" src="assets/cafe.webp" alt="Customers inside a busy modern café in India" fetchpriority="high"></div>
   <div class="hero-grain" aria-hidden="true"></div>
 
   <div class="wrap hero-in" id="top">
@@ -743,7 +786,7 @@ html[data-theme="light"] .who-dialog{box-shadow:0 44px 100px rgba(90,60,20,.35)}
           <div class="phone-screen">
             <div class="phone-notch"></div>
             <div class="phone-hero">
-              <img src="assets/bakery.jpg" alt="">
+              <img src="assets/bakery.jpg" alt="" loading="lazy" decoding="async">
               <div class="phone-hero-txt">
                 <small>Your business · Your city</small>
                 <strong>Your shop,<br>beautifully online</strong>
@@ -780,19 +823,19 @@ html[data-theme="light"] .who-dialog{box-shadow:0 44px 100px rgba(90,60,20,.35)}
       <p>If customers search for you on Google or Instagram but cannot see your menu, prices or timings — and cannot message you directly — this website fixes that. <strong>Tap your business type to see what your website includes.</strong></p>
     </div>
     <div class="who-grid">
-      <a class="who-card" data-tilt data-who="cafe" href="#samples" aria-haspopup="dialog" aria-label="Cafés and restaurants — see what your website includes"><img src="assets/cafe.webp" alt="Café counter with customers ordering" loading="lazy"><span class="who-num">01</span><span class="who-arrow" aria-hidden="true">↗</span><div class="who-txt"><h3>Cafés &amp; restaurants</h3><p>Menu with prices, photos, table booking and WhatsApp orders.</p><span class="who-cta">See what's included <span class="arr" aria-hidden="true">→</span></span></div></a>
-      <a class="who-card" data-tilt data-who="salon" href="#samples" aria-haspopup="dialog" aria-label="Salons — see what your website includes"><img src="assets/salon.jpg" alt="Stylist working with a client in a bright salon" loading="lazy"><span class="who-num">02</span><span class="who-arrow" aria-hidden="true">↗</span><div class="who-txt"><h3>Salons</h3><p>Services, price list, offers and appointment booking on WhatsApp.</p><span class="who-cta">See what's included <span class="arr" aria-hidden="true">→</span></span></div></a>
-      <a class="who-card" data-tilt data-who="boutique" href="#samples" aria-haspopup="dialog" aria-label="Boutiques — see what your website includes"><img src="assets/boutique.jpg" alt="Clothing racks inside a boutique" loading="lazy"><span class="who-num">03</span><span class="who-arrow" aria-hidden="true">↗</span><div class="who-txt"><h3>Boutiques</h3><p>New collections, photos and enquiries without a full online store.</p><span class="who-cta">See what's included <span class="arr" aria-hidden="true">→</span></span></div></a>
-      <a class="who-card" data-tilt data-who="bakery" href="#samples" aria-haspopup="dialog" aria-label="Bakeries — see what your website includes"><img src="assets/bakery.jpg" alt="Bakery display case with pastries and cakes" loading="lazy"><span class="who-num">04</span><span class="who-arrow" aria-hidden="true">↗</span><div class="who-txt"><h3>Bakeries</h3><p>Cake gallery, price list and custom cake orders on WhatsApp.</p><span class="who-cta">See what's included <span class="arr" aria-hidden="true">→</span></span></div></a>
-      <a class="who-card" data-tilt data-who="gym" href="#samples" aria-haspopup="dialog" aria-label="Gyms — see what your website includes"><img src="assets/gym.jpg" alt="Modern gym with strength training equipment" loading="lazy"><span class="who-num">05</span><span class="who-arrow" aria-hidden="true">↗</span><div class="who-txt"><h3>Gyms</h3><p>Membership plans, timings, trainer photos and trial bookings.</p><span class="who-cta">See what's included <span class="arr" aria-hidden="true">→</span></span></div></a>
-      <a class="who-card" data-tilt data-who="clinic" href="#samples" aria-haspopup="dialog" aria-label="Clinics — see what your website includes"><img src="assets/clinic.jpg" alt="Clean, modern clinic reception area" loading="lazy"><span class="who-num">06</span><span class="who-arrow" aria-hidden="true">↗</span><div class="who-txt"><h3>Clinics</h3><p>Treatments, doctor timings, location and appointment requests.</p><span class="who-cta">See what's included <span class="arr" aria-hidden="true">→</span></span></div></a>
+      <a class="who-card" data-tilt data-who="cafe" href="#samples" aria-haspopup="dialog" aria-label="Cafés and restaurants — see what your website includes"><img decoding="async" src="assets/cafe.webp" alt="Café counter with customers ordering" fetchpriority="low"><span class="who-num">01</span><span class="who-arrow" aria-hidden="true">↗</span><div class="who-txt"><h3>Cafés &amp; restaurants</h3><p>Menu with prices, photos, table booking and WhatsApp orders.</p><span class="who-cta">See what's included <span class="arr" aria-hidden="true">→</span></span></div></a>
+      <a class="who-card" data-tilt data-who="salon" href="#samples" aria-haspopup="dialog" aria-label="Salons — see what your website includes"><img decoding="async" src="assets/salon.jpg" alt="Stylist working with a client in a bright salon" fetchpriority="low"><span class="who-num">02</span><span class="who-arrow" aria-hidden="true">↗</span><div class="who-txt"><h3>Salons</h3><p>Services, price list, offers and appointment booking on WhatsApp.</p><span class="who-cta">See what's included <span class="arr" aria-hidden="true">→</span></span></div></a>
+      <a class="who-card" data-tilt data-who="boutique" href="#samples" aria-haspopup="dialog" aria-label="Boutiques — see what your website includes"><img decoding="async" src="assets/boutique.jpg" alt="Clothing racks inside a boutique" fetchpriority="low"><span class="who-num">03</span><span class="who-arrow" aria-hidden="true">↗</span><div class="who-txt"><h3>Boutiques</h3><p>New collections, photos and enquiries without a full online store.</p><span class="who-cta">See what's included <span class="arr" aria-hidden="true">→</span></span></div></a>
+      <a class="who-card" data-tilt data-who="bakery" href="#samples" aria-haspopup="dialog" aria-label="Bakeries — see what your website includes"><img decoding="async" src="assets/bakery.jpg" alt="Bakery display case with pastries and cakes" fetchpriority="low"><span class="who-num">04</span><span class="who-arrow" aria-hidden="true">↗</span><div class="who-txt"><h3>Bakeries</h3><p>Cake gallery, price list and custom cake orders on WhatsApp.</p><span class="who-cta">See what's included <span class="arr" aria-hidden="true">→</span></span></div></a>
+      <a class="who-card" data-tilt data-who="gym" href="#samples" aria-haspopup="dialog" aria-label="Gyms — see what your website includes"><img decoding="async" src="assets/gym.jpg" alt="Modern gym with strength training equipment" fetchpriority="low"><span class="who-num">05</span><span class="who-arrow" aria-hidden="true">↗</span><div class="who-txt"><h3>Gyms</h3><p>Membership plans, timings, trainer photos and trial bookings.</p><span class="who-cta">See what's included <span class="arr" aria-hidden="true">→</span></span></div></a>
+      <a class="who-card" data-tilt data-who="clinic" href="#samples" aria-haspopup="dialog" aria-label="Clinics — see what your website includes"><img decoding="async" src="assets/clinic.jpg" alt="Clean, modern clinic reception area" fetchpriority="low"><span class="who-num">06</span><span class="who-arrow" aria-hidden="true">↗</span><div class="who-txt"><h3>Clinics</h3><p>Treatments, doctor timings, location and appointment requests.</p><span class="who-cta">See what's included <span class="arr" aria-hidden="true">→</span></span></div></a>
     </div>
     <p class="who-more reveal">Also built for <strong>coaching institutes, PGs and hostels, car and bike service shops</strong> — and any local business that wants customers to reach it easily.</p>
   </div>
 </section>
 
 <section class="contact">
-  <div class="contact-bg"><img src="assets/gym.jpg" alt="" loading="lazy"></div>
+  <div class="contact-bg"><img decoding="async" src="assets/gym.jpg" alt="" loading="lazy"></div>
   <div class="wrap reveal">
     <h2>Ready to put your shop <em>online?</em></h2>
     <p>Book your package and pay the advance by UPI on the Book my website page, or message me first if you have questions. I reply personally.</p>
@@ -806,7 +849,7 @@ html[data-theme="light"] .who-dialog{box-shadow:0 44px 100px rgba(90,60,20,.35)}
 </div>
 <div class="page" data-page="about">
 <header class="page-head">
-  <div class="page-head-bg"><img src="assets/salon.jpg" alt=""></div>
+  <div class="page-head-bg"><img src="assets/salon.jpg" alt="" loading="lazy" decoding="async"></div>
   <div class="wrap page-head-in">
     <p class="sec-tag">About</p>
     <h1>A web studio built for <em>local businesses</em></h1>
@@ -822,7 +865,7 @@ html[data-theme="light"] .who-dialog{box-shadow:0 44px 100px rgba(90,60,20,.35)}
       <p>I design and build websites for local businesses — cafés, salons, bakeries, gyms and clinics. I started Horizon Web Studio to give shops like yours a proper online presence, designed around your menu, your photos and your customers — without agency prices.</p>
       <p>Behind me is a small team that helps with design, content and support, so your website is built properly and looked after after launch. You deal directly with me on WhatsApp; we handle the rest.</p>
       <div class="sig">
-        <div class="sig-photo"><img src="assets/narayan.jpg" alt="Narayan Singh, founder of Horizon Web Studio" width="400" height="400" loading="lazy"></div>
+        <div class="sig-photo"><img decoding="async" src="assets/narayan.jpg" alt="Narayan Singh, founder of Horizon Web Studio" width="400" height="400" loading="lazy"></div>
         <div>
           <strong>Narayan Singh</strong>
           <span>Founder, Horizon Web Studio</span>
@@ -899,7 +942,7 @@ html[data-theme="light"] .who-dialog{box-shadow:0 44px 100px rgba(90,60,20,.35)}
 </div>
 <div class="page" data-page="samples">
 <header class="page-head">
-  <div class="page-head-bg"><img src="assets/smash-hero.webp" alt=""></div>
+  <div class="page-head-bg"><img src="assets/smash-hero.webp" alt="" loading="lazy" decoding="async"></div>
   <div class="wrap page-head-in">
     <p class="sec-tag">Samples</p>
     <h1>See what your website <em>could look like</em></h1>
@@ -913,16 +956,16 @@ html[data-theme="light"] .who-dialog{box-shadow:0 44px 100px rgba(90,60,20,.35)}
     <div class="sample-filter-status"><span id="sampleFilterStatus" aria-live="polite"></span><button class="sample-show-all js-sample-show-all" id="sampleStatusShowAll" type="button" hidden>Show all samples</button></div>
     <!-- Adding a sample: copy a sample-card below and set its data-categories to
          one or more of: cafe salon boutique bakery gym clinic property
-         (space-separated, e.g. data-categories="cafe bakery"). The filter chips,
+         (space-separated, e.g. data-categories="cafe salon"). The filter chips,
          counts and the front-page pop-up buttons pick it up automatically.
          A brand-new business type also needs one line in SAMPLE_CATEGORIES
          in the script at the bottom of this file. -->
     <div class="sample-grid">
     <article class="sample-card reveal" data-categories="cafe">
       <div class="sample-media">
-        <img src="assets/smash-hero.webp" alt="SMASH sample website — a double smash burger with melting cheese, shot dark and cinematic" loading="lazy">
+        <img decoding="async" src="assets/smash-hero.webp" alt="SMASH sample website — a double smash burger with melting cheese, shot dark and cinematic" loading="lazy">
         <span class="sample-live"><i aria-hidden="true"></i>Live demo</span>
-        <div class="sample-inset" aria-hidden="true"><img src="assets/smash-cheese.webp" alt="" loading="lazy"></div>
+        <div class="sample-inset" aria-hidden="true"><img decoding="async" src="assets/smash-cheese.webp" alt="" loading="lazy"></div>
       </div>
       <div class="sample-body">
         <div class="sample-tags"><span class="t-concept">Sample concept</span><span class="t-cat">Restaurant / Café</span><span class="t-tier t-growth" title="Growth package level: cart, online ordering/booking flow and payment">Growth level · ₹20,000</span></div>
@@ -940,9 +983,9 @@ html[data-theme="light"] .who-dialog{box-shadow:0 44px 100px rgba(90,60,20,.35)}
     </article>
     <article class="sample-card reveal" style="--d:.08s" data-categories="cafe">
       <div class="sample-media">
-        <img src="assets/handi-house-hero.jpg" alt="THE HANDI HOUSE sample website — a steaming copper handi of biryani with whole spices, shot dark and cinematic" loading="lazy">
+        <img decoding="async" src="assets/handi-house-hero.jpg" alt="THE HANDI HOUSE sample website — a steaming copper handi of biryani with whole spices, shot dark and cinematic" loading="lazy">
         <span class="sample-live"><i aria-hidden="true"></i>Live demo</span>
-        <div class="sample-inset" aria-hidden="true"><img src="assets/handi-house-inset.jpg" alt="" loading="lazy"></div>
+        <div class="sample-inset" aria-hidden="true"><img decoding="async" src="assets/handi-house-inset.jpg" alt="" loading="lazy"></div>
       </div>
       <div class="sample-body">
         <div class="sample-tags"><span class="t-concept">Sample concept</span><span class="t-cat">Restaurant / Biryani</span><span class="t-tier t-growth" title="Growth package level: cart, online ordering/booking flow and payment">Growth level · ₹20,000</span></div>
@@ -958,11 +1001,11 @@ html[data-theme="light"] .who-dialog{box-shadow:0 44px 100px rgba(90,60,20,.35)}
         <p class="sample-note">Opens the live THE HANDI HOUSE demo in a new tab — scroll through the dishes on your phone and try the menu.</p>
       </div>
     </article>
-    <article class="sample-card sample-card-wide reveal" style="--d:.08s" data-categories="cafe bakery">
+    <article class="sample-card sample-card-wide reveal" style="--d:.08s" data-categories="cafe">
       <div class="sample-media">
-        <img src="assets/angara-hero.jpg" alt="ANGARA sample website — a wood-fired pizza baking beside open flames in a brick oven" loading="lazy">
+        <img decoding="async" src="assets/angara-hero.jpg" alt="ANGARA sample website — a wood-fired pizza baking beside open flames in a brick oven" loading="lazy">
         <span class="sample-live"><i aria-hidden="true"></i>Live demo</span>
-        <div class="sample-inset" aria-hidden="true"><img src="assets/angara-inset.jpg" alt="" loading="lazy"></div>
+        <div class="sample-inset" aria-hidden="true"><img decoding="async" src="assets/angara-inset.jpg" alt="" loading="lazy"></div>
       </div>
       <div class="sample-body">
         <div class="sample-tags"><span class="t-concept">Sample concept</span><span class="t-cat">Pizza / Café — QR Pickup</span><span class="t-tier t-growth" title="Growth package level: cart, online ordering/booking flow and payment">Growth level · ₹20,000</span></div>
@@ -981,9 +1024,9 @@ html[data-theme="light"] .who-dialog{box-shadow:0 44px 100px rgba(90,60,20,.35)}
     </article>
     <article class="sample-card reveal" style="--d:.16s" data-categories="boutique">
       <div class="sample-media">
-        <img src="assets/sole-district-hero.webp" alt="SOLE DISTRICT sample website — a black sneaker with lime and violet neon accents floating against a dark background" loading="lazy">
+        <img decoding="async" src="assets/sole-district-hero.webp" alt="SOLE DISTRICT sample website — a black sneaker with lime and violet neon accents floating against a dark background" loading="lazy">
         <span class="sample-live"><i aria-hidden="true"></i>Live demo</span>
-        <div class="sample-inset" aria-hidden="true"><img src="assets/sole-district-inset.webp" alt="" loading="lazy"></div>
+        <div class="sample-inset" aria-hidden="true"><img decoding="async" src="assets/sole-district-inset.webp" alt="" loading="lazy"></div>
       </div>
       <div class="sample-body">
         <div class="sample-tags"><span class="t-concept">Sample concept</span><span class="t-cat">Sneaker Store</span><span class="t-tier t-growth" title="Growth package level: cart, online ordering/booking flow and payment">Growth level · ₹20,000</span></div>
@@ -1001,9 +1044,9 @@ html[data-theme="light"] .who-dialog{box-shadow:0 44px 100px rgba(90,60,20,.35)}
     </article>
     <article class="sample-card reveal" style="--d:.08s" data-categories="boutique">
       <div class="sample-media">
-        <img src="assets/volta-hero.jpg" alt="VOLTA Electronics sample website — a flagship smartphone glowing with blue neon light against a dark background" loading="lazy">
+        <img decoding="async" src="assets/volta-hero.jpg" alt="VOLTA Electronics sample website — a flagship smartphone glowing with blue neon light against a dark background" loading="lazy">
         <span class="sample-live"><i aria-hidden="true"></i>Live demo</span>
-        <div class="sample-inset" aria-hidden="true"><img src="assets/volta-inset.jpg" alt="" loading="lazy"></div>
+        <div class="sample-inset" aria-hidden="true"><img decoding="async" src="assets/volta-inset.jpg" alt="" loading="lazy"></div>
       </div>
       <div class="sample-body">
         <div class="sample-tags"><span class="t-concept">Sample concept</span><span class="t-cat">Phone &amp; Electronics Store</span><span class="t-tier t-business" title="Business package level: catalogue/gallery plus enquiry or booking form to WhatsApp, no cart or payment">Business level · ₹15,000</span></div>
@@ -1021,9 +1064,9 @@ html[data-theme="light"] .who-dialog{box-shadow:0 44px 100px rgba(90,60,20,.35)}
     </article>
     <article class="sample-card reveal" style="--d:.16s" data-categories="salon">
       <div class="sample-media">
-        <img src="assets/razor-ritual-hero.jpg" alt="RAZOR &amp; RITUAL sample website — a black leather barber chair with gold detailing in a dark luxury salon" loading="lazy">
+        <img decoding="async" src="assets/razor-ritual-hero.jpg" alt="RAZOR &amp; RITUAL sample website — a black leather barber chair with gold detailing in a dark luxury salon" loading="lazy">
         <span class="sample-live"><i aria-hidden="true"></i>Live demo</span>
-        <div class="sample-inset" aria-hidden="true"><img src="assets/razor-ritual-inset.jpg" alt="" loading="lazy"></div>
+        <div class="sample-inset" aria-hidden="true"><img decoding="async" src="assets/razor-ritual-inset.jpg" alt="" loading="lazy"></div>
       </div>
       <div class="sample-body">
         <div class="sample-tags"><span class="t-concept">Sample concept</span><span class="t-cat">Men's Salon</span><span class="t-tier t-business" title="Business package level: catalogue/gallery plus enquiry or booking form to WhatsApp, no cart or payment">Business level · ₹15,000</span></div>
@@ -1041,9 +1084,9 @@ html[data-theme="light"] .who-dialog{box-shadow:0 44px 100px rgba(90,60,20,.35)}
     </article>
     <article class="sample-card reveal" style="--d:.08s" data-categories="salon">
       <div class="sample-media">
-        <img src="assets/aurelle-hero.jpg" alt="AURELLE Hair &amp; Beauty sample website — a cream and gold women's salon interior with styling chairs and tall mirrors" loading="lazy">
+        <img decoding="async" src="assets/aurelle-hero.jpg" alt="AURELLE Hair &amp; Beauty sample website — a cream and gold women's salon interior with styling chairs and tall mirrors" loading="lazy">
         <span class="sample-live"><i aria-hidden="true"></i>Live demo</span>
-        <div class="sample-inset" aria-hidden="true"><img src="assets/aurelle-inset.jpg" alt="" loading="lazy"></div>
+        <div class="sample-inset" aria-hidden="true"><img decoding="async" src="assets/aurelle-inset.jpg" alt="" loading="lazy"></div>
       </div>
       <div class="sample-body">
         <div class="sample-tags"><span class="t-concept">Sample concept</span><span class="t-cat">Women's Salon</span><span class="t-tier t-business" title="Business package level: catalogue/gallery plus enquiry or booking form to WhatsApp, no cart or payment">Business level · ₹15,000</span></div>
@@ -1061,9 +1104,9 @@ html[data-theme="light"] .who-dialog{box-shadow:0 44px 100px rgba(90,60,20,.35)}
     </article>
     <article class="sample-card reveal" style="--d:.16s" data-categories="gym">
       <div class="sample-media">
-        <img src="assets/forge-hero.jpg" alt="FORGE Strength Club sample website — a premium dark gym floor with a dumbbell wall, benches and squat racks" loading="lazy">
+        <img decoding="async" src="assets/forge-hero.jpg" alt="FORGE Strength Club sample website — a premium dark gym floor with a dumbbell wall, benches and squat racks" loading="lazy">
         <span class="sample-live"><i aria-hidden="true"></i>Live demo</span>
-        <div class="sample-inset" aria-hidden="true"><img src="assets/forge-inset.jpg" alt="" loading="lazy"></div>
+        <div class="sample-inset" aria-hidden="true"><img decoding="async" src="assets/forge-inset.jpg" alt="" loading="lazy"></div>
       </div>
       <div class="sample-body">
         <div class="sample-tags"><span class="t-concept">Sample concept</span><span class="t-cat">Gym / Strength Club</span><span class="t-tier t-business" title="Business package level: catalogue/gallery plus enquiry or booking form to WhatsApp, no cart or payment">Business level · ₹15,000</span></div>
@@ -1081,9 +1124,9 @@ html[data-theme="light"] .who-dialog{box-shadow:0 44px 100px rgba(90,60,20,.35)}
     </article>
     <article class="sample-card reveal" style="--d:.08s" data-categories="clinic">
       <div class="sample-media">
-        <img src="assets/ivory-arc-hero.jpg" alt="IVORY &amp; ARC Dental Studio sample website — a cream and bronze premium dental clinic lounge with arched walls and armchairs" loading="lazy">
+        <img decoding="async" src="assets/ivory-arc-hero.jpg" alt="IVORY &amp; ARC Dental Studio sample website — a cream and bronze premium dental clinic lounge with arched walls and armchairs" loading="lazy">
         <span class="sample-live"><i aria-hidden="true"></i>Live demo</span>
-        <div class="sample-inset" aria-hidden="true"><img src="assets/ivory-arc-inset.jpg" alt="" loading="lazy"></div>
+        <div class="sample-inset" aria-hidden="true"><img decoding="async" src="assets/ivory-arc-inset.jpg" alt="" loading="lazy"></div>
       </div>
       <div class="sample-body">
         <div class="sample-tags"><span class="t-concept">Sample concept</span><span class="t-cat">Dental Clinic</span><span class="t-tier t-business" title="Business package level: catalogue/gallery plus enquiry or booking form to WhatsApp, no cart or payment">Business level · ₹15,000</span></div>
@@ -1101,9 +1144,9 @@ html[data-theme="light"] .who-dialog{box-shadow:0 44px 100px rgba(90,60,20,.35)}
     </article>
     <article class="sample-card sample-card-wide reveal" style="--d:.08s" data-categories="property">
       <div class="sample-media">
-        <img src="assets/velmara-hero.jpg" alt="VELMARA Twin Residences sample website — two curved cream luxury towers over lawns and a reflective lake at golden hour" loading="lazy">
+        <img decoding="async" src="assets/velmara-hero.jpg" alt="VELMARA Twin Residences sample website — two curved cream luxury towers over lawns and a reflective lake at golden hour" loading="lazy">
         <span class="sample-live"><i aria-hidden="true"></i>Live demo</span>
-        <div class="sample-inset" aria-hidden="true"><img src="assets/velmara-inset.jpg" alt="" loading="lazy"></div>
+        <div class="sample-inset" aria-hidden="true"><img decoding="async" src="assets/velmara-inset.jpg" alt="" loading="lazy"></div>
       </div>
       <div class="sample-body">
         <div class="sample-tags"><span class="t-concept">Sample concept</span><span class="t-cat">Real Estate / Property Booking</span><span class="t-tier t-business" title="Business package level: catalogue/gallery plus enquiry or booking form to WhatsApp, no cart or payment">Business level · ₹15,000</span></div>
@@ -1137,7 +1180,7 @@ html[data-theme="light"] .who-dialog{box-shadow:0 44px 100px rgba(90,60,20,.35)}
 </div>
 <div class="page" data-page="packages">
 <header class="page-head">
-  <div class="page-head-bg"><img src="assets/bakery.jpg" alt=""></div>
+  <div class="page-head-bg"><img decoding="async" src="assets/bakery.jpg" alt="" loading="lazy"></div>
   <div class="wrap page-head-in">
     <p class="sec-tag">Packages</p>
     <h1>Simple, <em>honest pricing</em></h1>
@@ -1206,7 +1249,7 @@ html[data-theme="light"] .who-dialog{box-shadow:0 44px 100px rgba(90,60,20,.35)}
 </div>
 <div class="page" data-page="book">
 <header class="page-head">
-  <div class="page-head-bg"><img src="assets/cafe.webp" alt=""></div>
+  <div class="page-head-bg"><img src="assets/cafe.webp" alt="" loading="lazy" decoding="async"></div>
   <div class="wrap page-head-in">
     <p class="sec-tag">Book my website</p>
     <h1>Book your <em>website</em></h1>
@@ -1282,7 +1325,7 @@ html[data-theme="light"] .who-dialog{box-shadow:0 44px 100px rgba(90,60,20,.35)}
 </div>
 <div class="page" data-page="qa">
 <header class="page-head">
-  <div class="page-head-bg"><img src="assets/boutique.jpg" alt=""></div>
+  <div class="page-head-bg"><img src="assets/boutique.jpg" alt="" loading="lazy" decoding="async"></div>
   <div class="wrap page-head-in">
     <p class="sec-tag">Q&amp;A</p>
     <h1>Common <em>questions</em></h1>
@@ -1327,7 +1370,7 @@ html[data-theme="light"] .who-dialog{box-shadow:0 44px 100px rgba(90,60,20,.35)}
 <div class="who-overlay" id="whoOverlay" hidden>
   <div class="who-dialog" role="dialog" aria-modal="true" aria-labelledby="whoDialogTitle">
     <button class="who-close" id="whoClose" type="button" aria-label="Close">×</button>
-    <div class="who-dialog-media"><img id="whoDialogImg" src="assets/cafe.webp" alt=""><span class="who-dialog-num" id="whoDialogNum">01</span></div>
+    <div class="who-dialog-media"><img decoding="async" loading="lazy" id="whoDialogImg" src="assets/cafe.webp" alt=""><span class="who-dialog-num" id="whoDialogNum">01</span></div>
     <div class="who-dialog-body">
       <p class="sec-tag">For your business</p>
       <h2 id="whoDialogTitle">Cafés &amp; restaurants</h2>
@@ -1505,6 +1548,14 @@ function showPage(page){
     if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
   document.title = PAGE_TITLES[page] || PAGE_TITLES.home;
+  /* Anything already in view on the newly shown page appears at
+     once — never left faint waiting for a scroll. */
+  requestAnimationFrame(function(){
+    document.querySelectorAll('.page[data-page="' + page + '"] .reveal:not(.in)').forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 1.05 && r.bottom > 0) el.classList.add("in");
+    });
+  });
   if (page === "book" && typeof renderCheckout === "function") renderCheckout();
 }
 function setPageHash(page){
@@ -1549,15 +1600,20 @@ document.addEventListener("click", function(e){
 });
 /* Back / forward buttons and a pasted #page link still work. A hashchange
    caused by our own fallback above is ignored — the page already switched. */
-window.addEventListener("hashchange", function(){
+function syncFromHash(){
   var page = pageFromHash();
   if (page === "samples" && typeof setSampleFilter === "function") {
     setSampleFilter(sampleFilterFromHash() || "all", { updateHash: false });
   }
-  if (page === currentPage) return;
+  /* Always re-assert the page + menu highlight, even if we think we
+     are already there — a swallowed hash update must never leave
+     the previous page (e.g. Samples) highlighted on Q&A. */
+  var changed = page !== currentPage;
   showPage(page);
-  scrollTopNow();
-});
+  if (changed) scrollTopNow();
+}
+window.addEventListener("hashchange", syncFromHash);
+window.addEventListener("popstate", syncFromHash);
 
 function inr(n){ return "₹" + n.toLocaleString("en-IN"); }
 function amountDue(){ var p = PACKAGES[state.pkg]; return state.payType === "full" ? p.price : p.advance; }
@@ -1711,6 +1767,15 @@ function setSampleFilter(key, opts){
     }
   }
 }
+function scrollSampleResultsIntoView(){
+  if (!window.matchMedia("(max-width: 900px)").matches) return;
+  var status = document.querySelector(".sample-filter-status");
+  if (!status) return;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  requestAnimationFrame(function(){
+    status.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  });
+}
 (function buildSampleFilters(){
   var bar = document.getElementById("sampleFilters");
   if (bar) {
@@ -1723,12 +1788,12 @@ function setSampleFilter(key, opts){
       chip.setAttribute("aria-pressed", "false");
       chip.innerHTML = cat.label + ' <span class="count">' +
         (cat.key !== "all" && count === 0 ? "soon" : count) + "</span>";
-      chip.addEventListener("click", function(){ setSampleFilter(cat.key); });
+      chip.addEventListener("click", function(){ setSampleFilter(cat.key); scrollSampleResultsIntoView(); });
       bar.appendChild(chip);
     });
   }
   document.querySelectorAll(".js-sample-show-all").forEach(function(btn){
-    btn.addEventListener("click", function(){ setSampleFilter("all"); });
+    btn.addEventListener("click", function(){ setSampleFilter("all"); scrollSampleResultsIntoView(); });
   });
   setSampleFilter(sampleFilterFromHash() || "all", { updateHash: false });
 })();
@@ -1790,9 +1855,9 @@ var WHO_DETAILS = {
       "<strong>Timings, offers</strong> and Google Maps directions",
       "<strong>Counter QR code</strong> for in-store customers — online ordering with QR pickup can be added"
     ],
-    note: "See it live first: ANGARA on the Samples page shows order online, pay online, pickup by QR — the same flow can be customised for cake orders.",
-    samplesLabel: "See food-ordering samples",
-    filter: "bakery"
+    note: "A dedicated bakery sample is on the way. Until then, ANGARA (under Cafés & restaurants) shows order online, pay online, pickup by QR — the same flow can be customised for cake orders.",
+    samplesLabel: "See ANGARA food-ordering sample",
+    filter: "cafe"
   },
   gym: {
     num: "05", title: "Gyms", img: "assets/gym.jpg", type: "Gym",
@@ -1981,13 +2046,13 @@ onScrollNav();
 
 /* hero parallax (background drifts slower than scroll) */
 var heroBg = document.getElementById("heroBg");
-if (!reduceMotion) {
+if (!reduceMotion && finePointer && window.matchMedia("(min-width: 901px)").matches) {
   var ticking = false;
   window.addEventListener("scroll", function(){
     if (ticking) return; ticking = true;
     requestAnimationFrame(function(){
       var y = window.scrollY;
-      if (y < window.innerHeight * 1.2) heroBg.style.transform = "translateY(" + (y * 0.22) + "px)";
+      if (currentPage === "home" && y < window.innerHeight * 1.2) heroBg.style.transform = "translateY(" + (y * 0.22) + "px)";
       ticking = false;
     });
   }, { passive: true });
@@ -1997,7 +2062,7 @@ if (!reduceMotion) {
 if (!reduceMotion && "IntersectionObserver" in window) {
   var io = new IntersectionObserver(function(entries){
     entries.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
-  }, { threshold: 0.1, rootMargin: "0px 0px -6% 0px" });
+  }, { threshold: 0, rootMargin: "0px 0px 12% 0px" });
   document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
 } else {
   document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
@@ -2041,6 +2106,9 @@ if (!reduceMotion && finePointer) {
 }
 
 renderCheckout();
+if (!window.QRCode) {
+  document.addEventListener("DOMContentLoaded", function(){ renderCheckout(); });
+}
 showPage(pageFromHash());
 if (window.location.hash) scrollTopNow();
 </script>
