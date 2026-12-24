@@ -266,6 +266,7 @@ section{padding:96px 0}
 .sample-tags .t-tier{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
 .sample-tags .t-growth{background:#f2c14e;color:#2a1c05}
 .sample-tags .t-business{background:#e3d5ba;color:#403a33}
+.t-starter{background:#b7d3a8;color:#1e3315}
 .samples-tier-note{margin-top:24px;max-width:72ch;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:16px 19px;color:#f6ead9;font-size:.99rem;line-height:1.6}
 .samples-tier-note strong{color:#fff}
 .sample-body h3{font-size:clamp(1.6rem,2vw,2rem);font-weight:850;margin-top:20px;font-stretch:116%;position:relative}
@@ -947,7 +948,7 @@ body[data-page="book"] .sidebar-links a.active{background:transparent}
     <p class="sec-tag">Samples</p>
     <h1>See what your website <em>could look like</em></h1>
     <p class="page-head-sub">Sample concepts that show the kind of website we design for local businesses — the same care with design, photos and mobile layout goes into every shop website we build. Pick your business type below to see only samples like yours.</p>
-    <p class="samples-tier-note">Honestly: these samples show <strong>Business</strong> (₹15,000 — catalogue/gallery plus an enquiry or booking form to WhatsApp, no cart or payment) and <strong>Growth</strong> (₹20,000 — cart, online ordering/booking and payment) level websites, and each card is labelled with its level. A <strong>Starter</strong> website (₹5,000) is a simpler one-page version with your menu/services, photos, prices, WhatsApp/call buttons, Google Maps and timings.</p>
+    <p class="samples-tier-note">Honestly: these samples show all three levels, and each card is labelled with its level — <strong>Starter</strong> (₹5,000 — a one-page website with your menu/services, photos, prices, WhatsApp/call buttons, Google Maps and timings), <strong>Business</strong> (₹15,000 — catalogue/gallery plus an enquiry or booking form to WhatsApp, no cart or payment) and <strong>Growth</strong> (₹20,000 — cart, online ordering/booking and payment).</p>
   </div>
 </header>
 <section class="samples-sec">
@@ -1161,6 +1162,46 @@ body[data-page="book"] .sidebar-links a.active{background:transparent}
         </ul>
         <a class="btn btn-accent" href="https://narayansingh-robotics.github.io/velmara-twin-residences/" target="_blank" rel="noopener">See live demo <span class="arr" aria-hidden="true">↗</span></a>
         <p class="sample-note">Opens the live VELMARA demo in a new tab — explore the residences and try booking a viewing.</p>
+      </div>
+    </article>
+    <article class="sample-card reveal" data-categories="grocery">
+      <div class="sample-media">
+        <img decoding="async" src="assets/kirana-hero.webp" alt="Gupta Kirana sample website — shelves stocked with spice jars, dal, rice and pulses" loading="lazy">
+        <span class="sample-live"><i aria-hidden="true"></i>Live demo</span>
+        <div class="sample-inset" aria-hidden="true"><img decoding="async" src="assets/kirana-inset.webp" alt="" loading="lazy"></div>
+      </div>
+      <div class="sample-body">
+        <div class="sample-tags"><span class="t-concept">Sample concept</span><span class="t-cat">Kirana / Grocery</span><span class="t-tier t-starter" title="Starter package level: one-page website with prices, photos, WhatsApp/call buttons, Google Maps and timings">Starter level · ₹5,000</span></div>
+        <h3>GUPTA KIRANA — <em>General Store</em></h3>
+        <p>A warm one-page website concept for a neighbourhood kirana store — daily items with prices, today's offers and a WhatsApp list sender, so customers check before they call.</p>
+        <ul class="sample-feats">
+          <li>Items &amp; price list</li>
+          <li>Today's offers</li>
+          <li>WhatsApp list sender</li>
+          <li>Timings &amp; Google Maps</li>
+        </ul>
+        <a class="btn btn-accent" href="https://narayansingh-robotics.github.io/gupta-kirana-starter-sample/" target="_blank" rel="noopener">See live demo <span class="arr" aria-hidden="true">↗</span></a>
+        <p class="sample-note">Opens the live GUPTA KIRANA demo in a new tab — this is what the Starter plan looks like.</p>
+      </div>
+    </article>
+    <article class="sample-card reveal" style="--d:.08s" data-categories="bakery">
+      <div class="sample-media">
+        <img decoding="async" src="assets/daily-crumb-hero.webp" alt="The Daily Crumb sample website — a warm bakery counter filled with cakes and pastries" loading="lazy">
+        <span class="sample-live"><i aria-hidden="true"></i>Live demo</span>
+        <div class="sample-inset" aria-hidden="true"><img decoding="async" src="assets/daily-crumb-inset.webp" alt="" loading="lazy"></div>
+      </div>
+      <div class="sample-body">
+        <div class="sample-tags"><span class="t-concept">Sample concept</span><span class="t-cat">Bakery</span><span class="t-tier t-starter" title="Starter package level: one-page website with menu, photos, WhatsApp/call buttons, Google Maps and timings">Starter level · ₹5,000</span></div>
+        <h3>THE DAILY CRUMB — <em>Bakery</em></h3>
+        <p>A warm one-page website concept for a neighbourhood bakery — cakes and bakes with prices, and a custom-cake enquiry that lands straight on WhatsApp.</p>
+        <ul class="sample-feats">
+          <li>Menu with prices</li>
+          <li>Custom cake enquiry</li>
+          <li>Photo gallery</li>
+          <li>Timings &amp; Google Maps</li>
+        </ul>
+        <a class="btn btn-accent" href="https://narayansingh-robotics.github.io/daily-crumb-bakery-starter-sample/" target="_blank" rel="noopener">See live demo <span class="arr" aria-hidden="true">↗</span></a>
+        <p class="sample-note">Opens the live THE DAILY CRUMB demo in a new tab — this is what the Starter plan looks like.</p>
       </div>
     </article>
     </div>
@@ -1686,6 +1727,7 @@ var SAMPLE_CATEGORIES = [
   { key: "salon",    label: "Salons",              singular: "salon" },
   { key: "boutique", label: "Boutiques & stores",  singular: "boutique / store" },
   { key: "bakery",   label: "Bakeries",            singular: "bakery" },
+  { key: "grocery",  label: "Kirana & grocery",    singular: "kirana / grocery store" },
   { key: "gym",      label: "Gyms",                singular: "gym" },
   { key: "clinic",   label: "Clinics",             singular: "clinic" },
   { key: "property", label: "Property booking",    singular: "property booking" }
@@ -1855,7 +1897,7 @@ var WHO_DETAILS = {
       "<strong>Timings, offers</strong> and Google Maps directions",
       "<strong>Counter QR code</strong> for in-store customers — online ordering with QR pickup can be added"
     ],
-    note: "A dedicated bakery sample is on the way. Until then, ANGARA (under Cafés & restaurants) shows order online, pay online, pickup by QR — the same flow can be customised for cake orders.",
+    note: "See it live first: THE DAILY CRUMB is our Starter-level bakery sample — menu with prices and custom-cake enquiries on WhatsApp. ANGARA (under Cafés & restaurants) shows the Growth-level order online, pay online, pickup by QR flow.",
     samplesLabel: "See ANGARA food-ordering sample",
     filter: "cafe"
   },
