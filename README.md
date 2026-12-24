@@ -1,4 +1,4 @@
-# Gurugram Web Studio
+# Horizon Web Studio
 
 Websites for Gurugram shops and businesses, by Narayan Singh.
 
