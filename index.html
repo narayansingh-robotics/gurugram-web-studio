@@ -1350,14 +1350,14 @@ body[data-page="book"] .sidebar-links a.active{background:transparent}
             <div style="margin-top:16px"><a class="btn btn-accent" id="openUpi" href="#">Open UPI app — pay <span id="openUpiAmount">₹2,500</span></a></div>
           </div>
         </div>
-        <p class="pay-reassure"><strong>Only 50% advance now.</strong> The balance is due only after you approve your finished website — and if you change your mind within <strong>7 days</strong>, your advance is refunded in full.</p>
+        <p class="pay-reassure"><strong>Only 50% advance now.</strong> Full refund of your advance within 7 days, anytime before we share your first website preview. After that, you only pay the balance when you approve the finished website.</p>
       </div>
 
       <div class="field" data-field="utr"><label for="fUtr">UPI transaction / UTR number *</label><input id="fUtr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. 512345678901"><span class="hint">You'll find this on your UPI payment receipt — usually a 12-digit number. Enter it after paying, then tap the button below for your instant receipt.</span><span class="err">Please enter the UTR / transaction number from your UPI receipt (at least 8 letters or digits) so your payment can be matched to your booking.</span></div>
 
       <ul class="trust">
         <li id="payTermsLine">50% advance to start — balance only when your website goes live</li>
-        <li>7-day full refund on your advance if you change your mind</li>
+        <li>7-day advance refund before first preview · Balance only after you approve</li>
         <li>Domain registered in your own name</li>
         <li>Two rounds of changes included</li>
       </ul>
@@ -1383,7 +1383,7 @@ body[data-page="book"] .sidebar-links a.active{background:transparent}
           <div class="rrow"><span>UPI transaction / UTR</span><strong id="rUtr"></strong></div>
           <div class="rrow"><span>Status</span><strong>Payment submitted — confirmation in progress</strong></div>
         </div>
-        <p class="receipt-foot">Horizon Web Studio · Narayan Singh, Founder<br>WhatsApp: 9211226933 · horizonmarketinsights.com<br><span id="rBalanceNote">Balance is due only after you approve your finished website. 7-day full refund on your advance if you change your mind.</span></p>
+        <p class="receipt-foot">Horizon Web Studio · Narayan Singh, Founder<br>WhatsApp: 9211226933 · horizonmarketinsights.com<br><span id="rBalanceNote">Full refund of your advance within 7 days, anytime before we share your first website preview. After that, you only pay the balance when you approve the finished website.</span></p>
         <div class="receipt-actions">
           <a class="btn btn-wa" id="receiptWa" href="https://wa.me/919211226933" target="_blank" rel="noopener">Send receipt on WhatsApp</a>
           <button class="btn receipt-btn" id="receiptDownload" type="button">Download receipt</button>
@@ -2098,7 +2098,7 @@ function receiptText(d){
     "We will confirm on WhatsApp shortly after verifying your UTR.",
     d.payType === "full"
       ? "Paid in full — nothing more to pay when your website goes live."
-      : "Balance is due only after you approve your finished website. 7-day full refund on your advance if you change your mind.",
+      : "Full refund of your advance within 7 days, anytime before we share your first website preview. After that, you only pay the balance when you approve the finished website.",
     "",
     "Horizon Web Studio · WhatsApp: 9211226933 · horizonmarketinsights.com"
   ].join("\n");
@@ -2144,7 +2144,7 @@ document.getElementById("receiptDownload").addEventListener("click", function(){
     "<table style='width:100%;border-collapse:collapse'>" + rows + "</table>" +
     "<p style='line-height:1.6;color:#5c4a33;font-size:14px'>" +
     (d.payType === "full" ? "Paid in full — nothing more to pay when your website goes live."
-      : "Balance is due only after you approve your finished website. 7-day full refund on your advance if you change your mind.") +
+      : "Full refund of your advance within 7 days, anytime before we share your first website preview. After that, you only pay the balance when you approve the finished website.") +
     "<br><br>Horizon Web Studio · WhatsApp: 9211226933 · horizonmarketinsights.com</p>" +
     "</main></body></html>";
   var blob = new Blob([html], { type: "text/html" });
@@ -2212,7 +2212,7 @@ document.getElementById("orderForm").addEventListener("submit", function(e){
   document.getElementById("rUtr").textContent = d.utr;
   document.getElementById("rBalanceNote").textContent = d.payType === "full"
     ? "Paid in full — nothing more to pay when your website goes live."
-    : "Balance is due only after you approve your finished website. 7-day full refund on your advance if you change your mind.";
+    : "Full refund of your advance within 7 days, anytime before we share your first website preview. After that, you only pay the balance when you approve the finished website.";
 
   var lines = [
     "Hello Narayan, I just booked a website on Horizon Web Studio and paid by UPI. Please confirm my payment.",
