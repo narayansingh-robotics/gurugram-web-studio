@@ -615,6 +615,8 @@ html[data-theme="light"] .step .num{color:#e3d3b4}
 html[data-theme="light"] .plan{box-shadow:0 10px 30px rgba(90,60,20,.12)}
 html[data-theme="light"] .plan:not(.featured) li::before{color:#1d9d57}
 html[data-theme="light"] summary::after{background:rgba(255,255,255,.55)}
+html[data-theme="light"] details[open] summary::after{background:#9a3408;color:#fff;border-color:#9a3408}
+details[open] summary::after{background:#9a3408;color:#fff;border-color:#9a3408}
 /* booking form */
 html[data-theme="light"] .modal{box-shadow:0 40px 90px rgba(90,60,20,.25)}
 html[data-theme="light"] .close-x{background:rgba(42,29,16,.05)}
@@ -1353,7 +1355,7 @@ body[data-page="book"] .sidebar-links a.active{background:transparent}
   <div class="wrap page-head-in">
     <p class="sec-tag">Book my website</p>
     <h1>Book your <em>website</em></h1>
-    <p class="page-head-sub">Choose a package, fill your details, pay the advance by UPI and get your booking receipt instantly. It takes two minutes.</p>
+    <p class="page-head-sub" id="bookHeadSub">Choose a package, fill your details, pay the advance by UPI and get your booking receipt instantly. It takes two minutes.</p>
   </div>
 </header>
 <section class="book-section">
@@ -1400,7 +1402,7 @@ body[data-page="book"] .sidebar-links a.active{background:transparent}
         <p>Scan the QR code with GPay, PhonePe, Paytm or any UPI app — or tap the button below on this phone. The amount is filled in for you.</p>
         <div class="pay-grid">
           <ol class="pay-steps">
-            <li><span class="ps-num" aria-hidden="true">1</span><div><strong>Scan &amp; pay the advance</strong><span>The payee name in your UPI app will show as <strong>Narayan Singh</strong>. Check it before you confirm.</span></div></li>
+            <li><span class="ps-num" aria-hidden="true">1</span><div><strong id="payStep1Title">Scan &amp; pay the advance</strong><span>The payee name in your UPI app will show as <strong>Narayan Singh</strong>. Check it before you confirm.</span></div></li>
             <li><span class="ps-num" aria-hidden="true">2</span><div><strong>Enter your UTR / transaction number</strong><span>Copy it from your UPI payment receipt into the box below — this is how your payment is matched to your booking.</span></div></li>
             <li><span class="ps-num" aria-hidden="true">3</span><div><strong>Get your booking receipt instantly</strong><span>Your receipt with a booking reference appears right here, and your confirmation follows on WhatsApp.</span></div></li>
           </ol>
@@ -1414,14 +1416,14 @@ body[data-page="book"] .sidebar-links a.active{background:transparent}
             <div style="margin-top:16px"><a class="btn btn-accent" id="openUpi" href="#">Open UPI app — pay <span id="openUpiAmount">₹2,500</span></a></div>
           </div>
         </div>
-        <p class="pay-reassure"><strong>Only 50% advance now.</strong> Full refund of your advance within 7 days, anytime before we share your first website preview. After that, you only pay the balance when you approve the finished website.</p>
+        <p class="pay-reassure" id="payReassure"><strong>Only 50% advance now.</strong> Full refund of your advance within 7 days, anytime before we share your first website preview. After that, you only pay the balance when you approve the finished website.</p>
       </div>
 
       <div class="field" data-field="utr"><label for="fUtr">UPI transaction / UTR number *</label><input id="fUtr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. 512345678901"><span class="hint">You'll find this on your UPI payment receipt — usually a 12-digit number. Enter it after paying, then tap the button below for your instant receipt.</span><span class="err">Please enter the UTR / transaction number from your UPI receipt (at least 8 letters or digits) so your payment can be matched to your booking.</span></div>
 
       <ul class="trust">
         <li id="payTermsLine">50% advance to start — balance only when your website goes live</li>
-        <li>7-day advance refund before first preview · Balance only after you approve</li>
+        <li id="payRefundLine">7-day advance refund before first preview · Balance only after you approve</li>
         <li>Domain registered in your own name</li>
         <li>Two rounds of changes included</li>
       </ul>
@@ -1447,7 +1449,7 @@ body[data-page="book"] .sidebar-links a.active{background:transparent}
           <div class="rrow"><span>UPI transaction / UTR</span><strong id="rUtr"></strong></div>
           <div class="rrow"><span>Status</span><strong>Payment submitted — confirmation in progress</strong></div>
         </div>
-        <p class="receipt-foot">Horizon Web Studio · Narayan Singh, Founder<br>WhatsApp: 9211226933 · horizonmarketinsights.com<br><span id="rBalanceNote">Full refund of your advance within 7 days, anytime before we share your first website preview. After that, you only pay the balance when you approve the finished website.</span></p>
+        <p class="receipt-foot">Horizon Web Studio · Narayan Singh, Founder<br>WhatsApp: 9211226933 · <a href="mailto:hello@horizonmarketinsights.com">hello@horizonmarketinsights.com</a> · horizonmarketinsights.com<br><span id="rBalanceNote">Full refund of your advance within 7 days, anytime before we share your first website preview. After that, you only pay the balance when you approve the finished website.</span></p>
         <div class="receipt-actions">
           <a class="btn btn-wa" id="receiptWa" href="https://wa.me/919211226933" target="_blank" rel="noopener">Send receipt on WhatsApp</a>
           <button class="btn receipt-btn" id="receiptDownload" type="button">Download receipt</button>
@@ -1456,7 +1458,7 @@ body[data-page="book"] .sidebar-links a.active{background:transparent}
       </div>
     </form>
     </div>
-    <p class="book-help">Questions before you book, or prefer to talk first? <a href="https://wa.me/919211226933?text=Hello%20Narayan%2C%20I%20want%20a%20website%20for%20my%20business." target="_blank" rel="noopener">Chat on WhatsApp instead</a> — I reply personally.</p>
+    <p class="book-help">Questions before you book, or prefer to talk first? <a href="https://wa.me/919211226933?text=Hello%20Narayan%2C%20I%20want%20a%20website%20for%20my%20business." target="_blank" rel="noopener">Chat on WhatsApp instead</a> or email <a href="mailto:hello@horizonmarketinsights.com">hello@horizonmarketinsights.com</a> — I reply personally.</p>
   </div>
 </section>
 </div>
@@ -1499,10 +1501,11 @@ body[data-page="book"] .sidebar-links a.active{background:transparent}
         <p class="foot-sub">by Narayan Singh<br>Websites for local businesses</p>
       </div>
       <div>
-        <a href="https://wa.me/919211226933" target="_blank" rel="noopener">WhatsApp: 9211226933</a>
+        <a href="https://wa.me/919211226933" target="_blank" rel="noopener">WhatsApp: 9211226933</a><br>
+        <a href="mailto:hello@horizonmarketinsights.com">Email: hello@horizonmarketinsights.com</a>
       </div>
     </div>
-    <p class="terms">Simple terms: <span id="footerTermsPay">50% advance to start, balance only at launch</span>. Two rounds of changes included in every package. Your domain is registered in your own name at actual cost. Maintenance (₹499/month) is optional. Prices above are founding prices for the first 3 clients.</p>
+    <p class="terms">Simple terms: 50% advance to start, balance only at launch. Two rounds of changes included in every package. Your domain is registered in your own name at actual cost. Maintenance (₹499/month) is optional. Prices above are founding prices for the first 3 clients.</p>
     <p class="foot-copy">© 2026 Horizon Web Studio by Narayan Singh</p>
   </div>
 </footer>
@@ -1780,10 +1783,24 @@ function renderCheckout(){
   if (payTermsLine) payTermsLine.textContent = state.payType === "full"
     ? "Paid in full to start — nothing more to pay when your website goes live"
     : "50% advance to start — balance only when your website goes live";
-  var footerTermsPay = document.getElementById("footerTermsPay");
-  if (footerTermsPay) footerTermsPay.textContent = state.payType === "full"
-    ? "paid in full to start, nothing due at launch"
-    : "50% advance to start, balance only at launch";
+  /* Footer "Simple terms" stays static (50% advance) — it describes
+     the standard terms and must not change with this selection.
+     Only Book-page copy follows the selected payment type. */
+  var full = state.payType === "full";
+  var bookHeadSub = document.getElementById("bookHeadSub");
+  if (bookHeadSub) bookHeadSub.textContent = full
+    ? "Choose a package, fill your details, pay in full by UPI and get your booking receipt instantly. It takes two minutes."
+    : "Choose a package, fill your details, pay the advance by UPI and get your booking receipt instantly. It takes two minutes.";
+  var payStep1Title = document.getElementById("payStep1Title");
+  if (payStep1Title) payStep1Title.textContent = full ? "Scan & pay in full" : "Scan & pay the advance";
+  var payReassure = document.getElementById("payReassure");
+  if (payReassure) payReassure.innerHTML = full
+    ? "<strong>Paid in full — nothing more at launch.</strong> Full refund within 7 days, anytime before we share your first website preview."
+    : "<strong>Only 50% advance now.</strong> Full refund of your advance within 7 days, anytime before we share your first website preview. After that, you only pay the balance when you approve the finished website.";
+  var payRefundLine = document.getElementById("payRefundLine");
+  if (payRefundLine) payRefundLine.textContent = full
+    ? "7-day refund before first preview · Nothing more to pay at launch"
+    : "7-day advance refund before first preview · Balance only after you approve";
   document.getElementById("advanceHint").textContent = inr(p.advance) + " now, " + inr(p.price - p.advance) + " at launch";
   document.getElementById("fullHint").textContent = inr(p.price) + " now, nothing at launch";
   document.getElementById("payAmount").textContent = inr(due);
