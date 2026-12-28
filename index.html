@@ -747,6 +747,64 @@ body[data-page="samples"] .sidebar-links a.active:not([data-nav="samples"]),
 body[data-page="packages"] .sidebar-links a.active:not([data-nav="packages"]),
 body[data-page="qa"] .sidebar-links a.active:not([data-nav="qa"]),
 body[data-page="book"] .sidebar-links a.active{background:transparent}
+
+/* ===== PREVIEW FIXES 28 Dec: complete light mode + small toggle + contrast ===== */
+/* 2. small icon-only theme toggle */
+.theme-toggle{width:44px;height:44px;min-height:44px;padding:0;justify-content:center;border-radius:50%}
+.theme-toggle .theme-label{display:none!important}
+/* 3. hero stat labels contrast (dark) */
+.hero-terms span{color:#efe3cf;font-weight:600}
+.hero-cats{color:#e2d4ba}
+/* 4. card overlay CTA readability */
+.who-cta{color:#ffc79e;background:rgba(14,9,4,.62);border:1px solid rgba(255,179,138,.35);padding:6px 11px;border-radius:999px;backdrop-filter:blur(4px)}
+/* 1. complete light mode */
+html[data-theme="light"] nav{color:#2a1d10}
+html[data-theme="light"] .nav-in{background:rgba(253,250,243,.78);border-color:rgba(42,29,16,.14)}
+html[data-theme="light"] nav.scrolled .nav-in{background:rgba(253,250,243,.94);box-shadow:0 16px 40px rgba(90,60,20,.18)}
+html[data-theme="light"] .logo-mark{color:#2a1d10}
+html[data-theme="light"] .theme-toggle{border-color:rgba(42,29,16,.28);background:rgba(42,29,16,.06);color:#2a1d10}
+html[data-theme="light"] .theme-toggle:hover{background:rgba(42,29,16,.12)}
+html[data-theme="light"] .hero{background:#f3e8d4;color:#2a1d10}
+html[data-theme="light"] .hero-bg img{opacity:.34}
+html[data-theme="light"] .hero-bg::after{background:linear-gradient(100deg,rgba(246,239,227,.96) 8%,rgba(246,239,227,.82) 46%,rgba(246,239,227,.45) 78%,rgba(246,239,227,.62)),linear-gradient(0deg,rgba(246,239,227,.95),transparent 42%)}
+html[data-theme="light"] .hero-eyebrow{border-color:rgba(42,29,16,.25);background:rgba(255,255,255,.55);color:#453218}
+html[data-theme="light"] .hero h1 em{color:#bc3f0b}
+html[data-theme="light"] .hero-sub{color:#453218}
+html[data-theme="light"] .btn-ghost{background:rgba(255,255,255,.6);color:#2a1d10;border-color:rgba(42,29,16,.35)}
+html[data-theme="light"] .btn-ghost:hover{background:#fff}
+html[data-theme="light"] .hero-terms{border-top-color:rgba(42,29,16,.22)}
+html[data-theme="light"] .hero-terms div+div{border-left-color:rgba(42,29,16,.22)}
+html[data-theme="light"] .hero-terms span{color:#5c4a33}
+html[data-theme="light"] .hero-cats{border-top-color:rgba(42,29,16,.18);color:#6b5638}
+html[data-theme="light"] .hero-cats b{color:#2a1d10}
+html[data-theme="light"] .hero-cats i{color:#bc3f0b}
+html[data-theme="light"] .page-head{background:#f3e8d4;color:#2a1d10}
+html[data-theme="light"] .page-head-bg img{opacity:.3}
+html[data-theme="light"] .page-head-bg::after{background:linear-gradient(100deg,rgba(246,239,227,.96) 8%,rgba(246,239,227,.85) 52%,rgba(246,239,227,.5)),linear-gradient(0deg,rgba(246,239,227,.94),transparent 45%)}
+html[data-theme="light"] .page-head h1 em{color:#bc3f0b}
+html[data-theme="light"] .page-head-sub{color:#453218}
+html[data-theme="light"] .page-head .sec-tag{color:#bc3f0b}
+html[data-theme="light"] .includes{background:#efe4d2;color:#2a1d10}
+html[data-theme="light"] .includes .sec-head p{color:#5c4a33}
+html[data-theme="light"] .contact{background:#f3e8d4;color:#2a1d10}
+html[data-theme="light"] .contact-bg img{opacity:.26}
+html[data-theme="light"] .contact-bg::after{background:linear-gradient(90deg,rgba(246,239,227,.96),rgba(246,239,227,.78) 60%,rgba(246,239,227,.5))}
+html[data-theme="light"] .contact h2 em{color:#bc3f0b}
+html[data-theme="light"] .contact p{color:#453218}
+html[data-theme="light"] footer{background:#efe4d2;color:#6b5638;border-top-color:#e0d2ba}
+html[data-theme="light"] .foot-brand{color:#2a1d10}
+html[data-theme="light"] .foot-sub,html[data-theme="light"] .foot-copy{color:#6b5638}
+html[data-theme="light"] .foot a{color:#453218}
+html[data-theme="light"] .foot a:hover{color:#2a1d10}
+html[data-theme="light"] .terms{border-top-color:#e0d2ba}
+
+html[data-theme="light"] .nav-links a.active{background:rgba(188,63,11,.14);color:#9a3408}
+html[data-theme="light"] .nav-links a:hover{background:rgba(42,29,16,.08)}
+html[data-theme="light"] .menu-btn{border-color:rgba(42,29,16,.28);background:rgba(42,29,16,.06);color:#2a1d10}
+.theme-toggle svg{stroke:currentColor}
+.theme-toggle svg{width:19px;height:19px;display:block}
+html[data-theme="light"] .theme-toggle svg{stroke:#2a1d10}
+html[data-theme="dark"] .theme-toggle svg{stroke:#fff}
 </style>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 <!-- Google tag (gtag.js) -->
