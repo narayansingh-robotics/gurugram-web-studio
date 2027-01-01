@@ -1,6 +1,21 @@
 RewriteEngine On
+# www -> apex (existing live behaviour, preserved)
 RewriteCond %{HTTP_HOST} ^www\.horizonmarketinsights\.com$ [NC]
 RewriteRule ^(.*)$ https://horizonmarketinsights.com/$1 [R=301,L]
-# Send /index.html to the clean homepage URL (avoids duplicate page in Google)
+# /index.html -> / (existing live behaviour, preserved)
 RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
 RewriteRule ^index\.html$ / [R=301,L]
+# Long cache for extracted images (filenames contain a content hash, so a
+# changed image gets a new filename and never serves stale)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "\.(webp|jpg|jpeg|png|svg)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
