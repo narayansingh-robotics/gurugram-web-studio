@@ -16,10 +16,7 @@
 <meta name="twitter:title" content="Horizon Web Studio — Websites for local businesses">
 <meta name="twitter:description" content="Horizon Web Studio by Narayan Singh — customised websites for local shops and businesses, made around your colours, photos, menu and services. Starting at ₹5,000.">
 <meta name="twitter:image" content="https://horizonmarketinsights.com/assets/hero-cafe-phone.webp">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Crect%20width%3D%2724%27%20height%3D%2724%27%20rx%3D%275.5%27%20fill%3D%27%2317120d%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%278.6%27%20fill%3D%27none%27%20stroke%3D%27%23e3c078%27%20stroke-width%3D%271.9%27%20stroke-dasharray%3D%2747%207%27%20transform%3D%27rotate%28-38%2012%2012%29%27%20stroke-linecap%3D%27round%27%2F%3E%3Ccircle%20cx%3D%2718.9%27%20cy%3D%275.6%27%20r%3D%271.45%27%20fill%3D%27%23e8c97a%27%2F%3E%3Cpath%20d%3D%27M8.7%207.2h2.1v3.1h2.4V7.2h2.1v8.6h-2.1v-3.2h-2.4v3.2H8.7z%27%20fill%3D%27%23e3c078%27%2F%3E%3Cpath%20d%3D%27M8.4%2018.3h7.2%27%20stroke%3D%27%23c9a24b%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E">
 <title>Horizon Web Studio — Websites for local businesses</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -349,9 +346,15 @@ section{padding:96px 0}
 
 /* pricing */
 .pricing{background:linear-gradient(180deg,var(--paper2),var(--paper));position:relative}
-.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch;perspective:1400px}
+.price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:stretch;perspective:1400px}
+.plan-custom{background:linear-gradient(165deg,#2a1c0d,#120d08 62%);color:#fff;border-color:rgba(234,196,122,.55);box-shadow:0 24px 54px rgba(0,0,0,.45)}
+.plan-custom .for{color:#d8cbb6}.plan-custom ul{color:#e9dfcd;border-top-color:rgba(255,255,255,.18)}
+.plan-custom li::before{color:var(--accent-bright)}.plan-custom .tag{background:#8a6527;color:#fff}
+.plan-custom .milestones{color:var(--accent-bright)}.plan .addon-line{margin-top:12px;font-size:.92rem;color:var(--muted)}
+.plan-custom .addon-line{color:#d8cbb6}
+@media(max-width:1100px) and (min-width:941px){.price-grid{grid-template-columns:repeat(2,1fr)}}
 .plan{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px 28px;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(0,0,0,.35);transform-style:preserve-3d;will-change:transform;transition:opacity .35s ease,transform .35s ease-out,box-shadow .25s ease}
-.plan.featured{background:linear-gradient(165deg,#3a2510,#1c130b 62%);color:#fff;border-color:#6b4423;box-shadow:0 34px 70px rgba(0,0,0,.5);transform:scale(1.025)}
+.plan.featured{background:linear-gradient(165deg,#3a2510,#1c130b 62%);color:#fff;border-color:#6b4423;box-shadow:0 34px 70px rgba(0,0,0,.5)}
 .plan.featured .for{color:#d8cbb6}
 .plan.featured ul{color:#e9dfcd}
 .plan.featured li::before{color:var(--accent-bright)}
@@ -374,7 +377,7 @@ section{padding:96px 0}
 .price-note strong{color:var(--ink)}
 @media(max-width:940px){
   .price-grid{grid-template-columns:1fr;max-width:520px;margin-inline:auto}
-  .plan.featured{order:-1;transform:none}
+  .plan.featured{order:0;transform:none}
   .plan .for{min-height:0}
   .price-notes{grid-template-columns:1fr}
 }
@@ -963,6 +966,50 @@ body[data-page="home"] .nav-links a[data-nav="home"],body[data-page="about"] .na
  .steps-v2{grid-template-columns:1fr}.step-v2{border-left:none!important;padding-left:0!important}
 }
 .page:target{display:block}body:has(.page:target) .page.active:not(:target){display:none}html[data-theme="light"] .case-more-btn{color:#191713!important;border-color:rgba(25,23,19,.45)!important;background:transparent!important}
+
+/* ===== Package-card refinements 2027-01-02 (preview) ===== */
+html{scroll-padding-top:104px}
+.page[id],section[id],[id="findYourWebsite"],[id="handover"],[id="sampleQuote"]{scroll-margin-top:104px}
+@media(max-width:900px){html{scroll-padding-top:108px}.page[id],section[id],[id="findYourWebsite"]{scroll-margin-top:108px}}
+@media(max-width:780px){
+  body{padding-bottom:calc(112px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  footer{padding-bottom:calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .plan{padding:26px 22px}
+  .plan li{line-height:1.55}
+  .plan .for{line-height:1.55}
+}
+.plan .anim-included{display:flex;align-items:center;gap:8px;margin-top:14px;padding:10px 13px;border-radius:12px;background:rgba(234,196,122,.14);border:1px solid rgba(234,196,122,.45);color:var(--ink);font-weight:800;font-size:.94rem;line-height:1.4}
+.plan.featured .anim-included,.plan-custom .anim-included{color:#ffe9b8}
+html[data-theme="light"] .plan:not(.featured):not(.plan-custom) .anim-included{color:#6e501f;background:#f7ecd2}
+.plan-sample{margin:18px 0 0}
+.plan-sample a{display:block;text-decoration:none;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--paper2)}
+.plan-sample img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.plan .btn[hidden]{display:none!important}
+.plan-sample figcaption{padding:9px 12px;font-size:.85rem;line-height:1.45;color:var(--muted)}
+.plan-sample figcaption b{color:var(--ink2)}
+.plan.featured .plan-sample figcaption,.plan-custom .plan-sample figcaption{color:#d8cbb6}
+.plan.featured .plan-sample figcaption b,.plan-custom .plan-sample figcaption b{color:#ffe9b8}
+.plan ul.plan-feats{margin:20px 0 0}
+.plan-more{margin:6px 0 22px}
+.plan-more summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:10px 4px;font-weight:800;font-size:.95rem;color:var(--accent)}
+.plan-more summary::-webkit-details-marker{display:none}
+.plan-more summary::after{content:"+";font-size:1.15rem;line-height:1}
+.plan-more[open] summary::after{content:"–"}
+.plan-more ul{margin:2px 0 4px;border-top:none;padding-top:4px}
+.plan-toggle{display:flex;align-items:center;gap:12px;margin-top:16px;padding:13px 14px;border:1.5px dashed rgba(234,196,122,.6);border-radius:14px;cursor:pointer;font-weight:800;font-size:.96rem;line-height:1.4;color:var(--ink);min-height:52px}
+.plan-toggle input{width:24px;height:24px;flex:none;accent-color:#c9a24b;cursor:pointer}
+.plan-toggle small{display:block;font-weight:600;color:var(--muted);font-size:.86rem;margin-top:2px}
+.plan-toggle:has(input:checked){background:rgba(234,196,122,.14);border-style:solid}
+.plan .cta-slot{margin-top:auto}
+.plan .cta-slot .btn{margin-top:0}
+.plan-custom{background:linear-gradient(165deg,#3a2712,#17100a 55%,#241708);border:1.5px solid rgba(234,196,122,.85);box-shadow:0 0 0 1px rgba(234,196,122,.25),0 28px 64px rgba(0,0,0,.55),0 0 44px rgba(234,196,122,.22)}
+.plan-custom .amount .now{background:linear-gradient(92deg,#f6dd9e,#eac47a 45%,#c9a24b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.plan-custom .tag{background:linear-gradient(92deg,#c9a24b,#8a6527);color:#17100a;font-weight:850}
+.plan-custom .quote-note{margin-top:14px;padding:12px 14px;border-radius:12px;border:1px solid rgba(234,196,122,.5);background:rgba(234,196,122,.1);color:#ffe9b8;font-size:.93rem;line-height:1.55}
+html[data-theme="light"] .plan-custom{color:#fff;box-shadow:0 0 0 1px rgba(201,162,75,.35),0 28px 56px rgba(90,60,20,.35),0 0 40px rgba(234,196,122,.35)}
+html[data-theme="light"] .plan-custom .for,html[data-theme="light"] .plan-custom ul{color:#e9dfcd}
+html[data-theme="light"] .plan-custom .quote-note{color:#ffe9b8}
+.fyw-why{color:var(--accent);font-weight:700;font-size:.86rem}
 </style>
 <noscript><style>.reveal{opacity:1;transform:none}
 </style></noscript>
@@ -976,6 +1023,83 @@ body[data-page="home"] .nav-links a[data-nav="home"],body[data-page="about"] .na
 .case-body h3{margin:0;color:#f6eddd}.case-body p{margin:0;line-height:1.55;color:#c7beb1}.case-body strong{color:#f6eddd}.case-body .sample-feats{color:#e9dfcd;margin:0}.case-body .case-try{font-weight:700;color:#eac47a}
 .case-body .btn{margin-top:auto;align-self:flex-start}.case-more{margin-top:26px;text-align:center}
 @media(max-width:860px){.case-grid{grid-template-columns:1fr}}
+
+/* ===== Find Your Website (Phase 1 preview) ===== */
+.fyw-intro-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+.fyw-points{display:grid;gap:14px}
+.fyw-point{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.fyw-point b{display:block;font-size:1.05rem;margin-bottom:4px}
+.fyw-point span{color:var(--muted);font-size:.96rem}
+.fyw-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.fyw-note{margin-top:14px;color:var(--muted);font-size:.94rem}
+#fywTool{scroll-margin-top:96px}
+.fyw-progress{display:flex;align-items:center;gap:16px;margin:24px 0 8px}
+.fyw-bar{flex:1;height:8px;border-radius:999px;background:var(--paper);border:1px solid var(--line);overflow:hidden}
+.fyw-bar i{display:block;height:100%;width:20%;background:linear-gradient(90deg,#c9a24b,#eac47a);border-radius:999px;transition:width .3s ease}
+.fyw-step-label{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);white-space:nowrap}
+.fyw-step{display:none}
+.fyw-step.on{display:block}
+.fyw-step h4{font-family:"Archivo",sans-serif;font-size:clamp(1.35rem,2.4vw,1.8rem);margin:14px 0 6px;letter-spacing:-.02em}
+.fyw-step .fyw-sub{color:var(--muted);margin-bottom:20px;max-width:62ch}
+.fyw-grid{display:grid;gap:14px}
+.fyw-grid.biz{grid-template-columns:repeat(3,1fr)}
+.fyw-grid.style{grid-template-columns:repeat(4,1fr)}
+.fyw-grid.anim{grid-template-columns:repeat(4,1fr)}
+.fyw-card{position:relative;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:0;overflow:hidden;cursor:pointer;color:var(--ink);transition:border-color .18s ease,transform .18s ease}
+.fyw-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.fyw-card img{width:100%;height:118px;object-fit:cover}
+.fyw-card .fyw-card-in{padding:14px 16px 16px}
+.fyw-card b{display:block;font-size:1rem;line-height:1.3}
+.fyw-card span{display:block;color:var(--muted);font-size:.88rem;margin-top:3px;line-height:1.45}
+.fyw-card[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.fyw-card[aria-pressed="true"]::after{content:"\2713";position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;background:#eac47a;color:#20160c;font-weight:800;display:grid;place-items:center;font-size:.95rem;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.fyw-card.noimg .fyw-card-in{padding:20px 16px}
+.fyw-chips{display:flex;flex-wrap:wrap;gap:10px}
+.fyw-chip{min-height:50px;padding:12px 18px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-weight:700;cursor:pointer;transition:border-color .18s ease}
+.fyw-chip:hover{border-color:var(--accent)}
+.fyw-chip[aria-pressed="true"]{background:#eac47a;border-color:#eac47a;color:#20160c}
+.fyw-rows{display:grid;gap:12px;max-width:720px}
+.fyw-row{display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 20px;cursor:pointer;color:var(--ink);width:100%}
+.fyw-row b{font-size:1.02rem}
+.fyw-row span{color:var(--muted);font-size:.92rem;display:block;margin-top:2px}
+.fyw-row .fyw-price{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--accent);white-space:nowrap}
+.fyw-row[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+#fywBack[hidden]{display:none!important}
+html[data-theme="light"] .fyw-intro-sec .btn-ghost,html[data-theme="light"] #fywTool .btn-ghost{color:#2a1d10;border-color:#c9ab7d;background:rgba(255,255,255,.55)}
+.fyw-nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;align-items:center}
+.fyw-nav .fyw-hint{color:var(--muted);font-size:.92rem}
+.fyw-result{display:none;margin-top:8px}
+.fyw-result.on{display:block}
+.fyw-result-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:start}
+.fyw-rec{background:var(--paper);border:1px solid var(--accent);border-radius:20px;padding:26px}
+.fyw-rec .fyw-kicker{font-family:"IBM Plex Mono",monospace;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.fyw-rec h4{font-family:"Archivo",sans-serif;font-size:clamp(1.7rem,3vw,2.3rem);margin:8px 0 4px;letter-spacing:-.02em}
+.fyw-rec .fyw-price-big{font-size:1.5rem;font-weight:800;color:var(--accent)}
+.fyw-rec dl{display:grid;grid-template-columns:auto 1fr;gap:7px 18px;margin:18px 0;font-size:.98rem}
+.fyw-rec dt{color:var(--muted);font-weight:700}
+.fyw-rec dd{margin:0;color:var(--ink2)}
+.fyw-rec ul{margin:0;padding-left:20px;color:var(--ink2);display:grid;gap:5px}
+.fyw-mismatch{margin-top:18px;background:var(--accent-soft);border:1px dashed var(--accent);border-radius:14px;padding:15px 17px;color:var(--ink2);font-size:.96rem}
+.fyw-mismatch b{color:var(--ink)}
+.fyw-itemised{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:7px;color:var(--ink2);font-size:.96rem}
+.fyw-itemised .row{display:flex;justify-content:space-between;gap:16px}
+.fyw-itemised .total{border-top:1px solid var(--line);padding-top:9px;font-weight:850;color:var(--ink);font-size:1.05rem}
+.fyw-samples{display:grid;gap:12px}
+.fyw-samples h5{font-family:"Archivo",sans-serif;font-size:1.1rem;margin:0 0 2px}
+.fyw-sample{display:flex;gap:14px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px;text-decoration:none;transition:border-color .18s ease}
+.fyw-sample:hover{border-color:var(--accent)}
+.fyw-sample img{width:104px;height:74px;object-fit:cover;border-radius:11px;flex:none}
+.fyw-sample b{display:block;line-height:1.3}
+.fyw-sample span{display:block;color:var(--muted);font-size:.86rem;margin-top:2px}
+.fyw-sample .fyw-go{margin-left:auto;color:var(--accent);font-weight:800;white-space:nowrap;padding-right:6px}
+.sample-tags .t-style{border:1px dashed rgba(234,196,122,.55);color:#eac47a;background:rgba(234,196,122,.08)}
+html[data-theme="light"] .sample-tags .t-style{border-color:#c9a24b;color:#8a6527;background:#f6e3cf}
+html[data-theme="light"] .sample-tags .t-cat{border-color:#d8c5a3;color:#5c4a33}
+.fyw-custom-note{margin-top:18px;color:var(--muted);font-size:.97rem;max-width:78ch}
+.fyw-custom-note b{color:var(--ink)}
+@media(max-width:900px){.fyw-intro-grid,.fyw-result-grid{grid-template-columns:1fr}.fyw-grid.style,.fyw-grid.anim{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.fyw-grid.biz{grid-template-columns:repeat(2,1fr)}.fyw-card img{height:86px}.fyw-sample img{width:84px;height:64px}.fyw-rec{padding:20px}.fyw-rec dl{grid-template-columns:1fr;gap:2px 0}.fyw-rec dd{margin-bottom:8px}}
+@media(prefers-reduced-motion:reduce){.fyw-bar i,.fyw-card{transition:none}}
 </style></head>
 <body data-page="home">
 <nav aria-label="Main" id="mainNav">
@@ -1014,7 +1138,8 @@ body[data-page="home"] .nav-links a[data-nav="home"],body[data-page="about"] .na
     <a href="#home" data-nav="home"><span class="s-txt"><span class="s-name">Home</span><span class="s-sub">Start here</span></span><span class="s-arr" aria-hidden="true">→</span></a>
     <a href="#about" data-nav="about"><span class="s-txt"><span class="s-name">About</span><span class="s-sub">The studio &amp; how it works</span></span><span class="s-arr" aria-hidden="true">→</span></a>
     <a href="#samples" data-nav="samples"><span class="s-txt"><span class="s-name">Samples</span><span class="s-sub">Live demo websites</span></span><span class="s-arr" aria-hidden="true">→</span></a>
-    <a href="#packages" data-nav="packages"><span class="s-txt"><span class="s-name">Packages</span><span class="s-sub">₹5,000 · ₹15,000 · ₹20,000</span></span><span class="s-arr" aria-hidden="true">→</span></a>
+    <a href="#findYourWebsite" data-fyw-link><span class="s-txt"><span class="s-name">Find your website</span><span class="s-sub">5 quick questions, honest recommendation</span></span><span class="s-arr" aria-hidden="true">→</span></a>
+    <a href="#packages" data-nav="packages"><span class="s-txt"><span class="s-name">Packages</span><span class="s-sub">₹5,000 · ₹15,000 · ₹20,000 · ₹20,000+</span></span><span class="s-arr" aria-hidden="true">→</span></a>
     <a href="#qa" data-nav="qa"><span class="s-txt"><span class="s-name">Q&amp;A</span><span class="s-sub">Common questions</span></span><span class="s-arr" aria-hidden="true">→</span></a>
   </div>
   <div class="sidebar-actions">
@@ -1036,6 +1161,7 @@ body[data-page="home"] .nav-links a[data-nav="home"],body[data-page="about"] .na
     <div class="actions">
       <a class="btn btn-accent" href="https://wa.me/919211226933?text=Hello%20Narayan%2C%20I%20want%20a%20free%20personalised%20preview%20website%20for%20my%20business." target="_blank" rel="noopener">Get my free preview <span class="arr" aria-hidden="true">&rarr;</span></a>
       <a class="btn btn-ghost" href="#samples">See sample websites</a>
+      <a class="btn btn-ghost" href="#findYourWebsite" data-fyw-link>Find your website</a>
     </div>
     <div class="metrics-v2">
       <div class="metric-v2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4a1 1 0 0 1 1-1h7l10 10a1.5 1.5 0 0 1 0 2.1L15.1 21a1.5 1.5 0 0 1-2.1 0L3 11Z"/><circle cx="8" cy="8" r="1.2"/></svg><div><b>From &#8377;5,000</b><span>One-time build</span></div></div>
@@ -1086,7 +1212,7 @@ body[data-page="home"] .nav-links a[data-nav="home"],body[data-page="about"] .na
         <h3>NOCTURNE — Cinemas</h3>
         <p><strong>The problem:</strong> Moviegoers cannot tell whether a seat actually has a good view until they sit in it.</p>
         <p><strong>The proposed solution:</strong> A full 3D auditorium where you tap a seat, fly to it and see your view quality before booking, with QR tickets.</p>
-        <p class="case-try">Try it yourself:</p><ul class="sample-feats"><li>3D auditorium — all seats visible</li><li>Fly-to-seat view + view-quality meter</li><li>Showtimes & best-seat suggestion</li><li>QR ticket + My Tickets</li></ul>
+        <p class="case-try">Try it yourself:</p><ul class="sample-feats"><li>3D auditorium — all seats visible</li><li>Fly-to-seat view + view-quality meter</li><li>Showtimes & best-seat suggestion</li><li>QR ticket demo</li></ul>
         <p><strong>Intended benefit:</strong> Customers book with confidence instead of guessing from a flat seat map.</p>
         <a class="btn btn-accent" href="https://narayansingh-robotics.github.io/nocturne-cinemas/" target="_blank" rel="noopener">Open live demo <span class="arr" aria-hidden="true">↗</span></a>
       </div></article>
@@ -1109,6 +1235,25 @@ body[data-page="home"] .nav-links a[data-nav="home"],body[data-page="about"] .na
     </div>
     <p class="who-more reveal">Also built for <strong>coaching institutes, PGs and hostels, car and bike service shops</strong> — and any local business that wants customers to reach it easily.</p>
   </div>
+</section><section aria-labelledby="fywIntroTitle" class="fyw-intro-sec">
+ <div class="wrap fyw-intro-grid">
+  <div class="reveal">
+   <p class="sec-tag">Find your website</p>
+   <h2 id="fywIntroTitle" style="font-size:clamp(2.15rem,3.2vw,3.35rem);font-weight:800;letter-spacing:-.03em">What kind of website <em style="color:var(--accent)">suits your business?</em></h2>
+   <p style="color:var(--ink2);margin-top:16px;font-size:1.05rem;max-width:56ch">From a simple online visiting card to an interactive online store, choose what works for your business, your customers and your budget. Not every shop needs a 3D website — and a simple website can still look premium.</p>
+   <p style="color:var(--muted);margin-top:10px;max-width:56ch">Answer five simple questions to discover your recommended website design — package, style, animation level and matching samples.</p>
+   <div class="fyw-actions">
+    <a class="btn btn-accent" href="#findYourWebsite" data-fyw-link>Find my website <span class="arr" aria-hidden="true">&rarr;</span></a>
+    <a class="btn btn-ghost" href="https://wa.me/919211226933?text=Hello%20Narayan%2C%20I%20want%20a%20free%20personalised%20preview%20website%20for%20my%20business." target="_blank" rel="noopener">Get my free preview</a>
+   </div>
+   <p class="fyw-note">Free personalised recommendations. No payment required.</p>
+  </div>
+  <div class="fyw-points reveal">
+   <div class="fyw-point"><b>Simple to 3D — your choice</b><span>A kirana store, a café and a luxury brand do not need the same website. Yours is built around how your customers buy.</span></div>
+   <div class="fyw-point"><b>Your style, your speed</b><span>Clean, bright, premium dark or cinematic — with static, subtle, dynamic or immersive animation, chosen separately.</span></div>
+   <div class="fyw-point"><b>Honest package, no surprises</b><span>Starter ₹5,000 · Starter + Dynamic ₹8,000 · Business ₹15,000 · Growth ₹20,000 · Custom ₹20,000+. Anything beyond Growth is quoted in writing before work starts.</span></div>
+  </div>
+ </div>
 </section><section aria-labelledby="servicesTitle">
   <div class="wrap">
     <div class="sec-head reveal"><p class="sec-tag">Services by business</p><h2 id="servicesTitle">Built around how <em>your customers</em> buy</h2><p>Start with the features your business actually needs. A WhatsApp enquiry is a message you confirm personally — not an automatic confirmed booking — and any payment flow is set up in your own account.</p></div>
@@ -1164,36 +1309,93 @@ body[data-page="home"] .nav-links a[data-nav="home"],body[data-page="about"] .na
     <div class="sec-head reveal"><p class="sec-tag">Customer protection</p><h2 id="ownTitle">Your website. <em>Your ownership.</em></h2><p>Domain in your name, written scope before work starts, milestone payments as you approve each stage, two combined revision rounds included, and a handover checklist at launch — so you can move to another developer any time.</p></div>
     <div class="compare-tiers reveal" style="max-width:760px">
       <div class="compare-tier"><span><b>Starter</b> · ₹2,500 + ₹2,500</span><span>₹5,000</span></div>
+      <div class="compare-tier"><span><b>Starter + Dynamic</b> · ₹4,000 + ₹4,000</span><span>₹8,000</span></div>
       <div class="compare-tier"><span><b>Business</b> · ₹4,500 · ₹6,000 · ₹4,500</span><span>₹15,000</span></div>
       <div class="compare-tier"><span><b>Growth</b> · ₹6,000 · ₹8,000 · ₹6,000</span><span>₹20,000</span></div>
-      <div class="compare-tier"><span>First year incl. domain (₹800–₹1,500/yr)</span><span>₹5,800–₹21,500</span></div>
+      <div class="compare-tier"><span><b>Custom</b> · quoted individually in writing</span><span>₹20,000+</span></div>
+      <div class="compare-tier"><span>First year incl. domain (₹800–₹1,500/yr), without maintenance</span><span>₹5,800–₹21,500</span></div>
     </div>
-    <p style="margin-top:22px"><a class="btn btn-accent" href="#packages">See packages &amp; sample quote</a> <a class="btn btn-ghost" href="#qa">Read all 15 FAQs</a></p>
+    <p style="margin-top:22px"><a class="btn btn-accent" href="#packages">See packages &amp; sample quote</a> <a class="btn btn-ghost" href="#qa">Read all 16 FAQs</a></p>
 </div></section><section aria-labelledby="faqTeaserTitle">
   <div class="wrap">
     <div class="sec-head reveal"><p class="sec-tag">FAQs</p><h2 id="faqTeaserTitle">Before you <em>decide</em></h2><p>Costs, changes, ownership and support — answered plainly.</p></div>
     <div class="faq-teaser reveal">
       <details><summary>Can we talk before I pay?</summary><p>Yes. Start with a free personalised preview with your shop&rsquo;s own name, and an optional 15-minute video call — before you pay anything.</p></details>
-      <details><summary>How does payment work?</summary><p>In milestones as you approve each stage: Starter &#8377;2,500 + &#8377;2,500, Business &#8377;4,500 / &#8377;6,000 / &#8377;4,500, Growth &#8377;6,000 / &#8377;8,000 / &#8377;6,000. We never ask for full payment upfront, and your first payment is fully refundable within 7 days.</p></details>
+      <details><summary>How does payment work?</summary><p>In milestones as you approve each stage: Starter &#8377;2,500 + &#8377;2,500, Starter + Dynamic &#8377;8,000 (&#8377;4,000 + &#8377;4,000), Business &#8377;4,500 / &#8377;6,000 / &#8377;4,500, Growth &#8377;6,000 / &#8377;8,000 / &#8377;6,000. We never ask for full payment upfront, and your first payment is fully refundable within 7 days.</p></details>
       <details><summary>Who owns the website and domain?</summary><p>You do. The domain is registered in your name, and at handover you receive admin access, the website source, backups and renewal details.</p></details>
     </div>
-    <p style="margin-top:22px"><a class="tap-link" href="#qa" style="color:var(--accent);font-weight:700">Read all 15 questions &rarr;</a></p>
+    <p style="margin-top:22px"><a class="tap-link" href="#qa" style="color:var(--accent);font-weight:700">Read all 16 questions &rarr;</a></p>
   </div>
-</section><section aria-labelledby="briefTitle">
+</section><section aria-labelledby="fywTitle" id="findYourWebsite">
  <div class="wrap">
-  <div class="p3-panel reveal" id="briefBuilder">
-   <p class="sec-tag">Optional consultation</p>
-   <h3 id="briefTitle">Prepare a short consultation brief</h3>
-   <p>The free personalised preview remains the best first step. If you prefer to talk first, answer four quick questions and send the brief on WhatsApp — nothing is sent until you tap the button.</p>
-   <form class="p3-form" id="briefForm">
-    <label>Business type<select id="briefType"><option>Café or restaurant</option><option>Salon</option><option>Gym</option><option>Clinic</option><option>Retail / kirana</option><option>Bakery</option><option>Boutique</option><option>Other local business</option></select></label>
-    <label>Main goal<select id="briefGoal"><option>More WhatsApp enquiries</option><option>Online orders or bookings</option><option>Show menu/services and prices</option><option>Look professional on Google</option><option>Replace only-Instagram presence</option></select></label>
-    <label>Package you are considering<select id="briefPlan"><option>Not sure yet</option><option>Starter — ₹5,000</option><option>Business — ₹15,000</option><option>Growth — ₹20,000</option></select></label>
-    <label>Preferred next step<select id="briefNext"><option>Free personalised preview</option><option>15-minute video call</option><option>WhatsApp chat</option></select></label>
-   </form>
-   <label for="briefText" style="font-weight:800;display:block;margin-bottom:8px">Your brief</label>
-   <textarea class="p3-brief" id="briefText" readonly aria-live="polite"></textarea>
-   <div class="p3-actions"><a class="btn btn-wa" id="briefWhatsApp" href="#" target="_blank" rel="noopener">Send brief on WhatsApp</a><button class="btn btn-dark" id="briefCopy" type="button">Copy brief</button><span id="briefStatus" role="status" aria-live="polite"></span></div>
+  <div class="p3-panel reveal" id="fywTool">
+   <p class="sec-tag">Find your website</p>
+   <h3 id="fywTitle" style="font-size:clamp(1.8rem,3vw,2.6rem);letter-spacing:-.02em">What kind of website suits your business?</h3>
+   <p style="color:var(--ink2);margin-top:12px;max-width:68ch">Answer a few simple questions. You will get an honest recommendation — package, price, timeline, style and matching samples. Nothing is sent anywhere until you tap the WhatsApp button at the end, and the free personalised preview remains the best first step.</p>
+   <div class="fyw-progress"><span class="fyw-step-label" id="fywStepLabel">Step 1 of 5</span><span class="fyw-bar" aria-hidden="true"><i id="fywBar"></i></span></div>
+
+   <div class="fyw-step on" data-fyw-step="1">
+    <h4>1. What business do you run?</h4>
+    <p class="fyw-sub">Pick the closest one. This decides what your customers need to do on the website.</p>
+    <div class="fyw-grid biz"><button type="button" class="fyw-card" data-fyw-biz="cafe" aria-pressed="false"><img src="assets/img-5b0dc327d5.webp" alt="" loading="lazy" decoding="async"><span class="fyw-card-in"><b>Café / Restaurant</b><span>Menu, table booking, orders</span></span></button><button type="button" class="fyw-card" data-fyw-biz="salon" aria-pressed="false"><img src="assets/img-499c3e8690.webp" alt="" loading="lazy" decoding="async"><span class="fyw-card-in"><b>Salon / Beauty</b><span>Services, prices, appointments</span></span></button><button type="button" class="fyw-card" data-fyw-biz="retail" aria-pressed="false"><img src="assets/img-0438cce5b9.webp" alt="" loading="lazy" decoding="async"><span class="fyw-card-in"><b>Retail / Kirana</b><span>Products, offers, WhatsApp list</span></span></button><button type="button" class="fyw-card" data-fyw-biz="bakery" aria-pressed="false"><img src="assets/img-a5354dbd9d.webp" alt="" loading="lazy" decoding="async"><span class="fyw-card-in"><b>Bakery / Sweets</b><span>Menu, cakes, custom orders</span></span></button><button type="button" class="fyw-card" data-fyw-biz="gym" aria-pressed="false"><img src="assets/img-676cec0592.webp" alt="" loading="lazy" decoding="async"><span class="fyw-card-in"><b>Gym / Fitness</b><span>Plans, timings, free trial</span></span></button><button type="button" class="fyw-card" data-fyw-biz="clinic" aria-pressed="false"><img src="assets/img-4c29f0af1e.webp" alt="" loading="lazy" decoding="async"><span class="fyw-card-in"><b>Clinic / Healthcare</b><span>Treatments, timings, appointments</span></span></button><button type="button" class="fyw-card" data-fyw-biz="boutique" aria-pressed="false"><img src="assets/img-a62c64246c.webp" alt="" loading="lazy" decoding="async"><span class="fyw-card-in"><b>Boutique / Store</b><span>Collections, catalogue, enquiries</span></span></button><button type="button" class="fyw-card" data-fyw-biz="property" aria-pressed="false"><img src="assets/img-706b18fd48.jpg" alt="" loading="lazy" decoding="async"><span class="fyw-card-in"><b>Property / Hospitality</b><span>Rooms, viewings, enquiries</span></span></button><button type="button" class="fyw-card noimg" data-fyw-biz="other" aria-pressed="false"><span class="fyw-card-in"><b>Other business</b><span>Services, coaching, professional — anything local</span></span></button></div>
+   </div>
+
+   <div class="fyw-step" data-fyw-step="2">
+    <h4>2. What should your website help you achieve?</h4>
+    <p class="fyw-sub">Choose as many as you like. We will recommend only what your business actually needs — nothing extra to manage.</p>
+    <div class="fyw-chips"><button type="button" class="fyw-chip" data-fyw-goal="find" aria-pressed="false">Help customers find my business</button><button type="button" class="fyw-chip" data-fyw-goal="menu" aria-pressed="false">Show menu / services &amp; prices</button><button type="button" class="fyw-chip" data-fyw-goal="whatsapp" aria-pressed="false">Receive WhatsApp enquiries</button><button type="button" class="fyw-chip" data-fyw-goal="booking" aria-pressed="false">Accept appointment / table bookings</button><button type="button" class="fyw-chip" data-fyw-goal="orders" aria-pressed="false">Receive online orders</button><button type="button" class="fyw-chip" data-fyw-goal="sell" aria-pressed="false">Sell products online</button><button type="button" class="fyw-chip" data-fyw-goal="brand" aria-pressed="false">Build a premium brand image</button><button type="button" class="fyw-chip" data-fyw-goal="portfolio" aria-pressed="false">Showcase my previous work</button><button type="button" class="fyw-chip" data-fyw-goal="leads" aria-pressed="false">Generate leads / enquiries</button><button type="button" class="fyw-chip" data-fyw-goal="interactive" aria-pressed="false">Create an interactive / 3D experience</button><button type="button" class="fyw-chip" data-fyw-goal="notsure" aria-pressed="false">I&rsquo;m not sure — recommend something</button></div>
+   </div>
+
+   <div class="fyw-step" data-fyw-step="3">
+    <h4>3. Which look do you prefer?</h4>
+    <p class="fyw-sub">Style is separate from price — a simple website can look premium, and an online store can look clean and minimal. These are real Horizon sample websites.</p>
+    <div class="fyw-grid style"><button type="button" class="fyw-card" data-fyw-style="clean" aria-pressed="false"><img src="assets/img-4c29f0af1e.webp" alt="" loading="lazy" decoding="async"><span class="fyw-card-in"><b>Clean &amp; Minimal</b><span>Light, calm, easy to read</span></span></button><button type="button" class="fyw-card" data-fyw-style="bright" aria-pressed="false"><img src="assets/img-a5354dbd9d.webp" alt="" loading="lazy" decoding="async"><span class="fyw-card-in"><b>Bright &amp; Friendly</b><span>Warm colours, welcoming photos</span></span></button><button type="button" class="fyw-card" data-fyw-style="premium" aria-pressed="false"><img src="assets/img-a62c64246c.webp" alt="" loading="lazy" decoding="async"><span class="fyw-card-in"><b>Premium Dark &amp; Gold</b><span>Black, gold, luxury feel</span></span></button><button type="button" class="fyw-card" data-fyw-style="bold" aria-pressed="false"><img src="assets/img-6ca6e9c6a5.webp" alt="" loading="lazy" decoding="async"><span class="fyw-card-in"><b>Bold &amp; Modern</b><span>Big type, strong colours, energy</span></span></button><button type="button" class="fyw-card" data-fyw-style="elegant" aria-pressed="false"><img src="assets/img-16be957b03.webp" alt="" loading="lazy" decoding="async"><span class="fyw-card-in"><b>Elegant Editorial</b><span>Magazine style, refined, spacious</span></span></button><button type="button" class="fyw-card" data-fyw-style="traditional" aria-pressed="false"><img src="assets/img-cab3bfd561.webp" alt="" loading="lazy" decoding="async"><span class="fyw-card-in"><b>Traditional Indian</b><span>Warm, rich, festive</span></span></button><button type="button" class="fyw-card" data-fyw-style="cinematic" aria-pressed="false"><img src="assets/nocturne-3d.webp" alt="" loading="lazy" decoding="async"><span class="fyw-card-in"><b>Cinematic</b><span>Full-screen photos, immersive scroll</span></span></button><button type="button" class="fyw-card noimg" data-fyw-style="notsure" aria-pressed="false"><span class="fyw-card-in"><b>Not sure</b><span>Recommend a style for my business</span></span></button></div>
+   </div>
+
+   <div class="fyw-step" data-fyw-step="4">
+    <h4>4. How much movement do you want?</h4>
+    <p class="fyw-sub">Some customers love animation; others want it simple and fast. 3D is an option, never a compulsion.</p>
+    <div class="fyw-grid anim"><button type="button" class="fyw-card noimg" data-fyw-anim="static" aria-pressed="false"><span class="fyw-card-in"><b>Static</b><span>No unnecessary movement. Fastest and simplest — best for quick information.</span><span><b>Included</b> in every package</span></span></button><button type="button" class="fyw-card noimg" data-fyw-anim="subtle" aria-pressed="true"><span class="fyw-card-in"><b>Subtle</b><span>Gentle fades and hover effects. Attractive, still fast. A gentle default for local shops.</span><span><b>Included</b> in every package</span></span></button><button type="button" class="fyw-card noimg" data-fyw-anim="dynamic" aria-pressed="false"><span class="fyw-card-in"><b>Dynamic</b><span>Animated sections and interactive elements as customers scroll and tap.</span><span><b>Starter +₹3,000</b> · included in Business/Growth</span></span></button><button type="button" class="fyw-card noimg" data-fyw-anim="immersive" aria-pressed="false"><span class="fyw-card-in"><b>Immersive / 3D</b><span>3D views and cinematic scrolling. Only where it helps customers decide.</span><span><b>Included in Growth</b> (one basic immersive experience) · advanced 3D is Custom ₹20,000+</span></span></button></div>
+   </div>
+
+    <p class="fyw-sub" style="margin-top:14px">Want to see genuine Static examples (no animation at all)? <a href="static-example-cafe.html" target="_blank" rel="noopener">Static café example</a> · <a href="static-example-services.html" target="_blank" rel="noopener">Static services example</a> — both are sample concepts.</p>
+
+   <div class="fyw-step" data-fyw-step="5">
+    <h4>5. How advanced should it be?</h4>
+    <p class="fyw-sub">Two quick checks so we never promise advanced work inside a fixed package. One basic immersive experience is included in Growth; anything beyond is Custom ₹20,000+, feasibility-checked and quoted in writing.</p>
+    <div id="fywDepthWrap">
+     <p style="font-weight:800;margin:6px 0 10px">3D / interactive complexity</p>
+     <div class="fyw-grid anim">
+      <button type="button" class="fyw-card noimg" data-fyw-depth="basic" aria-pressed="true"><span class="fyw-card-in"><b>One basic immersive experience</b><span>One 360° product, seat-view or interactive hero — included in Growth ₹20,000.</span></span></button>
+      <button type="button" class="fyw-card noimg" data-fyw-depth="multiple" aria-pressed="false"><span class="fyw-card-in"><b>Multiple interactive 3D models</b><span>Several 3D products, rooms or scenes customers can explore — Custom ₹20,000+.</span></span></button>
+      <button type="button" class="fyw-card noimg" data-fyw-depth="advanced" aria-pressed="false"><span class="fyw-card-in"><b>Advanced cinematic environment</b><span>A full 3D world / advanced cinematic scrolling — Custom ₹20,000+.</span></span></button>
+     </div>
+    </div>
+    <p style="font-weight:800;margin:18px 0 10px">Advanced functionality (choose any that apply)</p>
+    <div class="fyw-chips">
+     <button type="button" class="fyw-chip" data-fyw-adv="none" aria-pressed="true">None of these</button>
+     <button type="button" class="fyw-chip" data-fyw-adv="accounts" aria-pressed="false">Customer login / accounts</button>
+     <button type="button" class="fyw-chip" data-fyw-adv="inventory" aria-pressed="false">Inventory management</button>
+     <button type="button" class="fyw-chip" data-fyw-adv="dashboard" aria-pressed="false">Admin dashboard</button>
+     <button type="button" class="fyw-chip" data-fyw-adv="backend" aria-pressed="false">Database / backend system</button>
+     <button type="button" class="fyw-chip" data-fyw-adv="integrations" aria-pressed="false">Third-party API integrations</button>
+     <button type="button" class="fyw-chip" data-fyw-adv="automation" aria-pressed="false">AI chatbot / business automation</button>
+    </div>
+   </div>
+
+   <div class="fyw-step" data-fyw-step="6">
+    <h4>What is your preferred budget?</h4>
+    <p class="fyw-sub">Founding prices for our first 3 clients. A higher budget never increases your quote — price follows your requirements. If your goals need more than your budget, we will say so plainly.</p>
+    <div class="fyw-rows"><button type="button" class="fyw-row" data-fyw-budget="starter" aria-pressed="false"><span><b>Around ₹5,000</b><span>Simple one-page website — menu/services, photos, WhatsApp, maps</span></span><span class="fyw-price">Starter</span></button><button type="button" class="fyw-row" data-fyw-budget="dynamic" aria-pressed="false"><span><b>Around ₹8,000–₹10,000</b><span>Animated one-page website — Starter with Dynamic animation</span></span><span class="fyw-price">Starter + Dynamic</span></button><button type="button" class="fyw-row" data-fyw-budget="business" aria-pressed="false"><span><b>Around ₹15,000</b><span>Up to 5 pages with booking / enquiry form to WhatsApp</span></span><span class="fyw-price">Business</span></button><button type="button" class="fyw-row" data-fyw-budget="growth" aria-pressed="false"><span><b>Around ₹20,000</b><span>Online ordering / booking flow, or one basic immersive experience</span></span><span class="fyw-price">Growth</span></button><button type="button" class="fyw-row" data-fyw-budget="custom" aria-pressed="false"><span><b>₹20,000+ Custom</b><span>Advanced 3D or functionality — discussed, feasibility-checked and quoted in writing</span></span><span class="fyw-price">Custom</span></button><button type="button" class="fyw-row" data-fyw-budget="notsure" aria-pressed="false"><span><b>I&rsquo;m not sure</b><span>Recommend the best option for my business</span></span><span class="fyw-price">—</span></button></div>
+   </div>
+
+   <div class="fyw-nav" id="fywNav">
+    <button type="button" class="btn btn-ghost" id="fywBack" hidden>← Back</button>
+    <button type="button" class="btn btn-accent" id="fywNext">Continue <span class="arr" aria-hidden="true">&rarr;</span></button>
+    <span class="fyw-hint" id="fywHint">Pick one — or continue and we will recommend.</span>
+   </div>
+
+   <div class="fyw-result" id="fywResult" aria-live="polite"></div>
   </div>
  </div>
 </section><section class="contact">
@@ -1340,8 +1542,8 @@ body[data-page="home"] .nav-links a[data-nav="home"],body[data-page="about"] .na
   <div class="wrap page-head-in">
     <p class="sec-tag">Samples</p>
     <h1>See what your website <em>could look like</em></h1>
-    <p class="page-head-sub">Sample concepts that show the kind of website we design for local businesses — the same care with design, photos and mobile layout goes into every shop website we build. Pick your business type below to see only samples like yours.</p>
-    <p class="samples-tier-note">These samples show <strong>Business</strong> (₹15,000 — catalogue/gallery plus an enquiry or booking form to WhatsApp, no cart or payment) and <strong>Growth</strong> (₹20,000 — cart, online ordering/booking and payment-link) level websites, and each card is labelled with its level. A <strong>Starter</strong> website (₹5,000) is a simpler one-page version with your menu/services, photos, prices, WhatsApp/call buttons, Google Maps and timings.</p>
+    <p class="page-head-sub">Sample concepts that show the kind of website we design for local businesses — the same care with design, photos and mobile layout goes into every shop website we build. Pick your business type below to see only samples like yours. Every card also shows its design style and animation level — simple and subtle is as valid a choice as cinematic 3D.</p>
+    <p class="samples-tier-note">Every card is labelled with one consistent package level: <strong>Starter</strong> (₹5,000 — one page with menu/services, photos, WhatsApp/call, Google Maps and timings), <strong>Business</strong> (₹15,000 — catalogue/gallery plus an enquiry or booking form to WhatsApp, no cart or payment) and <strong>Growth</strong> (₹20,000 — cart, online ordering/booking and payment-link, with one basic immersive experience where shown). Advanced or multiple 3D and advanced functionality beyond Growth are <strong>Custom ₹20,000+</strong>, quoted individually.</p>
   </div>
 </header>
 <section class="samples-sec">
@@ -1362,7 +1564,7 @@ body[data-page="home"] .nav-links a[data-nav="home"],body[data-page="about"] .na
         <div class="sample-inset" aria-hidden="true"><img decoding="async" src="assets/img-d6410aa781.webp" alt="" loading="lazy"></div>
       </div>
       <div class="sample-body">
-        <div class="sample-tags"><span class="t-concept">Sample concept</span><span class="t-cat">Restaurant / Café</span><span class="t-tier t-growth" title="Growth package level: cart, online ordering/booking flow and payment">Growth level · ₹20,000</span></div>
+        <div class="sample-tags"><span class="t-concept">Sample concept</span><span class="t-cat">Restaurant / Café</span><span class="t-tier t-growth" title="Growth package level: cart, online ordering/booking flow and payment">Growth level · ₹20,000</span><span class="t-style" title="Design style and animation level of this sample">Bold &amp; Modern · Dynamic</span></div>
         <h3>SMASH — <em>Griddle-Forged</em></h3>
         <p>A dark, cinematic website concept for a burger joint — built to make the food look irresistible and ordering effortless on a phone.</p>
         <ul class="sample-feats">
@@ -1382,7 +1584,7 @@ body[data-page="home"] .nav-links a[data-nav="home"],body[data-page="about"] .na
         <div class="sample-inset" aria-hidden="true"><img decoding="async" src="assets/img-22dda1793d.jpg" alt="" loading="lazy"></div>
       </div>
       <div class="sample-body">
-        <div class="sample-tags"><span class="t-concept">Sample concept</span><span class="t-cat">Restaurant / Biryani</span><span class="t-tier t-growth" title="Growth package level: cart, online ordering/booking flow and payment">Growth level · ₹20,000</span></div>
+        <div class="sample-tags"><span class="t-concept">Sample concept</span><span class="t-cat">Restaurant / Biryani</span><span class="t-tier t-growth" title="Growth package level: cart, online ordering/booking flow and payment">Growth level · ₹20,000</span><span class="t-style" title="Design style and animation level of this sample">Traditional Indian · Dynamic</span></div>
         <h3>THE HANDI <em>HOUSE</em></h3>
         <p>A rich, cinematic website concept for a biryani restaurant — steam, saffron and slow-cooked drama, with ordering that feels effortless on a phone.</p>
         <ul class="sample-feats">
@@ -1402,7 +1604,7 @@ body[data-page="home"] .nav-links a[data-nav="home"],body[data-page="about"] .na
         <div class="sample-inset" aria-hidden="true"><img decoding="async" src="assets/img-6105d41579.jpg" alt="" loading="lazy"></div>
       </div>
       <div class="sample-body">
-        <div class="sample-tags"><span class="t-concept">Sample concept</span><span class="t-cat">Pizza / Café — QR Pickup</span><span class="t-tier t-growth" title="Growth package level: cart, online ordering/booking flow and payment">Growth level · ₹20,000</span></div>
+        <div class="sample-tags"><span class="t-concept">Sample concept</span><span class="t-cat">Pizza / Café — QR Pickup</span><span class="t-tier t-growth" title="Growth package level: cart, online ordering/booking flow and payment">Growth level · ₹20,000</span><span class="t-style" title="Design style and animation level of this sample">Bold &amp; Modern · Dynamic</span></div>
         <h3>ANGARA — <em>Build Your Pizza</em></h3>
         <p>A wood-fired website concept for a pizza café where customers build their own pizza, order online, pay online and pick up by QR code — a one-time code the owner scans at the counter, so each order is checked against its code at the counter before handover.</p>
         <ul class="sample-feats">
@@ -1410,7 +1612,7 @@ body[data-page="home"] .nav-links a[data-nav="home"],body[data-page="about"] .na
           <li>Cart with sides &amp; drinks</li>
           <li>Order online, pay online</li>
           <li>Pickup by one-time QR code</li>
-          <li>Owner counter view — scan, verify paid bill, mark delivered</li>
+          <li>QR pickup demo — scan to verify the paid bill</li>
         </ul>
         <a class="btn btn-accent" href="https://narayansingh-robotics.github.io/angara-pizza/" target="_blank" rel="noopener">See live demo <span class="arr" aria-hidden="true">↗</span></a>
         <p class="sample-note">Opens the live ANGARA demo in a new tab — build your pizza on your phone and try the QR pickup flow.</p>
@@ -1423,7 +1625,7 @@ body[data-page="home"] .nav-links a[data-nav="home"],body[data-page="about"] .na
         <div class="sample-inset" aria-hidden="true"><img decoding="async" src="assets/img-35f2c99323.webp" alt="" loading="lazy"></div>
       </div>
       <div class="sample-body">
-        <div class="sample-tags"><span class="t-concept">Sample concept</span><span class="t-cat">Sushi Restaurant</span><span class="t-tier t-growth" title="Growth package level: cart, online ordering/booking flow and payment">Growth level · ₹20,000</span></div>
+        <div class="sample-tags"><span class="t-concept">Sample concept</span><span class="t-cat">Sushi Restaurant</span><span class="t-tier t-growth" title="Growth package level: cart, online ordering/booking flow and payment">Growth level · ₹20,000</span><span class="t-style" title="Design style and animation level of this sample">Cinematic · Dynamic</span></div>
         <h3>KAIRO — <em>The Path of the Ocean</em></h3>
         <p>A cinematic sushi website concept — drag the conveyor belt through six dish worlds and watch the whole page change flavour with every swipe.</p>
         <ul class="sample-feats">
@@ -1442,7 +1644,7 @@ body[data-page="home"] .nav-links a[data-nav="home"],body[data-page="about"] .na
         <span class="sample-live"><i aria-hidden="true"></i>Live demo</span>
       </div>
       <div class="sample-body">
-        <div class="sample-tags"><span class="t-concept">Sample concept</span><span class="t-cat">Cinema / Entertainment</span><span class="t-tier t-growth" title="Growth package level: cart, online ordering/booking flow and payment">Growth level · ₹20,000</span></div>
+        <div class="sample-tags"><span class="t-concept">Sample concept</span><span class="t-cat">Cinema / Entertainment</span><span class="t-tier t-growth" title="Growth package level: cart, online ordering/booking flow and payment">Growth level · ₹20,000</span><span class="t-style" title="Design style and animation level of this sample">Cinematic · Immersive 3D</span></div>
         <h3>NOCTURNE — <em>Cinemas</em></h3>
         <p>An interactive 3D cinema website concept — see the whole hall, tap your seat, fly into it and preview your exact view of the screen before you book.</p>
         <ul class="sample-feats">
@@ -1463,7 +1665,7 @@ body[data-page="home"] .nav-links a[data-nav="home"],body[data-page="about"] .na
         <div class="sample-inset" aria-hidden="true"><img decoding="async" src="assets/img-2bf60c03de.webp" alt="" loading="lazy"></div>
       </div>
       <div class="sample-body">
-        <div class="sample-tags"><span class="t-concept">Sample concept</span><span class="t-cat">Café</span><span class="t-tier t-business" title="Business package level: catalogue/gallery plus enquiry or booking form to WhatsApp, no cart or payment">Business level · ₹15,000</span></div>
+        <div class="sample-tags"><span class="t-concept">Sample concept</span><span class="t-cat">Café</span><span class="t-tier t-business" title="Business package level: catalogue/gallery plus enquiry or booking form to WhatsApp, no cart or payment">Business level · ₹15,000</span><span class="t-style" title="Design style and animation level of this sample">Elegant Editorial · Dynamic</span></div>
         <h3>KAAFI &amp; <em>CO.</em></h3>
         <p>A cream, editorial website concept for a premium café — an auto-playing hero where coffee pours over ice and morphs into a glass, then a takeaway cup, with the full menu and table booking on WhatsApp.</p>
         <ul class="sample-feats">
@@ -1483,7 +1685,7 @@ body[data-page="home"] .nav-links a[data-nav="home"],body[data-page="about"] .na
         <div class="sample-inset" aria-hidden="true"><img decoding="async" src="assets/img-8aef14987a.webp" alt="" loading="lazy"></div>
       </div>
       <div class="sample-body">
-        <div class="sample-tags"><span class="t-concept">Sample concept</span><span class="t-cat">Sneaker Store</span><span class="t-tier t-growth" title="Growth package level: cart, online ordering/booking flow and payment">Growth level · ₹20,000</span></div>
+        <div class="sample-tags"><span class="t-concept">Sample concept</span><span class="t-cat">Sneaker Store</span><span class="t-tier t-growth" title="Growth package level: cart, online ordering/booking flow and payment">Growth level · ₹20,000</span><span class="t-style" title="Design style and animation level of this sample">Bold &amp; Modern · Immersive 3D</span></div>
         <h3>SOLE <em>DISTRICT</em></h3>
         <p>A dark, immersive website concept for a sneaker store — one hero shoe in the spotlight, colourways rotating around it, and the whole page changing colour with every pair.</p>
         <ul class="sample-feats">
@@ -1503,7 +1705,7 @@ body[data-page="home"] .nav-links a[data-nav="home"],body[data-page="about"] .na
         <div class="sample-inset" aria-hidden="true"><img decoding="async" src="assets/img-aead0445e0.webp" alt="" loading="lazy"></div>
       </div>
       <div class="sample-body">
-        <div class="sample-tags"><span class="t-concept">Sample concept</span><span class="t-cat">Perfume / Boutique</span><span class="t-tier t-growth" title="Growth package level: cart, online ordering/booking flow and payment">Growth level · ₹20,000</span></div>
+        <div class="sample-tags"><span class="t-concept">Sample concept</span><span class="t-cat">Perfume / Boutique</span><span class="t-tier t-growth" title="Growth package level: cart, online ordering/booking flow and payment">Growth level · ₹20,000</span><span class="t-style" title="Design style and animation level of this sample">Premium Dark &amp; Gold · Immersive 3D</span></div>
         <h3>NOIR — <em>Maison de Parfum</em></h3>
         <p>A dark, cinematic website concept for a premium perfume boutique — drag to turn the bottle through a full 360 degrees, choose your finish, and order in a few taps.</p>
         <ul class="sample-feats">
@@ -1523,7 +1725,7 @@ body[data-page="home"] .nav-links a[data-nav="home"],body[data-page="about"] .na
         <div class="sample-inset" aria-hidden="true"><img decoding="async" src="assets/img-650f951a75.webp" alt="" loading="lazy"></div>
       </div>
       <div class="sample-body">
-        <div class="sample-tags"><span class="t-concept">Sample concept</span><span class="t-cat">Phone &amp; Electronics Store</span><span class="t-tier t-business" title="Business package level: catalogue/gallery plus enquiry or booking form to WhatsApp, no cart or payment">Business level · ₹15,000</span></div>
+        <div class="sample-tags"><span class="t-concept">Sample concept</span><span class="t-cat">Phone &amp; Electronics Store</span><span class="t-tier t-business" title="Business package level: catalogue/gallery plus enquiry or booking form to WhatsApp, no cart or payment">Business level · ₹15,000</span><span class="t-style" title="Design style and animation level of this sample">Bold &amp; Modern · Dynamic</span></div>
         <h3>VOLTA <em>Electronics</em></h3>
         <p>A dark, neon-charged website concept for a phone and electronics shop — every brand on one wall, hero gadgets in the spotlight, and price enquiries that land straight on WhatsApp.</p>
         <ul class="sample-feats">
@@ -1543,11 +1745,11 @@ body[data-page="home"] .nav-links a[data-nav="home"],body[data-page="about"] .na
         <div class="sample-inset" aria-hidden="true"><img decoding="async" src="assets/img-aabbedcba5.webp" alt="" loading="lazy"></div>
       </div>
       <div class="sample-body">
-        <div class="sample-tags"><span class="t-concept">Sample concept</span><span class="t-cat">Men's Salon</span><span class="t-tier t-business" title="Business package level: catalogue/gallery plus enquiry or booking form to WhatsApp, no cart or payment">Business level · ₹15,000</span></div>
+        <div class="sample-tags"><span class="t-concept">Sample concept</span><span class="t-cat">Men's Salon</span><span class="t-tier t-business" title="Business package level: catalogue/gallery plus enquiry or booking form to WhatsApp, no cart or payment">Business level · ₹15,000</span><span class="t-style" title="Design style and animation level of this sample">Premium Dark &amp; Gold · Dynamic</span></div>
         <h3>RAZOR &amp; <em>RITUAL</em></h3>
-        <p>A black-and-gold luxury website concept for a premium men's salon — a cinematic 3D-depth hero around the barber chair, with services, stylists and appointment booking that feels effortless on a phone.</p>
+        <p>A black-and-gold luxury website concept for a premium men's salon — a cinematic photo-depth hero around the barber chair, with services, stylists and appointment booking that feels effortless on a phone.</p>
         <ul class="sample-feats">
-          <li>Cinematic 3D-depth hero</li>
+          <li>Cinematic photo-depth hero</li>
           <li>Services with prices &amp; filters</li>
           <li>Stylists &amp; grooming packages</li>
           <li>Appointment booking demo</li>
@@ -1563,11 +1765,11 @@ body[data-page="home"] .nav-links a[data-nav="home"],body[data-page="about"] .na
         <div class="sample-inset" aria-hidden="true"><img decoding="async" src="assets/img-b1b5870388.webp" alt="" loading="lazy"></div>
       </div>
       <div class="sample-body">
-        <div class="sample-tags"><span class="t-concept">Sample concept</span><span class="t-cat">Women's Salon</span><span class="t-tier t-business" title="Business package level: catalogue/gallery plus enquiry or booking form to WhatsApp, no cart or payment">Business level · ₹15,000</span></div>
+        <div class="sample-tags"><span class="t-concept">Sample concept</span><span class="t-cat">Women's Salon</span><span class="t-tier t-business" title="Business package level: catalogue/gallery plus enquiry or booking form to WhatsApp, no cart or payment">Business level · ₹15,000</span><span class="t-style" title="Design style and animation level of this sample">Elegant Editorial · Dynamic</span></div>
         <h3>AURELLE <em>Hair &amp; Beauty</em></h3>
-        <p>A premium espresso, cream and gold website concept for a women's hair and beauty salon — a cinematic 3D-depth hero with floating salon tools, services and packages with prices, and appointment booking that feels effortless on a phone.</p>
+        <p>A premium espresso, cream and gold website concept for a women's hair and beauty salon — a cinematic photo-depth hero with floating salon tools, services and packages with prices, and appointment booking that feels effortless on a phone.</p>
         <ul class="sample-feats">
-          <li>Cinematic 3D-depth hero</li>
+          <li>Cinematic photo-depth hero</li>
           <li>Services with prices &amp; filters</li>
           <li>Stylists &amp; beauty packages</li>
           <li>Appointment booking demo</li>
@@ -1583,7 +1785,7 @@ body[data-page="home"] .nav-links a[data-nav="home"],body[data-page="about"] .na
         <div class="sample-inset" aria-hidden="true"><img decoding="async" src="assets/img-3b0d2b95bb.jpg" alt="" loading="lazy"></div>
       </div>
       <div class="sample-body">
-        <div class="sample-tags"><span class="t-concept">Sample concept</span><span class="t-cat">Gym / Strength Club</span><span class="t-tier t-business" title="Business package level: catalogue/gallery plus enquiry or booking form to WhatsApp, no cart or payment">Business level · ₹15,000</span></div>
+        <div class="sample-tags"><span class="t-concept">Sample concept</span><span class="t-cat">Gym / Strength Club</span><span class="t-tier t-business" title="Business package level: catalogue/gallery plus enquiry or booking form to WhatsApp, no cart or payment">Business level · ₹15,000</span><span class="t-style" title="Design style and animation level of this sample">Premium Dark &amp; Gold · Dynamic</span></div>
         <h3>FORGE — <em>Strength Club</em></h3>
         <p>A cinematic website concept for a premium gym — a photo scene tour through the training zones, with membership plans, classes, coaches and free-trial booking that feels effortless on a phone.</p>
         <ul class="sample-feats">
@@ -1603,11 +1805,11 @@ body[data-page="home"] .nav-links a[data-nav="home"],body[data-page="about"] .na
         <div class="sample-inset" aria-hidden="true"><img decoding="async" src="assets/img-9094c0b36d.webp" alt="" loading="lazy"></div>
       </div>
       <div class="sample-body">
-        <div class="sample-tags"><span class="t-concept">Sample concept</span><span class="t-cat">Dental Clinic</span><span class="t-tier t-business" title="Business package level: catalogue/gallery plus enquiry or booking form to WhatsApp, no cart or payment">Business level · ₹15,000</span></div>
+        <div class="sample-tags"><span class="t-concept">Sample concept</span><span class="t-cat">Dental Clinic</span><span class="t-tier t-business" title="Business package level: catalogue/gallery plus enquiry or booking form to WhatsApp, no cart or payment">Business level · ₹15,000</span><span class="t-style" title="Design style and animation level of this sample">Clean &amp; Minimal · Dynamic</span></div>
         <h3>IVORY &amp; ARC <em>Dental Studio</em></h3>
-        <p>A cream-and-bronze luxury website concept for a premium dental clinic — a glossy 3D-depth tooth hero, treatments with prices, and consultation booking that feels effortless on a phone.</p>
+        <p>A cream-and-bronze luxury website concept for a premium dental clinic — a glossy photo-depth tooth hero, treatments with prices, and consultation booking that feels effortless on a phone.</p>
         <ul class="sample-feats">
-          <li>Cinematic 3D-depth hero</li>
+          <li>Cinematic photo-depth hero</li>
           <li>Treatments with prices &amp; details</li>
           <li>Before/after smile slider</li>
           <li>Consultation booking demo</li>
@@ -1623,7 +1825,7 @@ body[data-page="home"] .nav-links a[data-nav="home"],body[data-page="about"] .na
         <div class="sample-inset" aria-hidden="true"><img decoding="async" src="assets/img-4ae275a96a.jpg" alt="" loading="lazy"></div>
       </div>
       <div class="sample-body">
-        <div class="sample-tags"><span class="t-concept">Sample concept</span><span class="t-cat">Real Estate / Property Booking</span><span class="t-tier t-business" title="Business package level: catalogue/gallery plus enquiry or booking form to WhatsApp, no cart or payment">Business level · ₹15,000</span></div>
+        <div class="sample-tags"><span class="t-concept">Sample concept</span><span class="t-cat">Real Estate / Property Booking</span><span class="t-tier t-business" title="Business package level: catalogue/gallery plus enquiry or booking form to WhatsApp, no cart or payment">Business level · ₹15,000</span><span class="t-style" title="Design style and animation level of this sample">Elegant Editorial · Dynamic</span></div>
         <h3>VELMARA — <em>Twin Residences</em></h3>
         <p>A cinematic website concept for a luxury twin-tower residence — towers over lawns and a lake, rooms you can walk through, and viewings buyers can book in a few taps.</p>
         <ul class="sample-feats">
@@ -1644,7 +1846,7 @@ body[data-page="home"] .nav-links a[data-nav="home"],body[data-page="about"] .na
         <div class="sample-inset" aria-hidden="true"><img decoding="async" src="assets/img-4e164207bf.webp" alt="" loading="lazy"></div>
       </div>
       <div class="sample-body">
-        <div class="sample-tags"><span class="t-concept">Sample concept</span><span class="t-cat">Kirana / Grocery</span><span class="t-tier t-starter" title="Starter package level: one-page website with prices, photos, WhatsApp/call buttons, Google Maps and timings">Starter level · ₹5,000</span></div>
+        <div class="sample-tags"><span class="t-concept">Sample concept</span><span class="t-cat">Kirana / Grocery</span><span class="t-tier t-starter" title="Starter package level: one-page website with prices, photos, WhatsApp/call buttons, Google Maps and timings">Starter level · ₹5,000</span><span class="t-style" title="Design style and animation level of this sample">Bright &amp; Friendly · Subtle</span></div>
         <h3>GUPTA KIRANA — <em>General Store</em></h3>
         <p>A warm one-page website concept for a neighbourhood kirana store — daily items with prices, today's offers and a WhatsApp list sender, so customers check before they call.</p>
         <ul class="sample-feats">
@@ -1664,7 +1866,7 @@ body[data-page="home"] .nav-links a[data-nav="home"],body[data-page="about"] .na
         <div class="sample-inset" aria-hidden="true"><img decoding="async" src="assets/img-90fadf11df.webp" alt="" loading="lazy"></div>
       </div>
       <div class="sample-body">
-        <div class="sample-tags"><span class="t-concept">Sample concept</span><span class="t-cat">Bakery</span><span class="t-tier t-starter" title="Starter package level: one-page website with menu, photos, WhatsApp/call buttons, Google Maps and timings">Starter level · ₹5,000</span></div>
+        <div class="sample-tags"><span class="t-concept">Sample concept</span><span class="t-cat">Bakery</span><span class="t-tier t-starter" title="Starter package level: one-page website with menu, photos, WhatsApp/call buttons, Google Maps and timings">Starter level · ₹5,000</span><span class="t-style" title="Design style and animation level of this sample">Bright &amp; Friendly · Subtle</span></div>
         <h3>THE DAILY CRUMB — <em>Bakery</em></h3>
         <p>A warm one-page website concept for a neighbourhood bakery — cakes and bakes with prices, and a custom-cake enquiry that lands straight on WhatsApp.</p>
         <ul class="sample-feats">
@@ -1682,6 +1884,11 @@ body[data-page="home"] .nav-links a[data-nav="home"],body[data-page="about"] .na
       <h3 id="sampleEmptyTitle">This sample is on the way</h3>
       <p id="sampleEmptyText"></p>
       <button class="btn btn-accent js-sample-show-all" type="button">See all sample websites</button>
+    </div>
+    <div class="p3-panel reveal" id="staticExamples" style="margin-top:28px">
+      <p class="sec-tag">Static examples</p><h3>Prefer a website with no animation at all?</h3>
+      <p>These two genuine Static examples have zero animation or scroll effects — fast, simple and premium. They are sample concepts, separate from the 16 samples above, and Static is included in every package.</p>
+      <p style="margin-top:14px"><a class="btn btn-dark" href="static-example-cafe.html" target="_blank" rel="noopener">Static café example</a> <a class="btn btn-dark" href="static-example-services.html" target="_blank" rel="noopener">Static services example</a></p>
     </div>
     <p class="sample-more reveal">More sample websites are on the way — with more cafés, bakeries and stores to follow.</p>
     <div class="page-cta reveal">
@@ -1727,47 +1934,92 @@ body[data-page="home"] .nav-links a[data-nav="home"],body[data-page="about"] .na
       <article class="plan reveal" data-tilt-sm>
         <span class="tag">Founding price · first 3 clients</span>
         <h3>Starter</h3>
-        <p class="for">One-page website — first preview in 2–3 days, live in 5–7 days. Perfect for most shops.</p>
-        <div class="amount"><span class="now">₹5,000</span></div>
-        <p class="milestones">₹2,500 to start · ₹2,500 after you approve the finished website, before launch</p>
-        <ul>
+        <p class="for">One-page website — first preview in 2–3 days, live in 5–7 days. For shops that need a clear one-page presence.</p>
+        <div class="amount"><span class="now" id="starterAmount" aria-live="polite">₹5,000</span></div>
+        <p class="milestones" id="starterMilestones">₹2,500 to start · ₹2,500 after you approve the finished website, before launch</p>
+        <figure class="plan-sample"><a href="https://narayansingh-robotics.github.io/gupta-kirana-starter-sample/" target="_blank" rel="noopener"><img src="assets/img-0438cce5b9.webp" alt="GUPTA KIRANA Starter sample website preview" loading="lazy" decoding="async" width="640" height="360"><figcaption><b>GUPTA KIRANA</b> · Starter sample concept — tap to view</figcaption></a></figure>
+        <ul class="plan-feats">
           <li>One-page website with your menu/services and prices</li>
           <li>Photo gallery, timings and offers</li>
           <li>WhatsApp, call and Google Maps buttons</li>
           <li>Instagram link and counter QR code</li>
-          <li>Two combined revision rounds included</li>
         </ul>
-        <button class="btn btn-dark" data-book="starter" type="button">Book Starter — pay ₹2,500 to start</button>
+        <details class="plan-more"><summary>See all features</summary>
+        <ul>
+          <li>Two combined revision rounds included</li>
+          <li>Static/Subtle animation included</li>
+        </ul></details>
+        <label class="plan-toggle" for="starterDynamic"><input type="checkbox" id="starterDynamic" aria-describedby="starterDynamicNote"><span>Add Dynamic animation +₹3,000<small id="starterDynamicNote">Animated sections as customers scroll — total ₹8,000 (₹4,000 + ₹4,000)</small></span></label>
+        <p class="addon-line">Prefer no animation? See <a href="static-example-cafe.html" target="_blank" rel="noopener">genuine Static examples</a> — included in Starter.</p>
+        <div class="cta-slot" style="margin-top:16px">
+        <a class="btn btn-dark" data-book="starter" href="?pkg=starter#book" id="starterBookBtn">Book Starter — pay ₹2,500 to start</a>
+        <a class="btn btn-accent" id="starterDynamicBtn" data-book="starter-dynamic" href="?pkg=starter-dynamic#book" hidden>Book Starter + Dynamic — ₹8,000 (₹4,000 to start)</a>
+        </div>
       </article>
       <article class="plan featured reveal" style="--d:.08s" data-tilt-sm>
-        <span class="tag">Recommended</span>
+        <span class="tag">Recommended for enquiries &amp; bookings</span>
         <h3>Business</h3>
         <p class="for">Up to 5 pages — first preview in 3–4 days, live in 7–9 days. For businesses that need more room.</p>
         <div class="amount"><span class="now">₹15,000</span></div>
         <p class="milestones">₹4,500 to start · ₹6,000 after first-preview approval · ₹4,500 after final approval, before launch</p>
-        <ul>
+        <p class="anim-included"><span aria-hidden="true">✦</span> Dynamic animation included</p>
+        <figure class="plan-sample"><a href="https://narayansingh-robotics.github.io/kaafi-and-co-cafe/" target="_blank" rel="noopener"><img src="assets/img-5b0dc327d5.webp" alt="KAAFI &amp; CO. Business sample website preview" loading="lazy" decoding="async" width="640" height="360"><figcaption><b>KAAFI &amp; CO.</b> · Business sample concept — tap to view</figcaption></a></figure>
+        <ul class="plan-feats">
           <li>Everything in Starter, across up to 5 pages</li>
           <li>Bigger gallery and offers section</li>
           <li>Enquiry / booking form that reaches your WhatsApp</li>
           <li>Google Business Profile setup or fix</li>
-          <li>Two combined revision rounds included</li>
         </ul>
-        <button class="btn btn-accent" data-book="business" type="button">Book Business — pay ₹4,500 to start</button>
+        <details class="plan-more"><summary>See all features</summary>
+        <ul>
+          <li>Two combined revision rounds included</li>
+          <li>Dynamic animation included — no extra charge</li>
+        </ul></details>
+        <a class="btn btn-accent" data-book="business" href="?pkg=business#book">Book Business — pay ₹4,500 to start</a>
       </article>
       <article class="plan reveal" style="--d:.16s" data-tilt-sm>
-        <span class="tag">Orders &amp; bookings built in</span>
+        <span class="tag">Recommended for online orders</span>
         <h3>Growth</h3>
         <p class="for">Orders and bookings built in — first preview in 4–5 days, live in 9–10 days.</p>
         <div class="amount"><span class="now">₹20,000</span></div>
         <p class="milestones">₹6,000 to start · ₹8,000 after first-preview approval · ₹6,000 after final approval, before launch</p>
-        <ul>
+        <p class="anim-included"><span aria-hidden="true">✦</span> Dynamic animation included</p>
+        <figure class="plan-sample"><a href="https://narayansingh-robotics.github.io/nocturne-cinemas/" target="_blank" rel="noopener"><img src="assets/nocturne-3d.webp" alt="NOCTURNE Cinemas Growth sample website preview with 3D seat view" loading="lazy" decoding="async" width="640" height="360"><figcaption><b>NOCTURNE Cinemas</b> · Growth sample concept — tap to view</figcaption></a></figure>
+        <ul class="plan-feats">
           <li>Everything in Business</li>
           <li>Online order / booking flow to your WhatsApp, with a payment link/gateway in your own account</li>
           <li>WhatsApp catalogue setup</li>
           <li>QR standee design for your counter</li>
-          <li>1 month of free updates</li>
         </ul>
-        <button class="btn btn-dark" data-book="growth" type="button">Book Growth — pay ₹6,000 to start</button>
+        <details class="plan-more"><summary>See all features</summary>
+        <ul>
+          <li>1 month of free updates</li>
+          <li>Dynamic animation included — no extra charge</li>
+          <li>Includes one basic immersive experience (one 360° product, seat-view or interactive hero)</li>
+        </ul></details>
+        <a class="btn btn-dark" data-book="growth" href="?pkg=growth#book">Book Growth — pay ₹6,000 to start</a>
+      </article>
+      <article class="plan plan-custom reveal" style="--d:.24s" data-tilt-sm>
+        <span class="tag">Built around you</span>
+        <h3>Custom</h3>
+        <p class="for">Built around your unique requirements — timeline confirmed in writing after a short scoping discussion.</p>
+        <div class="amount"><span class="now">₹20,000+</span></div>
+        <p class="milestones">Quoted in writing · milestone payments as you approve each stage</p>
+        <p class="quote-note"><strong>Advanced functionality is quoted individually</strong> after a short discussion — feasibility-checked, with a written quote before any work starts.</p>
+        <figure class="plan-sample"><a href="https://narayansingh-robotics.github.io/noir-parfum/" target="_blank" rel="noopener"><img src="assets/img-a62c64246c.webp" alt="NOIR Maison de Parfum immersive sample website preview" loading="lazy" decoding="async" width="640" height="360"><figcaption><b>NOIR — Maison de Parfum</b> · Growth-level basic immersive sample — advanced versions are Custom, quoted individually</figcaption></a></figure>
+        <ul class="plan-feats">
+          <li>Bespoke website design</li>
+          <li>Advanced animations and 3D experiences, discussed and scoped with you</li>
+          <li>Advanced functionality — full store, accounts, inventory, dashboard, backend, automation or integrations</li>
+        </ul>
+        <details class="plan-more"><summary>See all features</summary>
+        <ul>
+          <li>Custom development timeline</li>
+          <li>Complete ownership and handover</li>
+          <li>Advanced functionality is quoted individually after a short discussion — feasibility-checked, written quote before work</li>
+        </ul></details>
+        <a class="btn btn-accent" href="https://wa.me/919211226933?text=Hello%20Narayan%2C%20I%20want%20to%20discuss%20a%20custom%20website%20quote%20for%20my%20business." target="_blank" rel="noopener">Request a custom quote</a>
+        <p class="addon-line">Free consultation before commitment.</p>
       </article>
     </div>
     <div class="price-notes reveal">
@@ -1780,15 +2032,17 @@ body[data-page="home"] .nav-links a[data-nav="home"],body[data-page="about"] .na
 
     <div class="first-year reveal">
       <h3>Your total first-year cost</h3>
-      <p class="fy-sub">Package price plus your domain — the full picture before you book. Standard hosting carries no extra studio charge. Optional maintenance (₹499/month) is not included below; payment-gateway charges and add-ons, if you choose them, are extra and told to you upfront.</p>
+      <p class="fy-sub">Package price plus your domain — the full picture before you book. Standard hosting carries no extra studio charge. Optional maintenance is shown both ways below — annual plan ₹4,999/year added in the last row (monthly plan is ₹499/month = ₹5,988/year); payment-gateway charges and add-ons, if you choose them, are extra and told to you upfront.</p>
       <div class="fy-scroll">
       <table class="fy-table">
-        <thead><tr><th></th><th>Starter</th><th>Business</th><th>Growth</th></tr></thead>
+        <thead><tr><th></th><th>Starter</th><th>Starter + Dynamic</th><th>Business</th><th>Growth</th><th>Custom</th></tr></thead>
         <tbody>
-          <tr><td>Website package</td><td>₹5,000</td><td>₹15,000</td><td>₹20,000</td></tr>
-          <tr><td>Domain (your name, per year)</td><td>₹800–₹1,500</td><td>₹800–₹1,500</td><td>₹800–₹1,500</td></tr>
-          <tr><td>Standard hosting</td><td>No extra studio charge</td><td>No extra studio charge</td><td>No extra studio charge</td></tr>
-          <tr class="fy-total"><td>First-year total</td><td>₹5,800–₹6,500</td><td>₹15,800–₹16,500</td><td>₹20,800–₹21,500</td></tr>
+          <tr><td>Website package</td><td>₹5,000</td><td>₹8,000</td><td>₹15,000</td><td>₹20,000</td><td>₹20,000+ quoted</td></tr>
+          <tr><td>Domain (your name, per year)</td><td>₹800–₹1,500</td><td>₹800–₹1,500</td><td>₹800–₹1,500</td><td>₹800–₹1,500</td><td>₹800–₹1,500</td></tr>
+          <tr><td>Standard hosting</td><td>No extra studio charge</td><td>No extra studio charge</td><td>No extra studio charge</td><td>No extra studio charge</td><td>Quoted if advanced</td></tr>
+          <tr class="fy-total"><td>First-year total (without maintenance)</td><td>₹5,800–₹6,500</td><td>₹8,800–₹9,500</td><td>₹15,800–₹16,500</td><td>₹20,800–₹21,500</td><td>Quoted + domain</td></tr>
+          <tr><td>Optional maintenance (annual plan)</td><td>₹4,999/yr</td><td>₹4,999/yr</td><td>₹4,999/yr</td><td>₹4,999/yr</td><td>₹4,999/yr</td></tr>
+          <tr class="fy-total"><td>First-year total with annual maintenance</td><td>₹10,799–₹11,499</td><td>₹13,799–₹14,499</td><td>₹20,799–₹21,499</td><td>₹25,799–₹26,499</td><td>Quoted + domain + ₹4,999</td></tr>
         </tbody>
       </table>
       </div>
@@ -1815,8 +2069,10 @@ body[data-page="home"] .nav-links a[data-nav="home"],body[data-page="about"] .na
       <p>Choose a package to preview a sample quote. This is a sample only — your written confirmation on WhatsApp/email is the final quote.</p>
       <div class="p3-seg" role="group" aria-label="Choose package for sample quote">
         <button type="button" data-quote-plan="starter" aria-pressed="true">Starter ₹5,000</button>
+        <button type="button" data-quote-plan="starter-dynamic" aria-pressed="false">Starter + Dynamic ₹8,000</button>
         <button type="button" data-quote-plan="business" aria-pressed="false">Business ₹15,000</button>
         <button type="button" data-quote-plan="growth" aria-pressed="false">Growth ₹20,000</button>
+        <button type="button" data-quote-plan="custom" aria-pressed="false">Custom ₹20,000+</button>
       </div>
       <div class="p3-quote" id="quoteBox" aria-live="polite"></div>
       <label style="display:flex;gap:10px;align-items:center;margin-top:18px;font-weight:700"><input type="checkbox" id="quoteMaintenance" style="width:22px;height:22px"> Add optional maintenance to the sample (₹499/month or ₹4,999/year)</label>
@@ -1847,6 +2103,7 @@ body[data-page="home"] .nav-links a[data-nav="home"],body[data-page="about"] .na
     <h2 class="book-card-title">Choose your package</h2>
     <div class="pay-toggle pkg-select" role="radiogroup" aria-label="Choose your package">
       <label><input type="radio" name="pkgChoice" value="starter" aria-label="Starter package, 5,000 rupees" checked>Starter<small>₹5,000 · ₹2,500 to start</small></label>
+      <label><input type="radio" name="pkgChoice" value="starter-dynamic" aria-label="Starter plus Dynamic package, 8,000 rupees">Starter + Dynamic<small>₹8,000 · ₹4,000 to start</small></label>
       <label><input type="radio" name="pkgChoice" value="business" aria-label="Business package, 15,000 rupees">Business<small>₹15,000 · ₹4,500 to start</small></label>
       <label><input type="radio" name="pkgChoice" value="growth" aria-label="Growth package, 20,000 rupees">Growth<small>₹20,000 · ₹6,000 to start</small></label>
     </div>
@@ -1964,7 +2221,7 @@ body[data-page="home"] .nav-links a[data-nav="home"],body[data-page="about"] .na
     <div class="qa-wrap">
     <div class="faq reveal">
       <details><summary>Can I see my website before I pay?</summary><p>Yes. Ask on WhatsApp for a <strong>free personalised preview with your shop's own name</strong> before you pay anything, and take an optional <strong>15-minute video call</strong> with me, Narayan Singh, the founder. Your package, total price, milestones, timeline and refund terms are also confirmed in writing before any payment.</p></details>
-      <details><summary>How do I pay?</summary><p>By UPI on this website — GPay, PhonePe, Paytm or any UPI app. Choose a package, scan the QR code or tap “Open UPI app”, and the exact first-milestone amount is filled in for you. <strong>We never ask for full payment upfront.</strong> Starter: ₹2,500 to start, ₹2,500 after you approve the finished website, before launch. Business: ₹4,500 to start, ₹6,000 after you approve the first preview, ₹4,500 after final approval, before launch. Growth: ₹6,000 / ₹8,000 / ₹6,000 at the same stages. After each payment you get a receipt once we verify it, within 2 working hours.</p></details>
+      <details><summary>How do I pay?</summary><p>By UPI on this website — GPay, PhonePe, Paytm or any UPI app. Choose a package, scan the QR code or tap “Open UPI app”, and the exact first-milestone amount is filled in for you. <strong>We never ask for full payment upfront.</strong> Starter: ₹2,500 to start, ₹2,500 after you approve the finished website, before launch. Starter + Dynamic: ₹8,000 total, ₹4,000 to start and ₹4,000 at the same final stage. Business: ₹4,500 to start, ₹6,000 after you approve the first preview, ₹4,500 after final approval, before launch. Growth: ₹6,000 / ₹8,000 / ₹6,000 at the same stages. After each payment you get a receipt once we verify it, within 2 working hours.</p></details>
       <details><summary>What if I change my mind?</summary><p>Founding-client refund: full refund of your first payment within 7 days of payment — even if your first preview has been shared — as long as the final website has not been approved for launch. Domain registration cost, once the domain is registered in your name, is not refundable.</p></details>
       <details><summary>What do I need to provide?</summary><p>Just your menu or service list with prices, a few good photos of your shop or work, your timings and your location. I will send you a simple checklist on WhatsApp — phone photos are fine.</p></details>
       <details><summary>How long will it take?</summary><p>We first share a design preview, take your feedback, then complete the final website and testing before launch. Starter: first preview in 2–3 days, live in 5–7 days. Business: first preview in 3–4 days, live in 7–9 days. Growth: first preview in 4–5 days, live in 9–10 days. Timelines start once we receive your complete details and photos.</p></details>
@@ -1977,6 +2234,7 @@ body[data-page="home"] .nav-links a[data-nav="home"],body[data-page="about"] .na
       <details><summary>What will I pay next year?</summary><p>Only your domain renewal at actual cost (about ₹800–₹1,500/year), plus maintenance at ₹499/month only if you choose it. Standard hosting carries no extra studio charge, and your website keeps running without maintenance.</p></details>
       <details><summary>How do I request a refund?</summary><p>Message us on WhatsApp (9211226933) or email hello@horizonmarketinsights.com within 7 days of your first payment. Approved refunds are sent to your original UPI account within 3 working days of approval. Domain registration cost, once the domain is registered in your name, is not refundable.</p></details>
       <details><summary>How is my customers' information protected?</summary><p>Enquiries and orders from your website go to your own WhatsApp and your own accounts — customer money goes directly to you. We do not sell your data or your customers' data, and we never ask for anyone's OTP, UPI PIN or bank password.</p></details>
+      <details><summary>What if I need a full online store, dashboard or advanced 3D?</summary><p>That is a <strong>Custom — ₹20,000+</strong> build, discussed, feasibility-checked and quoted in writing after a short discussion — for example a full online store with customer accounts or inventory, your own order dashboard, or advanced 3D beyond one interactive flow. Growth (₹20,000) covers an online order/booking flow to your WhatsApp with a payment link/gateway in your own account. Anything beyond that is scoped and priced in writing before work starts, paid in milestones like every package — never promised inside ₹20,000.</p></details>
       <details><summary>Do you guarantee more sales?</summary><p>No — nobody truthfully can. What your website does is make it easy for customers who already find you on Google or Instagram to see your menu and prices and reach you in one tap, instead of going to the next shop.</p></details>
     </div>
     <div class="page-cta reveal">
@@ -1991,7 +2249,7 @@ body[data-page="home"] .nav-links a[data-nav="home"],body[data-page="about"] .na
 <header class="page-head"><div class="wrap page-head-in"><p class="sec-tag">Trust &amp; Transparency</p><h1>Verify us <em>before you pay</em></h1><p class="page-head-sub">Everything a careful business owner should check — identity, payments, refunds, ownership and support — in one place.</p></div></header>
 <section><div class="wrap"><div class="legal-wrap legal">
 <h2>Business identity</h2><p><strong>Horizon Web Studio</strong>, founded by <strong>Narayan Singh</strong>, serving local businesses across India. Email: <a href="mailto:hello@horizonmarketinsights.com">hello@horizonmarketinsights.com</a> · WhatsApp: <a href="https://wa.me/919211226933" target="_blank" rel="noopener">9211226933</a> · Hours: Mon–Sat, 10 AM–10 PM · <a href="https://www.instagram.com/horizonwebstudio.in/" target="_blank" rel="noopener">Instagram @horizonwebstudio.in</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Horizon+Web+Studio+Gurugram" target="_blank" rel="noopener">Find us on Google</a>. Payments are received by Narayan Singh — that is the payee name your UPI app will show.</p>
-<h2>Payment protection</h2><p>You pay by UPI in milestones as you approve each stage — never full payment upfront. Starter ₹2,500 + ₹2,500 · Business ₹4,500 / ₹6,000 / ₹4,500 · Growth ₹6,000 / ₹8,000 / ₹6,000. Package, total, milestones, timeline and refund terms are confirmed in writing before payment. You receive a booking acknowledgement instantly and an invoice/receipt after UTR verification, within 2 working hours.</p>
+<h2>Payment protection</h2><p>You pay by UPI in milestones as you approve each stage — never full payment upfront. Starter ₹2,500 + ₹2,500 · Starter + Dynamic ₹8,000 (₹4,000 + ₹4,000) · Business ₹4,500 / ₹6,000 / ₹4,500 · Growth ₹6,000 / ₹8,000 / ₹6,000. Package, total, milestones, timeline and refund terms are confirmed in writing before payment. You receive a booking acknowledgement instantly and an invoice/receipt after UTR verification, within 2 working hours.</p>
 <h2>Refund policy</h2><p>Full refund of your first payment within 7 days of payment — even if your first preview has been shared — as long as the final website has not been approved for launch. Approved refunds go to your original UPI account within 3 working days of approval. Domain cost, once registered in your name, is not refundable.</p>
 <h2>Website ownership &amp; handover</h2><p>Your domain is registered in your own name at actual cost (about ₹800–₹1,500/year). On final payment and launch you receive admin/access, website files, backup and counter QR code. No lock-in — another developer can take over anytime.</p>
 <h2>Sample documents</h2><p>See exactly what you will receive before you pay:</p><ul>
@@ -2067,7 +2325,7 @@ body[data-page="home"] .nav-links a[data-nav="home"],body[data-page="about"] .na
 <section class="legal-sec">
   <div class="wrap">
     <div class="legal-wrap legal">
-      <p class="legal-meta">Horizon Web Studio · Founded by Narayan Singh · Effective 2 January 2027</p>
+      <p class="legal-meta">Horizon Web Studio · Founded by Narayan Singh · Effective 2 January 2027 · Version 1.5</p>
       <h2>Who you are dealing with</h2>
       <p>Horizon Web Studio is founded by Narayan Singh. Payments are received by Narayan Singh, so that is the payee name your UPI app will show. Reach us on WhatsApp at <a href="https://wa.me/919211226933" target="_blank" rel="noopener">9211226933</a> or by email at <a href="mailto:hello@horizonmarketinsights.com">hello@horizonmarketinsights.com</a> (Mon–Sat, 10 AM–10 PM).</p>
       <h2>Packages and prices</h2>
@@ -2076,6 +2334,14 @@ body[data-page="home"] .nav-links a[data-nav="home"],body[data-page="about"] .na
         <li><strong>Starter — ₹5,000</strong> · ₹2,500 to start · ₹2,500 after you approve the finished website, before launch</li>
         <li><strong>Business — ₹15,000</strong> · ₹4,500 to start · ₹6,000 after first-preview approval · ₹4,500 after final approval, before launch</li>
         <li><strong>Growth — ₹20,000</strong> · ₹6,000 to start · ₹8,000 after first-preview approval · ₹6,000 after final approval, before launch</li>
+        <li><strong>Custom — ₹20,000+</strong> · advanced functionality and advanced/multiple 3D are discussed, feasibility-checked and quoted individually in writing before work starts; milestone payments as you approve each stage.</li>
+      </ul>
+      <h2>Animation pricing</h2>
+      <ul>
+        <li><strong>Static and Subtle</strong> animation are included in every package.</li>
+        <li><strong>Dynamic</strong> animation is included in Business and Growth at no extra charge. On Starter it is an optional add-on: <strong>Starter + Dynamic — ₹8,000</strong> (₹5,000 + ₹3,000), paid ₹4,000 to start · ₹4,000 after you approve the finished website, before launch.</li>
+        <li><strong>Immersive / 3D:</strong> Growth includes <strong>one basic immersive experience</strong> (one 360° product, seat-view or interactive hero). Multiple interactive 3D models or an advanced cinematic environment are <strong>Custom ₹20,000+</strong>, quoted individually.</li>
+        <li>You are never charged twice for animation already included in your package, and choosing a higher budget never increases your quote — price follows your requirements.</li>
       </ul>
       <h2>Before you pay</h2>
       <p>Ask for a <strong>free personalised preview with your shop's own name</strong> and an <strong>optional 15-minute video call</strong> with the founder before paying anything. Your package, total price, milestones, timeline and refund terms are <strong>confirmed in writing</strong> on WhatsApp or email before payment.</p>
@@ -2088,6 +2354,7 @@ body[data-page="home"] .nav-links a[data-nav="home"],body[data-page="about"] .na
         <li><strong>Starter:</strong> first preview in 2–3 days, live in 5–7 days</li>
         <li><strong>Business:</strong> first preview in 3–4 days, live in 7–9 days</li>
         <li><strong>Growth:</strong> first preview in 4–5 days, live in 9–10 days</li>
+        <li><strong>Custom:</strong> timeline confirmed in writing after a short scoping discussion</li>
       </ul>
       <p>Timelines start once we receive your complete details and photos.</p>
       <h2>Changes</h2>
@@ -2171,19 +2438,74 @@ var PAYMENT_CONFIG = {
   contactEmail: ""
 };
 
-var PACKAGES = {
-  starter:  { name: "Starter",  price: 5000,  milestones: [
-    { label: "To start", amount: 2500 },
-    { label: "After you approve the finished website, before launch", amount: 2500 } ] },
-  business: { name: "Business", price: 15000, milestones: [
-    { label: "To start", amount: 4500 },
-    { label: "After first-preview approval", amount: 6000 },
-    { label: "After final approval, before launch", amount: 4500 } ] },
-  growth:   { name: "Growth",   price: 20000, milestones: [
-    { label: "To start", amount: 6000 },
-    { label: "After first-preview approval", amount: 8000 },
-    { label: "After final approval, before launch", amount: 6000 } ] }
+/* ============================================================
+   CENTRAL PRICING — the ONE source of truth for every price on
+   this site. The recommendation tool, pricing cards + Dynamic
+   toggle, sample quotation generator, booking form, UPI/QR
+   amount, WhatsApp/email summaries and invoice/acknowledgement
+   text ALL derive from this object. Change a price here and
+   every dynamic surface follows. (Static HTML text is the
+   no-JS fallback and is hydrated from here on load below.)
+   ============================================================ */
+var PRICING = {
+  domain: { min: 800, max: 1500 },              /* per year, at actual cost, client's name */
+  maintenance: { monthly: 499, annual: 4999 },  /* optional */
+  dynamicAddon: 3000,                           /* Starter only; included in Business/Growth */
+  customFrom: 20000,                            /* Custom ₹20,000+, quoted individually */
+  packages: {
+    starter:  { name: "Starter",  price: 5000,  milestones: [
+      { label: "To start", amount: 2500 },
+      { label: "After you approve the finished website, before launch", amount: 2500 } ] },
+    business: { name: "Business", price: 15000, milestones: [
+      { label: "To start", amount: 4500 },
+      { label: "After first-preview approval", amount: 6000 },
+      { label: "After final approval, before launch", amount: 4500 } ] },
+    growth:   { name: "Growth",   price: 20000, milestones: [
+      { label: "To start", amount: 6000 },
+      { label: "After first-preview approval", amount: 8000 },
+      { label: "After final approval, before launch", amount: 6000 } ] },
+    custom:   { name: "Custom",   price: null } /* quoted individually from customFrom */
+  }
 };
+/* Starter + Dynamic is DERIVED (Starter + dynamicAddon, 50/50),
+   never typed separately — it cannot drift from Starter. */
+(function(){
+  var st = PRICING.packages.starter, total = st.price + PRICING.dynamicAddon;
+  PRICING.packages["starter-dynamic"] = {
+    name: "Starter + Dynamic", price: total,
+    milestones: st.milestones.map(function(m){
+      return { label: m.label, amount: total / st.milestones.length };
+    })
+  };
+})();
+window.PRICING = PRICING;
+/* Bookable packages (Custom is quote-only, no booking radio). */
+var PACKAGES = {
+  starter: PRICING.packages.starter,
+  "starter-dynamic": PRICING.packages["starter-dynamic"],
+  business: PRICING.packages.business,
+  growth: PRICING.packages.growth
+};
+window.PACKAGES = PACKAGES;
+function priceRange(price, withMaintenance){
+  var lo = price + PRICING.domain.min, hi = price + PRICING.domain.max;
+  if (withMaintenance) { lo += PRICING.maintenance.annual; hi += PRICING.maintenance.annual; }
+  return "₹" + lo.toLocaleString("en-IN") + "–₹" + hi.toLocaleString("en-IN");
+}
+window.__priceRange = priceRange;
+/* Hydrate static price labels from PRICING so even the visible
+   fallback text is driven by the central config on load. */
+(function(){
+  function fmt(n){ return "₹" + n.toLocaleString("en-IN"); }
+  document.querySelectorAll("[data-quote-plan]").forEach(function(b){
+    var k = b.getAttribute("data-quote-plan"), pk = PRICING.packages[k];
+    if (pk) b.textContent = pk.name + " " + (pk.price ? fmt(pk.price) : fmt(PRICING.customFrom) + "+");
+  });
+  document.querySelectorAll('input[name="pkgChoice"]').forEach(function(r){
+    var pk = PRICING.packages[r.value], small = r.parentElement.querySelector("small");
+    if (pk && small) small.textContent = fmt(pk.price) + " · " + fmt(pk.milestones[0].amount) + " to start";
+  });
+})();
 
 var state = { pkg: "starter", orderRef: "" };
 
@@ -2429,19 +2751,34 @@ function renderCheckout(){
     qrEl.innerHTML = "<p style='color:#6f675e;font-size:.9rem'>QR could not load — please pay using the UPI ID below.</p>";
   }
 }
-function openCheckout(pkg){
+/* One shared package state: package card toggle, sample quotation
+   generator and booking system all read/write through setPackage,
+   so they can never disagree on package or amount. The selection
+   persists across refresh (localStorage); a ?pkg= direct link wins. */
+function setPackage(pkg, opts){
+  opts = opts || {};
   state.pkg = PACKAGES[pkg] ? pkg : "starter";
   var pkgRadio = document.querySelector('input[name="pkgChoice"][value="' + state.pkg + '"]');
   if (pkgRadio) pkgRadio.checked = true;
-  if (typeof hideReceipt === "function") hideReceipt();
+  try { window.localStorage.setItem("horizonPkg", state.pkg); } catch (e) {}
+  if (window.__syncStarterCard) window.__syncStarterCard(state.pkg === "starter-dynamic");
+  if (window.__setQuotePlan) window.__setQuotePlan(state.pkg);
   renderCheckout();
+  if (opts.updateUrl) {
+    try { window.history.pushState(null, "", "?pkg=" + state.pkg + "#book"); } catch (e) {}
+  }
+}
+window.setPackage = setPackage;
+function openCheckout(pkg){
+  setPackage(pkg, { updateUrl: true });
+  if (typeof hideReceipt === "function") hideReceipt();
   /* Like every page navigation, booking lands at the top of the
      Book page with its heading fully visible below the nav —
      not scrolled halfway down to the form. */
   navigateTo("book");
 }
 document.querySelectorAll("[data-book]").forEach(function(b){
-  b.addEventListener("click", function(){ openCheckout(b.getAttribute("data-book")); });
+  b.addEventListener("click", function(e){ e.preventDefault(); openCheckout(b.getAttribute("data-book")); });
 });
 
 /* ---------- samples filter (by business type) ----------
@@ -2732,7 +3069,7 @@ document.getElementById("whoBook").addEventListener("click", function(){
 });
 
 document.querySelectorAll('input[name="pkgChoice"]').forEach(function(r){
-  r.addEventListener("change", function(){ state.pkg = r.value; hideReceipt(); renderCheckout(); });
+  r.addEventListener("change", function(){ hideReceipt(); setPackage(r.value, { updateUrl: true }); });
 });
 document.getElementById("copyUpi").addEventListener("click", function(){
   var btn = this;
@@ -2979,7 +3316,7 @@ function addTilt(el, maxDeg, base){
 if (!reduceMotion && finePointer) {
   document.querySelectorAll("[data-tilt]").forEach(function(card){ addTilt(card, 6, ""); });
   document.querySelectorAll("[data-tilt-sm]").forEach(function(card){
-    addTilt(card, 3.5, card.classList.contains("featured") ? " scale(1.025)" : "");
+    addTilt(card, 3.5, "");
   });
 
   /* phone mockup follows the cursor, chips drift at different depths */
@@ -3003,49 +3340,371 @@ if (!reduceMotion && finePointer) {
   });
 }
 
-renderCheckout();
-if (!window.QRCode) {
-  document.addEventListener("DOMContentLoaded", function(){ renderCheckout(); });
-}
-showPage(pageFromHash());
-if (window.location.hash) scrollTopNow();
+(function(){
+  var urlPkg = null;
+  try { urlPkg = new URLSearchParams(window.location.search).get("pkg"); } catch (e) {}
+  var storedPkg = null;
+  try { storedPkg = window.localStorage.getItem("horizonPkg"); } catch (e) {}
+  var initialPkg = (urlPkg && PACKAGES[urlPkg]) ? urlPkg
+    : (storedPkg && PACKAGES[storedPkg]) ? storedPkg : "starter";
+  setPackage(initialPkg);
+  if (!window.QRCode) {
+    document.addEventListener("DOMContentLoaded", function(){ renderCheckout(); });
+  }
+  /* Direct booking link (?pkg=...#book) lands on Book with the
+     package preselected; heading at top, clear of the sticky nav. */
+  showPage((urlPkg && PACKAGES[urlPkg]) ? "book" : pageFromHash());
+  if (window.location.hash || urlPkg) { scrollTopNow(); setTimeout(scrollTopNow, 120); setTimeout(scrollTopNow, 400); }
+})();
 </script>
 
 <script>
 (function(){
- var plans={
-  starter:{name:'Starter',fee:5000,milestones:[['To start',2500],['After final approval, before launch',2500]],first:'₹5,800–₹6,500',time:'First preview 2–3 days · live 5–7 days after complete content'},
-  business:{name:'Business',fee:15000,milestones:[['To start',4500],['After first-preview approval',6000],['After final approval, before launch',4500]],first:'₹15,800–₹16,500',time:'First preview 3–4 days · live 7–9 days after complete content'},
-  growth:{name:'Growth',fee:20000,milestones:[['To start',6000],['After first-preview approval',8000],['After final approval, before launch',6000]],first:'₹20,800–₹21,500',time:'First preview 4–5 days · live 9–10 days after complete content'}
- };
+ /* Derived from central PRICING — no prices typed here. */
+ var TIMES={starter:'First preview 2–3 days · live 5–7 days after complete content','starter-dynamic':'First preview 2–3 days · live 5–7 days after complete content · Dynamic animation included in this total',business:'First preview 3–4 days · live 7–9 days after complete content · Dynamic animation included',growth:'First preview 4–5 days · live 9–10 days after complete content · Dynamic animation and one basic immersive experience included',custom:'Timeline confirmed in writing after a short scoping discussion · advanced functionality/3D feasibility-checked and quoted individually'};
+ var plans={};
+ Object.keys(PRICING.packages).forEach(function(k){
+  var pk=PRICING.packages[k];
+  plans[k]={name:pk.name,fee:pk.price,
+   milestones:pk.milestones?pk.milestones.map(function(m){return [m.label,m.amount];}):[['Milestones as you approve each stage',null]],
+   first:pk.price?window.__priceRange(pk.price,false):'Quoted in writing + domain ₹'+PRICING.domain.min.toLocaleString('en-IN')+'–₹'+PRICING.domain.max.toLocaleString('en-IN')+'/yr',
+   firstMaint:pk.price?window.__priceRange(pk.price,true):'Quoted + domain + ₹'+PRICING.maintenance.annual.toLocaleString('en-IN')+'/yr maintenance',
+   time:TIMES[k]};
+ });
  function inr(n){return '₹'+n.toLocaleString('en-IN')}
  var current='starter';
  function quoteText(){
   var p=plans[current],maint=document.getElementById('quoteMaintenance').checked;
-  var lines=['Horizon Web Studio — Sample quote (Sample only)','Package: '+p.name+' — '+inr(p.fee),p.time,'Milestones:'];
-  p.milestones.forEach(function(m){lines.push('- '+m[0]+': '+inr(m[1]))});
-  lines.push('Domain: ₹800–₹1,500/year at actual cost, in your name','Standard hosting: no extra studio charge','First-year total without maintenance: '+p.first);
-  lines.push(maint?'Optional maintenance added to sample: ₹499/month or ₹4,999/year':'Optional maintenance: not added (₹499/month or ₹4,999/year if you choose it)');
+  var lines=['Horizon Web Studio — Sample quote (Sample only)','Package: '+p.name+' — '+(p.fee?inr(p.fee):inr(PRICING.customFrom)+'+ (quoted in writing)'),p.time,'Milestones:'];
+  p.milestones.forEach(function(m){lines.push('- '+m[0]+(m[1]?': '+inr(m[1]):''))});
+  lines.push('Domain: ₹'+PRICING.domain.min.toLocaleString('en-IN')+'–₹'+PRICING.domain.max.toLocaleString('en-IN')+'/year at actual cost, in your name','Standard hosting: no extra studio charge','First-year total without maintenance: '+p.first,'First-year total with annual maintenance (₹'+PRICING.maintenance.annual.toLocaleString('en-IN')+'/year): '+p.firstMaint,'Maintenance monthly plan instead: ₹'+PRICING.maintenance.monthly+'/month = ₹'+(PRICING.maintenance.monthly*12).toLocaleString('en-IN')+'/year');
+  lines.push(maint?'Optional maintenance: ADDED to this sample (annual ₹'+PRICING.maintenance.annual.toLocaleString('en-IN')+'/year in the total above)':'Optional maintenance: not added to this sample');
   lines.push('Two combined revision rounds included; extra rounds quoted before work.','Final quote is confirmed in writing before payment.');
   return lines.join('\n');
  }
  function renderQuote(){
   var p=plans[current],maint=document.getElementById('quoteMaintenance').checked;
-  var rows=p.milestones.map(function(m){return '<tr><td>'+m[0]+'</td><td>'+inr(m[1])+'</td></tr>'}).join('');
-  document.getElementById('quoteBox').innerHTML='<p class="p3-meta">Sample only · '+p.name+'</p><h3 style="margin:8px 0">'+p.name+' sample quote — '+inr(p.fee)+'</h3><p>'+p.time+'</p><table><tbody>'+rows+'<tr><td>Domain (your name, actual cost)</td><td>₹800–₹1,500/year</td></tr><tr><td>Standard hosting</td><td>No extra studio charge</td></tr><tr><td><strong>First-year total</strong></td><td><strong>'+p.first+'</strong></td></tr><tr><td>Optional maintenance</td><td>'+(maint?'₹499/month or ₹4,999/year':'Not added')+'</td></tr></tbody></table><p class="p3-note">Two combined revision rounds included; extra rounds quoted before work.</p>';
+  var rows=p.milestones.map(function(m){return '<tr><td>'+m[0]+'</td><td>'+(m[1]?inr(m[1]):'Quoted in writing')+'</td></tr>'}).join('');
+  document.getElementById('quoteBox').innerHTML='<p class="p3-meta">Sample only · '+p.name+'</p><h3 style="margin:8px 0">'+p.name+' sample quote — '+(p.fee?inr(p.fee):inr(PRICING.customFrom)+'+ (quoted in writing)')+'</h3><p>'+p.time+'</p><table><tbody>'+rows+'<tr><td>Domain (your name, actual cost)</td><td>₹'+PRICING.domain.min.toLocaleString('en-IN')+'–₹'+PRICING.domain.max.toLocaleString('en-IN')+'/year</td></tr><tr><td>Standard hosting</td><td>No extra studio charge</td></tr><tr><td><strong>First-year total without maintenance</strong></td><td><strong>'+p.first+'</strong></td></tr><tr><td>Optional maintenance (annual plan)</td><td>'+(maint?'<strong>Added — ₹'+PRICING.maintenance.annual.toLocaleString('en-IN')+'/year</strong>':'₹'+PRICING.maintenance.annual.toLocaleString('en-IN')+'/year if added')+'</td></tr><tr><td><strong>First-year total with annual maintenance</strong></td><td><strong>'+p.firstMaint+'</strong></td></tr></tbody></table><p class="p3-note">Maintenance monthly plan instead: ₹'+PRICING.maintenance.monthly+'/month = ₹'+(PRICING.maintenance.monthly*12).toLocaleString('en-IN')+'/year. Two combined revision rounds included; extra rounds quoted before work.</p>';
  }
- document.querySelectorAll('[data-quote-plan]').forEach(function(b){b.addEventListener('click',function(){current=b.dataset.quotePlan;document.querySelectorAll('[data-quote-plan]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});renderQuote();});});
+ function setQuotePlan(key){
+  if(!plans[key])return;
+  current=key;
+  document.querySelectorAll('[data-quote-plan]').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.quotePlan===key?'true':'false')});
+  renderQuote();
+ }
+ window.__setQuotePlan=setQuotePlan;
+ document.querySelectorAll('[data-quote-plan]').forEach(function(b){b.addEventListener('click',function(){
+   setQuotePlan(b.dataset.quotePlan);
+   /* Sync card + booking (Custom has no booking radio — quote only). */
+   if(window.setPackage&&b.dataset.quotePlan!=='custom')window.setPackage(b.dataset.quotePlan);
+   else if(b.dataset.quotePlan==='starter')window.__syncStarterCard&&window.__syncStarterCard(false);
+ });});
+ /* Start in sync with the shared package state. */
+ if(window.state&&plans[state.pkg])setQuotePlan(state.pkg);
  var qm=document.getElementById('quoteMaintenance'); if(qm){qm.addEventListener('change',renderQuote);renderQuote();}
  var qc=document.getElementById('quoteCopy'); if(qc)qc.addEventListener('click',function(){navigator.clipboard.writeText(quoteText()).then(function(){document.getElementById('quoteStatus').textContent='Sample quote copied.';});});
  var qp=document.getElementById('quotePrint'); if(qp)qp.addEventListener('click',function(){var d=document.createElement('div');d.className='p3-print';d.innerHTML='<h1>Horizon Web Studio</h1><pre style="white-space:pre-wrap;font:inherit">'+quoteText().replace(/</g,'&lt;')+'</pre>';document.body.appendChild(d);window.print();setTimeout(function(){d.remove()},500);});
- function renderBrief(){
-  var t='Hello Narayan, I would like a website consultation.\nBusiness type: '+document.getElementById('briefType').value+'\nMain goal: '+document.getElementById('briefGoal').value+'\nPackage considering: '+document.getElementById('briefPlan').value+'\nPreferred next step: '+document.getElementById('briefNext').value+'\nPlease share the next step.';
-  document.getElementById('briefText').value=t;
-  document.getElementById('briefWhatsApp').href='https://wa.me/919211226933?text='+encodeURIComponent(t);
+})();
+</script>
+
+<script>
+/* ===== Find Your Website (Phase 1 preview) ===== */
+(function(){
+ var tool=document.getElementById('fywTool'); if(!tool) return;
+ var WA='919211226933';
+ var state={biz:null,goals:{},style:null,anim:'subtle',budget:null,step:1,depth:'basic',advanced:{}};
+ var DEPTH={basic:'One basic immersive experience',multiple:'Multiple interactive 3D models',advanced:'Advanced cinematic environment'};
+ var ADV={accounts:'customer login / accounts',inventory:'inventory management',dashboard:'admin dashboard',backend:'database / backend system',integrations:'third-party API integrations',automation:'AI chatbot / business automation'};
+ var BIZ={cafe:'Café / Restaurant',salon:'Salon / Beauty',retail:'Retail / Kirana',bakery:'Bakery / Sweets',gym:'Gym / Fitness',clinic:'Clinic / Healthcare',boutique:'Boutique / Store',property:'Property / Hospitality',other:'Other local business'};
+ var GOAL={find:'Help customers find my business',menu:'Show menu / services & prices',whatsapp:'Receive WhatsApp enquiries',booking:'Accept appointment / table bookings',orders:'Receive online orders',sell:'Sell products online',brand:'Build a premium brand image',portfolio:'Showcase my previous work',leads:'Generate leads / enquiries',interactive:'Create an interactive / 3D experience',notsure:'Not sure — recommend something'};
+ var STYLE={clean:'Clean & Minimal',bright:'Bright & Friendly',premium:'Premium Dark & Gold',bold:'Bold & Modern',elegant:'Elegant Editorial',traditional:'Traditional Indian',cinematic:'Cinematic',notsure:'Recommend for me'};
+ var ANIM={static:'Static',subtle:'Subtle',dynamic:'Dynamic',immersive:'Immersive / 3D'};
+ var BUDGET={starter:'Around '+inr(PRICING.packages.starter.price),dynamic:'Around '+inr(PRICING.packages['starter-dynamic'].price)+'–₹10,000',business:'Around '+inr(PRICING.packages.business.price),growth:'Around '+inr(PRICING.packages.growth.price),custom:inr(PRICING.customFrom)+'+ Custom',notsure:'Not sure — recommend'};
+ var BUDGET_CAP={starter:PRICING.packages.starter.price,dynamic:10000,business:PRICING.packages.business.price,growth:PRICING.packages.growth.price,custom:Infinity,notsure:Infinity};
+ function inr(n){return '₹'+n.toLocaleString('en-IN');}
+ /* Derived from central PRICING — amounts/milestones/first-year
+    are computed, never typed here. Only features/timelines local. */
+ function milesText(pk){return pk.milestones.map(function(m,i){return inr(m.amount)+(i===0?' to start':' '+m.label.charAt(0).toLowerCase()+m.label.slice(1));}).join(' · ');}
+ function fywPkg(key,time,feats){var pk=PRICING.packages[key];return {name:pk.name,amt:pk.price,price:pk.price?inr(pk.price):inr(PRICING.customFrom)+'+ (quoted in writing)',miles:pk.milestones?milesText(pk):'Milestone payments as you approve each stage — never full payment upfront',time:time,first:pk.price?window.__priceRange(pk.price,false)+' including domain (₹'+PRICING.domain.min.toLocaleString('en-IN')+'–₹'+PRICING.domain.max.toLocaleString('en-IN')+'/yr)':inr(PRICING.customFrom)+'+ quoted in writing, plus domain ₹'+PRICING.domain.min.toLocaleString('en-IN')+'–₹'+PRICING.domain.max.toLocaleString('en-IN')+'/yr in your name',feats:feats};}
+ var PKG={
+  1:fywPkg('starter','Live in 5–7 days from complete content (first preview in 2–3 days)',['One-page website with your menu/services and prices','Photo gallery, timings and offers','WhatsApp, call and Google Maps buttons','Instagram link and counter QR code','Two combined revision rounds included']),
+  2:fywPkg('business','Live in 7–9 days from complete content (first preview in 3–4 days)',['Everything in Starter, across up to 5 pages','Bigger gallery and offers section','Enquiry / booking form that reaches your WhatsApp','Google Business Profile setup or fix','Two combined revision rounds included']),
+  3:fywPkg('growth','Live in 9–10 days from complete content (first preview in 4–5 days)',['Everything in Business','Online order / booking flow to your WhatsApp, with a payment link/gateway in your own account','One basic immersive experience included (one 360° product, seat-view or interactive hero)','WhatsApp catalogue setup','QR standee design for your counter','1 month of free updates']),
+  4:fywPkg('custom','Timeline confirmed in writing after a short scoping discussion',['Bespoke design scoped around your exact requirement','Advanced animation/3D and advanced functionality (full store, accounts, inventory, dashboard, backend, automation, integrations) are discussed, feasibility-checked and quoted in writing before work starts','Written quote before any work starts','Milestone payments as you approve each stage — never full payment upfront','Complete ownership and handover at launch'])
+ };
+ var SAMPLES=[
+  {n:'SMASH — Griddle-Forged',c:'Restaurant / Café',t:3,img:'assets/img-8c2c57f0e1.webp',u:'https://narayansingh-robotics.github.io/smash-burger-website/',st:'bold',an:'dynamic',biz:['cafe'],g:['menu','orders','brand']},
+  {n:'THE HANDI HOUSE',c:'Restaurant / Biryani',t:3,img:'assets/img-cab3bfd561.webp',u:'https://narayansingh-robotics.github.io/biryani-sample-site/',st:'traditional',an:'dynamic',biz:['cafe'],g:['menu','orders']},
+  {n:'ANGARA — Build Your Pizza',c:'Pizza / Café · QR pickup',t:3,img:'assets/img-cc0f974237.webp',u:'https://narayansingh-robotics.github.io/angara-pizza/',st:'bold',an:'dynamic',biz:['cafe','bakery'],g:['orders','sell']},
+  {n:'KAIRO — The Path of the Ocean',c:'Sushi Restaurant',t:3,img:'assets/img-2a6fa82e91.webp',u:'https://narayansingh-robotics.github.io/kairo-sushi-website/',st:'cinematic',an:'dynamic',biz:['cafe'],g:['menu','booking','brand','interactive']},
+  {n:'NOCTURNE — Cinemas',c:'Cinema / Entertainment',t:3,img:'assets/nocturne-3d.webp',u:'https://narayansingh-robotics.github.io/nocturne-cinemas/',st:'cinematic',an:'immersive',biz:['property'],g:['booking','interactive']},
+  {n:'KAAFI & CO.',c:'Café',t:2,img:'assets/img-5b0dc327d5.webp',u:'https://narayansingh-robotics.github.io/kaafi-and-co-cafe/',st:'elegant',an:'dynamic',biz:['cafe','bakery'],g:['menu','booking','whatsapp']},
+  {n:'SOLE DISTRICT',c:'Sneaker Store',t:3,img:'assets/img-6ca6e9c6a5.webp',u:'https://narayansingh-robotics.github.io/sole-district/',st:'bold',an:'immersive',biz:['boutique','retail'],g:['sell','orders','brand']},
+  {n:'NOIR — Maison de Parfum',c:'Perfume / Boutique',t:3,img:'assets/img-a62c64246c.webp',u:'https://narayansingh-robotics.github.io/noir-parfum/',st:'premium',an:'immersive',biz:['boutique'],g:['sell','brand','interactive']},
+  {n:'VOLTA Electronics',c:'Phone & Electronics Store',t:2,img:'assets/img-d6fc20c8a5.webp',u:'https://narayansingh-robotics.github.io/volta-electronics/',st:'bold',an:'dynamic',biz:['retail','boutique'],g:['find','whatsapp','brand','leads']},
+  {n:'RAZOR & RITUAL',c:"Men's Salon",t:2,img:'assets/img-499c3e8690.webp',u:'https://narayansingh-robotics.github.io/razor-and-ritual/',st:'premium',an:'dynamic',biz:['salon'],g:['booking','brand','menu']},
+  {n:'AURELLE Hair & Beauty',c:"Women's Salon",t:2,img:'assets/img-16be957b03.webp',u:'https://narayansingh-robotics.github.io/aurelle-hair-beauty/',st:'elegant',an:'dynamic',biz:['salon'],g:['booking','brand','menu']},
+  {n:'FORGE — Strength Club',c:'Gym / Strength Club',t:2,img:'assets/img-676cec0592.webp',u:'https://narayansingh-robotics.github.io/forge-strength-club/',st:'premium',an:'dynamic',biz:['gym'],g:['booking','leads','menu']},
+  {n:'IVORY & ARC Dental Studio',c:'Dental Clinic',t:2,img:'assets/img-4c29f0af1e.webp',u:'https://narayansingh-robotics.github.io/ivory-and-arc-dental/',st:'clean',an:'dynamic',biz:['clinic'],g:['booking','find','menu']},
+  {n:'VELMARA — Twin Residences',c:'Real Estate / Property Booking',t:2,img:'assets/img-706b18fd48.jpg',u:'https://narayansingh-robotics.github.io/velmara-twin-residences/',st:'elegant',an:'dynamic',biz:['property'],g:['booking','leads','brand','portfolio']},
+  {n:'GUPTA KIRANA — General Store',c:'Kirana / Grocery',t:1,img:'assets/img-0438cce5b9.webp',u:'https://narayansingh-robotics.github.io/gupta-kirana-starter-sample/',st:'bright',an:'subtle',biz:['retail'],g:['find','whatsapp','menu']},
+  {n:'THE DAILY CRUMB — Bakery',c:'Bakery',t:1,img:'assets/img-a5354dbd9d.webp',u:'https://narayansingh-robotics.github.io/daily-crumb-bakery-starter-sample/',st:'bright',an:'subtle',biz:['bakery','cafe'],g:['menu','whatsapp','find']},
+  {n:'Static Café Example',c:'Café · Static',t:1,img:'assets/img-5b0dc327d5.webp',u:'static-example-cafe.html',st:'bright',an:'static',biz:['cafe','bakery'],g:['find','menu','whatsapp']},
+  {n:'Static Services Example',c:'Local services · Static',t:1,img:'assets/img-2aabbf645e.webp',u:'static-example-services.html',st:'clean',an:'static',biz:['other','salon','clinic'],g:['find','menu','whatsapp','leads']}
+ ];
+ function goals(){return Object.keys(state.goals).filter(function(k){return state.goals[k];});}
+ function recommend(){
+  var biz=state.biz||'other', g=goals(), need=1, notes=[];
+  if(!g.length||g.indexOf('notsure')>-1){
+    if(['cafe','salon','gym','clinic','boutique','property'].indexOf(biz)>-1) need=2;
+    notes.push('You were not sure about goals, so this is based on what similar businesses usually need first. We will confirm it together before anything is finalised.');
+  }
+  if(g.indexOf('booking')>-1) need=Math.max(need,2);
+  if(g.indexOf('orders')>-1||g.indexOf('sell')>-1) need=3;
+  if(g.indexOf('interactive')>-1) need=3;
+  if(state.anim==='immersive') need=Math.max(need,3);
+  if(state.style==='cinematic'&&state.anim==='immersive') need=3;
+  var budget=state.budget||'notsure';
+  /* Recommendation is computed WITHOUT the budget. Budget only
+     drives the affordability note below — identical requirements
+     always give the identical package and total, whatever budget
+     was selected. Custom is triggered only by the conditional
+     answers: multiple/advanced 3D or advanced functionality. */
+  var advList=Object.keys(state.advanced||{}).filter(function(k){return state.advanced[k];});
+  var customReasons=[];
+  if(state.depth==='multiple')customReasons.push('multiple interactive 3D models');
+  if(state.depth==='advanced')customReasons.push('an advanced cinematic 3D environment');
+  advList.forEach(function(k){customReasons.push(ADV[k]);});
+  var rec=customReasons.length?4:need;
+  /* Animation pricing: Static/Subtle included everywhere; Dynamic
+     +₹3,000 on Starter only (included in Business/Growth — never
+     charged twice); one basic immersive experience included in Growth. */
+  var addon=(rec===1&&state.anim==='dynamic')?PRICING.dynamicAddon:0;
+  var baseAmt=rec<4?PKG[rec].amt:null;
+  var total=rec<4?baseAmt+addon:null;
+  var miles=rec<4?(addon?milesText(PRICING.packages['starter-dynamic']):PKG[rec].miles):PKG[4].miles;
+  var firstYear=rec<4?window.__priceRange(total,false)+' including domain (₹'+PRICING.domain.min.toLocaleString('en-IN')+'–₹'+PRICING.domain.max.toLocaleString('en-IN')+'/yr)':PKG[4].first;
+  var mismatch='';
+  if(rec===4){
+    mismatch='<b>Why Custom ₹20,000+:</b> you selected '+esc(customReasons.join(', '))+' — beyond one basic immersive experience / the Growth scope. Such requirements are discussed, feasibility-checked and quoted in writing before work starts; they are not promised inside the ₹20,000 Growth package. You get a written quote and milestones before any payment.'
+      +(total===null&&BUDGET_CAP[budget]<PRICING.customFrom?' Your selected budget ('+BUDGET[budget].toLowerCase()+') is below the Custom starting point — we will confirm scope together, and a smaller Growth website may be the right start.':'');
+  } else if(total>BUDGET_CAP[budget]){
+    mismatch='<b>Honest note on budget:</b> your budget ('+BUDGET[budget].toLowerCase()+') is below this recommendation ('+inr(total)+'). '
+      +(addon?'With Static/Subtle animation this would be '+inr(baseAmt)+'. ':'')
+      +(need>1&&BUDGET_CAP[budget]<PKG[need].amt?'You can start smaller — menu/services, photos, WhatsApp and maps — and add the rest later, quoted in writing before work starts. ':'')
+      +'Nothing advanced is promised inside a smaller package, and we will confirm the exact scope together before anything is finalised.';
+  } else if(budget==='custom'){
+    mismatch='<b>Good news:</b> what you selected fits inside '+PKG[rec].name+' ('+inr(total)+') — a higher budget never increases your quote, so you do not need Custom for this. Anything extra later is quoted in writing first.';
+  } else if(state.anim==='immersive'&&rec===3){
+    mismatch='<b>About the 3D:</b> Growth includes one basic immersive experience — one 360° product, seat-view or interactive hero, like the samples below. Advanced or multiple 3D would be Custom ₹20,000+, discussed, feasibility-checked and quoted in writing.';
+  }
+  var style=state.style;
+  if(!style||style==='notsure'){
+    style={cafe:'elegant',salon:'premium',retail:'bright',bakery:'bright',gym:'bold',clinic:'clean',boutique:'elegant',property:'elegant',other:'clean'}[biz];
+  }
+  /* Demo scoring: business category + style + animation + package
+     compatibility. A demo above the recommended package level is
+     never the top pick when a compatible demo exists. */
+  var recTier=rec===4?3:rec;
+  var scored=SAMPLES.map(function(sm,i){
+    var sc=0,why=[];
+    if(sm.biz.indexOf(biz)>-1){sc+=40;why.push(BIZ[biz].split(' /')[0].toLowerCase());}
+    if(sm.t===recTier){sc+=30;why.push(PKG[recTier].name+' level');}
+    else if(sm.t<recTier){sc+=10;}
+    if(sm.st===style){sc+=15;why.push(STYLE[style]);}
+    if(sm.an===state.anim){sc+=15;why.push(ANIM[state.anim]);}
+    g.forEach(function(x){if(sm.g.indexOf(x)>-1)sc+=3;});
+    if(g.indexOf('notsure')>-1&&(sm.g.indexOf('find')>-1||sm.g.indexOf('whatsapp')>-1))sc+=3;
+    var compatible=sm.t<=recTier;
+    return {sm:sm,sc:sc,i:i,compatible:compatible,why:why};
+  }).sort(function(a,b){
+    if(a.compatible!==b.compatible)return a.compatible?-1:1;
+    return b.sc-a.sc||a.i-b.i;
+  });
+  return {biz:biz,goals:g,need:need,rec:rec,style:style,budget:budget,notes:notes,mismatch:mismatch,addon:addon,baseAmt:baseAmt,total:total,miles:miles,firstYear:firstYear,customReasons:customReasons,samples:scored.slice(0,3).map(function(x){var s=Object.assign({},x.sm);s.why=x.why;s.score=x.sc;return s;})};
  }
- ['briefType','briefGoal','briefPlan','briefNext'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener('change',renderBrief);});
- if(document.getElementById('briefText'))renderBrief();
- var bc=document.getElementById('briefCopy'); if(bc)bc.addEventListener('click',function(){navigator.clipboard.writeText(document.getElementById('briefText').value).then(function(){document.getElementById('briefStatus').textContent='Brief copied.';});});
+ function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+ function renderResult(){
+  var r=recommend(), p=PKG[r.rec];
+  var goalText=r.goals.length?r.goals.map(function(x){return GOAL[x];}).join('; '):'Not sure — recommend something';
+  var waText='Hello Narayan, I used Find Your Website on horizonmarketinsights.com.\n'
+    +'Business type: '+BIZ[r.biz]+'\n'
+    +'Goals: '+goalText+'\n'
+    +'Preferred style: '+STYLE[r.style]+'\n'
+    +'Animation: '+ANIM[state.anim]+'\n'
+    +(needsConditional()?'3D complexity: '+DEPTH[state.depth]+'\nAdvanced functionality: '+(Object.keys(state.advanced).filter(function(k){return state.advanced[k];}).map(function(k){return ADV[k];}).join(', ')||'None')+'\n':'')
+    +'Budget: '+BUDGET[r.budget]+'\n'
+    +'Recommended: '+p.name+(r.addon?' + Dynamic animation':'')+(r.rec<4?' — '+inr(r.baseAmt)+(r.addon?' + '+inr(r.addon)+' animation = '+inr(r.total)+' total':' total'):' — ₹20,000+ (quoted in writing)')+'\n'
+    +'Milestones: '+r.miles+'\n'
+    +'First year: '+r.firstYear+'\n'
+    +(r.rec<4?'Please share my free personalised preview website with my shop\'s own name.':'Please discuss a custom ('+inr(PRICING.customFrom)+'+) quote for my business.');
+  var samplesHtml=r.samples.map(function(sm){
+    var why=sm.why&&sm.why.length?'Matches '+sm.why.join(' + '):'Closest match for your choices';
+    return '<a class="fyw-sample" href="'+sm.u+'" target="_blank" rel="noopener"><img src="'+sm.img+'" alt="" loading="lazy" decoding="async"><span><b>'+esc(sm.n)+'</b><span>'+esc(sm.c)+' · '+PKG[sm.t].name+' level · '+PKG[sm.t].price+'</span><span>'+STYLE[sm.st]+' · '+ANIM[sm.an]+'</span><span class="fyw-why">'+esc(why)+'</span></span><span class="fyw-go">Demo ↗</span></a>';
+  }).join('');
+  var animLine=r.rec===4?'Discussed, feasibility-checked and quoted in writing'
+    :r.addon?ANIM[state.anim]+' animation — +'+inr(r.addon)
+    :ANIM[state.anim]+' animation — included'+(state.anim==='dynamic'?' in '+p.name+' (no extra charge)':state.anim==='immersive'?' in Growth (one basic immersive experience)':'');
+  var itemised=r.rec<4
+    ?'<div class="fyw-itemised" id="fywItemised">'
+      +'<div class="row"><span>'+p.name+' package</span><span>'+inr(r.baseAmt)+'</span></div>'
+      +'<div class="row"><span>'+animLine+'</span><span>'+(r.addon?inr(r.addon):'Included')+'</span></div>'
+      +'<div class="row total"><span>Total</span><span>'+inr(r.total)+'</span></div>'
+      +'<div class="row"><span>Milestones</span><span>'+r.miles+'</span></div>'
+      +'</div>'
+    :'<div class="fyw-itemised" id="fywItemised">'
+      +'<div class="row"><span>Custom build</span><span>'+inr(PRICING.customFrom)+'+</span></div>'
+      +'<div class="row"><span>'+animLine+'</span><span>Quoted in writing</span></div>'
+      +'<div class="row total"><span>Total</span><span>'+inr(PRICING.customFrom)+'+ (quoted in writing)</span></div>'
+      +'</div>';
+  var html='<div class="fyw-result-grid"><div class="fyw-rec">'
+    +'<p class="fyw-kicker">Your recommended website</p>'
+    +'<h4>'+p.name+(r.addon?' + Dynamic':'')+' — <span class="fyw-price-big">'+(r.rec<4?inr(r.total):inr(PRICING.customFrom)+'+')+'</span></h4>'
+    +(r.rec===4?'<p class="fyw-price-big">Quoted in writing</p>':'')
+    +itemised
+    +'<dl>'
+    +'<dt>For</dt><dd>'+BIZ[r.biz]+'</dd>'
+    +'<dt>Style</dt><dd>'+STYLE[r.style]+'</dd>'
+    +'<dt>Animation</dt><dd>'+ANIM[state.anim]+'</dd>'
+    +'<dt>Timeline</dt><dd>'+p.time+'</dd>'
+    +'<dt>First year</dt><dd>'+r.firstYear+'</dd>'
+    +'</dl>'
+    +'<p style="font-weight:800;margin-bottom:8px">Included</p><ul>'
+    +p.feats.map(function(f){return '<li>'+esc(f)+'</li>';}).join('')
+    +'</ul>'
+    +(r.notes.length?'<div class="fyw-mismatch">'+esc(r.notes.join(' '))+'</div>':'')
+    +(r.mismatch?'<div class="fyw-mismatch">'+r.mismatch+'</div>':'')
+    +'<div class="fyw-actions">'
+    +'<a class="btn btn-wa" id="fywWhatsApp" href="https://wa.me/'+WA+'?text='+encodeURIComponent(waText)+'" target="_blank" rel="noopener">Get my free personalised preview</a>'
+    +'<a class="btn btn-ghost" href="#samples">Explore all options</a>'
+    +'<button type="button" class="btn btn-ghost" id="fywChange">Change answers</button>'
+    +'</div>'
+    +'<p class="fyw-note">Nothing is sent until you tap the WhatsApp button. Package, price, milestones and timeline are confirmed in writing before any payment.</p>'
+    +'</div>'
+    +'<div class="fyw-samples"><h5>Websites like yours — open the live demos</h5>'+samplesHtml
+    +'<p class="fyw-note">Sample concepts built by Horizon to show quality — not client sites. Your website is customised with your name, photos and prices.</p></div></div>';
+  var box=document.getElementById('fywResult');
+  box.innerHTML=html; box.classList.add('on');
+  document.getElementById('fywChange').addEventListener('click',function(){showStep(1);});
+  return r;
+ }
+ function needsConditional(){
+  var g=goals();
+  return state.anim==='immersive'||g.indexOf('sell')>-1||g.indexOf('interactive')>-1;
+ }
+ function stepSequence(){
+  /* Budget is always last; the conditional advanced step (5)
+     appears only for immersive / sell / interactive paths. */
+  return needsConditional()?[1,2,3,4,5,6]:[1,2,3,4,6];
+ }
+ function showStep(pos){
+  var seq=stepSequence();
+  pos=Math.max(1,Math.min(pos,seq.length));
+  state.step=pos;
+  var n=seq[pos-1];
+  document.querySelectorAll('[data-fyw-step]').forEach(function(el){
+    el.classList.toggle('on',+el.getAttribute('data-fyw-step')===n);
+  });
+  var dw=document.getElementById('fywDepthWrap');
+  if(dw)dw.style.display=(state.anim==='immersive'||goals().indexOf('interactive')>-1)?'':'none';
+  document.getElementById('fywResult').classList.remove('on');
+  document.getElementById('fywNav').style.display='';
+  document.getElementById('fywBack').hidden=pos===1;
+  document.getElementById('fywNext').innerHTML=pos===seq.length?'See my recommendation <span class="arr" aria-hidden="true">&rarr;</span>':'Continue <span class="arr" aria-hidden="true">&rarr;</span>';
+  document.getElementById('fywStepLabel').textContent='Step '+pos+' of '+seq.length;
+  document.getElementById('fywBar').style.width=Math.round(pos/seq.length*100)+'%';
+  document.getElementById('fywHint').textContent=n===2?'Choose as many as you like — or “Not sure”.':n===5?'This decides Growth vs Custom — honestly, before any quote.':'Pick one — or continue and we will recommend.';
+ }
+ function single(attr,key){
+  document.querySelectorAll('['+attr+']').forEach(function(b){
+    b.addEventListener('click',function(){
+      state[key]=b.getAttribute(attr);
+      document.querySelectorAll('['+attr+']').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    });
+  });
+ }
+ single('data-fyw-biz','biz'); single('data-fyw-style','style');
+ single('data-fyw-anim','anim'); single('data-fyw-budget','budget'); single('data-fyw-depth','depth');
+ document.querySelectorAll('[data-fyw-goal]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var v=b.getAttribute('data-fyw-goal');
+    if(v==='notsure'){
+      var on=!state.goals.notsure; state.goals={}; if(on)state.goals.notsure=true;
+    } else {
+      state.goals[v]=!state.goals[v]; delete state.goals.notsure;
+    }
+    document.querySelectorAll('[data-fyw-goal]').forEach(function(x){
+      x.setAttribute('aria-pressed',state.goals[x.getAttribute('data-fyw-goal')]?'true':'false');
+    });
+  });
+ });
+ document.querySelectorAll('[data-fyw-adv]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var v=b.getAttribute('data-fyw-adv');
+    if(v==='none'){state.advanced={};}
+    else{state.advanced[v]=!state.advanced[v];if(!state.advanced[v])delete state.advanced[v];}
+    document.querySelectorAll('[data-fyw-adv]').forEach(function(x){
+      var k=x.getAttribute('data-fyw-adv');
+      x.setAttribute('aria-pressed',k==='none'?(Object.keys(state.advanced).length?'false':'true'):(state.advanced[k]?'true':'false'));
+    });
+  });
+ });
+ document.getElementById('fywBack').addEventListener('click',function(){if(state.step>1)showStep(state.step-1);});
+ document.getElementById('fywNext').addEventListener('click',function(){
+  if(state.step<stepSequence().length){showStep(state.step+1);return;}
+  document.querySelectorAll('[data-fyw-step]').forEach(function(el){el.classList.remove('on');});
+  document.getElementById('fywNav').style.display='none';
+  document.getElementById('fywStepLabel').textContent='Your recommendation';
+  document.getElementById('fywBar').style.width='100%';
+  renderResult();
+  var box=document.getElementById('fywResult');
+  if(box.scrollIntoView)box.scrollIntoView({behavior:'smooth',block:'start'});
+ });
+ /* Hero / intro / sidebar entry points scroll to the tool on Home. */
+ document.querySelectorAll('[data-fyw-link]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    e.preventDefault();
+    if(document.body.getAttribute('data-page')!=='home'&&typeof navigateTo==='function')navigateTo('home',false);
+    setTimeout(function(){
+      var el=document.getElementById('findYourWebsite');
+      if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+    },60);
+  });
+ });
+ showStep(1);
+ /* Exposed for QA tests only; no user data leaves the page. */
+ window.__fyw={state:state,recommend:recommend,renderResult:renderResult,showStep:showStep,stepSequence:stepSequence,needsConditional:needsConditional};
+})();
+</script>
+<script>
+/* Starter Dynamic surcharge toggle + expandable feature labels (preview) */
+(function(){
+ var cb=document.getElementById('starterDynamic');
+ if(cb){
+  var amt=document.getElementById('starterAmount'),ms=document.getElementById('starterMilestones'),
+      book=document.getElementById('starterBookBtn'),dyn=document.getElementById('starterDynamicBtn');
+  function fmt(n){return '₹'+n.toLocaleString('en-IN');}
+  function sync(){
+   var pk=PRICING.packages[cb.checked?'starter-dynamic':'starter'];
+   amt.textContent=fmt(pk.price);
+   ms.textContent=pk.milestones.map(function(m,i){return fmt(m.amount)+(i===0?' to start':' '+m.label.charAt(0).toLowerCase()+m.label.slice(1));}).join(' · ');
+   book.textContent='Book Starter — pay '+fmt(PRICING.packages.starter.milestones[0].amount)+' to start';
+   dyn.textContent='Book Starter + Dynamic — '+fmt(PRICING.packages['starter-dynamic'].price)+' ('+fmt(PRICING.packages['starter-dynamic'].milestones[0].amount)+' to start)';
+   book.hidden=cb.checked;dyn.hidden=!cb.checked;
+  }
+  window.__syncStarterCard=function(on){ if(cb.checked!==!!on){cb.checked=!!on;} sync(); };
+  cb.addEventListener('change',function(){
+    sync();
+    if(window.setPackage)window.setPackage(cb.checked?'starter-dynamic':'starter');
+  });
+  sync();
+  if(window.state&&state.pkg==='starter-dynamic')window.__syncStarterCard(true);
+ }
+ document.querySelectorAll('.plan-more').forEach(function(d){
+  var sum=d.querySelector('summary');if(!sum)return;
+  d.addEventListener('toggle',function(){sum.firstChild.textContent=d.open?'Show fewer features':'See all features';});
+ });
 })();
 </script>
 </body>
