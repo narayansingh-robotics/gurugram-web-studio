@@ -4,66 +4,233 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
-<title>Static Café Example — Horizon Web Studio sample concept</title>
-<meta name="description" content="A genuine Static website example by Horizon Web Studio — no animation, fast and simple. Sample concept.">
+<title>Morning Table Café — Static website example · Horizon Web Studio sample concept</title>
+<meta name="description" content="A premium Static café website example by Horizon Web Studio — no animation, no scroll effects, fast and elegant. Sample concept with sample menu and prices.">
 <style>
+:root{--ink:#2a1c10;--muted:#6f5940;--cream:#faf3e7;--paper:#fffaf1;--gold:#b07d2b;--gold-dark:#8a5f1d;--line:#e6d5b8;--dark:#1c120a;--green:#177a45}
 *{box-sizing:border-box}
-body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#faf5ea;color:#2b2118;line-height:1.65}
-.wrap{max-width:880px;margin:0 auto;padding:0 20px}
-.label{background:#17120d;color:#e8cf8a;text-align:center;padding:10px 16px;font-family:Arial,sans-serif;font-size:14px;font-weight:700}
+html{margin:0;padding:0}
+body{margin:0;font-family:"Helvetica Neue",Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.65;font-size:17px}
+img{display:block;max-width:100%}
+a{color:var(--gold-dark)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--dark);color:#fff;padding:12px 18px;z-index:20}
+.skip:focus{left:12px;top:12px}
+.label{background:var(--dark);color:#ecd9a8;text-align:center;padding:11px 16px;font-size:14px;font-weight:700;letter-spacing:.02em}
 .label a{color:#fff}
-header{padding:44px 0 8px;text-align:center}
-h1{font-size:clamp(34px,6vw,54px);margin:0 0 8px;font-weight:500}
-.sub{color:#6d5b43;font-size:18px;margin:0}
-.hero{width:100%;height:auto;border-radius:18px;margin:26px 0 6px;display:block}
-h2{font-size:28px;font-weight:500;margin:38px 0 12px;border-bottom:2px solid #c9a227;padding-bottom:8px}
-.menu{width:100%;border-collapse:collapse;font-size:17px}
-.menu td{padding:10px 4px;border-bottom:1px solid #e3d5b8}
-.menu td:last-child{text-align:right;font-weight:700;white-space:nowrap}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.grid img{width:100%;height:220px;object-fit:cover;border-radius:14px;display:block}
-.info{background:#fff;border:1px solid #e3d5b8;border-radius:16px;padding:20px 22px;font-size:17px}
-.btn{display:inline-block;background:#1faa55;color:#fff;text-decoration:none;font-family:Arial,sans-serif;font-weight:700;padding:14px 26px;border-radius:999px;margin:8px 8px 0 0}
-.btn.dark{background:#17120d}
-footer{margin:48px 0 0;padding:26px 0 40px;border-top:1px solid #e3d5b8;color:#6d5b43;font-size:15px;text-align:center}
-@media(max-width:640px){.grid{grid-template-columns:1fr}.grid img{height:200px}}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px 0;border-bottom:1px solid var(--line)}
+.brand{font-family:Georgia,"Times New Roman",serif;font-size:26px;font-weight:700;letter-spacing:.01em}
+.brand small{display:block;font-family:Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-dark);margin-top:2px}
+.navlinks{display:flex;gap:26px;font-size:15px;font-weight:700}
+.navlinks a{color:var(--ink);text-decoration:none;padding:12px 2px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:54px 0 46px}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-dark);margin:0 0 16px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(46px,7vw,84px);line-height:1.02;font-weight:500;margin:0 0 20px}
+h1 em{font-style:italic;color:var(--gold-dark)}
+.lede{font-size:20px;color:var(--muted);margin:0 0 28px;max-width:34em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 28px;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;margin:0 10px 10px 0}
+.btn-green{background:var(--green);color:#fff}
+.btn-dark{background:var(--dark);color:#f3e3bd}
+.btn-line{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.hero-img{border-radius:26px;width:100%;height:560px;object-fit:cover;box-shadow:0 24px 60px rgba(42,28,16,.22)}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:6px 0 10px}
+.strip div{background:var(--paper);padding:20px 24px}
+.strip b{display:block;font-family:Georgia,serif;font-size:21px;margin-bottom:3px}
+.strip span{color:var(--muted);font-size:15px}
+section{padding:52px 0 8px}
+.sec-head{max-width:720px;margin-bottom:30px}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(32px,4.6vw,48px);font-weight:500;line-height:1.12;margin:0 0 12px}
+.sec-head p{color:var(--muted);font-size:18px;margin:0}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.story img{border-radius:24px;height:440px;width:100%;object-fit:cover}
+.story p{color:var(--muted);font-size:18px}
+.story .sign{font-family:Georgia,serif;font-style:italic;font-size:22px;color:var(--ink)}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.menu-card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:30px 32px}
+.menu-card h3{font-family:Georgia,serif;font-size:27px;font-weight:500;margin:0 0 6px}
+.menu-card .note{color:var(--muted);font-size:15px;margin:0 0 18px}
+.menu{width:100%;border-collapse:collapse}
+.menu td{padding:11px 2px;border-bottom:1px dotted #cbb27f;vertical-align:top}
+.menu td:last-child{text-align:right;font-weight:800;white-space:nowrap;padding-left:16px}
+.menu small{display:block;color:var(--muted);font-size:14px}
+.gallery{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px}
+.gallery figure{margin:0}
+.gallery img{width:100%;height:320px;object-fit:cover;border-radius:20px}
+.gallery .tall img{height:100%;min-height:320px}
+.gallery figcaption{color:var(--muted);font-size:14px;margin-top:9px}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.why article{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:28px}
+.why .no{font-family:Georgia,serif;font-style:italic;font-size:30px;color:var(--gold)}
+.why h3{font-family:Georgia,serif;font-size:24px;font-weight:500;margin:8px 0}
+.why p{color:var(--muted);margin:0}
+.visit{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:stretch}
+.visit-card{background:var(--dark);color:#f6ead2;border-radius:24px;padding:36px}
+.visit-card h3{font-family:Georgia,serif;font-size:30px;font-weight:500;margin:0 0 16px}
+.visit-card p{color:#d9c49c;margin:0 0 12px}
+.visit-card strong{color:#fff}
+.hours{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:36px}
+.hours h3{font-family:Georgia,serif;font-size:30px;font-weight:500;margin:0 0 16px}
+.hours table{width:100%;border-collapse:collapse}
+.hours td{padding:10px 2px;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;font-weight:700}
+.cta{margin:56px 0 0;background:linear-gradient(135deg,#2a1a0e,#17100a);border-radius:28px;padding:52px 44px;text-align:center;color:#f6ead2}
+.cta h2{color:#fff}
+.cta p{color:#d9c49c;font-size:18px;max-width:640px;margin:0 auto 26px}
+footer{margin-top:56px;padding:34px 0 46px;border-top:1px solid var(--line);color:var(--muted);font-size:15px;text-align:center}
+@media(max-width:900px){
+ .hero,.story,.visit{grid-template-columns:1fr}
+ .hero{padding-top:36px;gap:30px}
+ .hero-img{height:380px}
+ .menu-grid,.why{grid-template-columns:1fr}
+ .gallery{grid-template-columns:1fr 1fr}
+ .strip{grid-template-columns:1fr}
+ .navlinks{display:none}
+ .cta{padding:40px 24px}
+}
+@media(max-width:560px){
+ body{font-size:16px}
+ .gallery{grid-template-columns:1fr}
+ .gallery img{height:260px}
+ .hero-img{height:320px}
+ .menu-card,.visit-card,.hours{padding:26px 22px}
+ .btn{width:100%;margin-right:0}
+}
 </style>
 </head>
 <body>
-<div class="label">Static website example — sample concept by Horizon Web Studio · <a href="index.html#samples">Back to samples</a></div>
-<main class="wrap">
-<header>
-<h1>Morning Table Café</h1>
-<p class="sub">Fresh coffee, baked breakfasts and a quiet corner to work — sample concept</p>
-<img class="hero" src="assets/img-5b0dc327d5.webp" alt="Sample café interior with coffee and pastries" width="1200" height="675">
+<a class="skip" href="#main">Skip to content</a>
+<div class="label">Static website example — sample concept by Horizon Web Studio · No animation, exactly what “Static” means · <a href="index.html#samples">Back to samples</a></div>
+<div class="wrap">
+<nav aria-label="Café">
+  <div class="brand">Morning Table<small>Café &amp; Bakery · Sample</small></div>
+  <div class="navlinks">
+    <a href="#story">Our story</a><a href="#menu">Menu</a><a href="#gallery">Gallery</a><a href="#visit">Visit us</a>
+  </div>
+</nav>
+
+<main id="main">
+<header class="hero">
+  <div>
+    <p class="eyebrow">Coffee · Breakfast · Bakery</p>
+    <h1>Mornings taste <em>better</em> here.</h1>
+    <p class="lede">Slow-brewed coffee, bread out of the oven by eight, and a quiet corner that is yours for as long as you need it. This is a sample concept — your café would carry your name, your photos and your menu.</p>
+    <a class="btn btn-green" href="https://wa.me/919211226933?text=Hello%20Narayan%2C%20I%20liked%20the%20Static%20caf%C3%A9%20example.%20I%20want%20a%20website%20like%20this%20for%20my%20business.">Reserve on WhatsApp</a>
+    <a class="btn btn-line" href="#menu">See the menu</a>
+  </div>
+  <img class="hero-img" src="assets/img-2bf60c03de.webp" alt="Warm café dining room with wooden tables and soft evening light (sample photo)" width="1200" height="900">
 </header>
 
-<h2>Menu &amp; prices (sample)</h2>
-<table class="menu">
-<tr><td>Masala chai</td><td>₹60</td></tr>
-<tr><td>Cappuccino</td><td>₹140</td></tr>
-<tr><td>Cold coffee</td><td>₹180</td></tr>
-<tr><td>Butter croissant</td><td>₹120</td></tr>
-<tr><td>Veg grilled sandwich</td><td>₹160</td></tr>
-<tr><td>Masala maggi</td><td>₹130</td></tr>
-<tr><td>Cheesecake slice</td><td>₹220</td></tr>
-</table>
-
-<h2>Photos</h2>
-<div class="grid">
-<img src="assets/img-a5354dbd9d.webp" alt="Sample bakery counter with cakes" loading="lazy">
-<img src="assets/img-8c2c57f0e1.webp" alt="Sample café food photography" loading="lazy">
+<div class="strip" aria-label="Café highlights (sample)">
+  <div><b>Fresh by 8 AM</b><span>Croissants, sourdough and cakes baked in-house every morning</span></div>
+  <div><b>Work-friendly</b><span>Fast Wi-Fi, plug points at every table, no rush to leave</span></div>
+  <div><b>Reserve in one tap</b><span>Table booking and takeaway orders straight on WhatsApp</span></div>
 </div>
 
-<h2>Visit us (sample details)</h2>
-<div class="info">
-<p><strong>Open:</strong> Mon–Sun, 8 AM – 10 PM<br>
-<strong>Address:</strong> Your shop address here, with a Google Maps link<br>
-<strong>Call / WhatsApp:</strong> 9211226933</p>
-<a class="btn" href="https://wa.me/919211226933?text=Hello%20Narayan%2C%20I%20liked%20the%20Static%20caf%C3%A9%20example.%20I%20want%20a%20website%20like%20this%20for%20my%20business.">WhatsApp Horizon Web Studio</a>
-<a class="btn dark" href="index.html#samples">Back to samples</a>
+<section class="story" id="story">
+  <img src="assets/img-a5354dbd9d.webp" alt="Bakery counter with cakes and pastries under glass domes (sample photo)" loading="lazy" width="1000" height="800">
+  <div>
+    <p class="eyebrow">Our story</p>
+    <h2>Started with one oven and a stubborn idea.</h2>
+    <p>That a neighbourhood café should feel like someone’s home — coffee poured slowly, bread baked the same morning, and staff who remember your order by the second visit. <em>(Sample story — yours would be written from your business.)</em></p>
+    <p>Everything on the counter is made here: no frozen patties, no yesterday’s cake. When it sells out, it sells out — that is the promise.</p>
+    <p class="sign">— The Morning Table family (sample)</p>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="sec-head">
+    <p class="eyebrow">Menu &amp; prices · Sample</p>
+    <h2>What’s on the table</h2>
+    <p>Sample menu with sample prices. On your website, this is your real menu — updated whenever you change it.</p>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <h3>Coffee &amp; chai</h3>
+      <p class="note">Beans roasted weekly · oat milk available</p>
+      <table class="menu">
+        <tr><td>Masala chai<small>Slow-simmered with ginger and spices</small></td><td>₹60</td></tr>
+        <tr><td>Filter coffee<small>South-Indian style, frothed to order</small></td><td>₹90</td></tr>
+        <tr><td>Cappuccino<small>Double shot, velvet foam</small></td><td>₹140</td></tr>
+        <tr><td>Cold coffee<small>Blended thick, lightly sweet</small></td><td>₹180</td></tr>
+        <tr><td>Vietnamese cold brew<small>18-hour steep, condensed milk</small></td><td>₹210</td></tr>
+      </table>
+    </div>
+    <div class="menu-card">
+      <h3>From the oven</h3>
+      <p class="note">Baked in-house · eggless options daily</p>
+      <table class="menu">
+        <tr><td>Butter croissant<small>Flaky, laminated over two days</small></td><td>₹120</td></tr>
+        <tr><td>Veg grilled sandwich<small>Mint chutney, beetroot, cheese</small></td><td>₹160</td></tr>
+        <tr><td>Masala maggi<small>Café-style, extra veggies</small></td><td>₹130</td></tr>
+        <tr><td>Banana walnut loaf<small>By the slice, toasted on request</small></td><td>₹110</td></tr>
+        <tr><td>Basque cheesecake<small>Caramelised top, molten centre</small></td><td>₹220</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="sec-head">
+    <p class="eyebrow">Gallery · Sample photos</p>
+    <h2>A look inside</h2>
+    <p>Your real photos go here — your counter, your coffee, your people.</p>
+  </div>
+  <div class="gallery">
+    <figure class="tall"><img src="assets/img-e567fb5f0b.webp" alt="Guests enjoying coffee at a busy café counter (sample photo)" loading="lazy"><figcaption>The morning rush (sample)</figcaption></figure>
+    <figure><img src="assets/img-5b0dc327d5.webp" alt="Cold coffee poured over a clear ice block (sample photo)" loading="lazy"><figcaption>Signature cold brew (sample)</figcaption></figure>
+    <figure><img src="assets/img-aad95c395d.jpg" alt="Shelves of fresh bread and pastries (sample photo)" loading="lazy"><figcaption>Today’s bake (sample)</figcaption></figure>
+  </div>
+</section>
+
+<section aria-label="Why visit">
+  <div class="sec-head">
+    <p class="eyebrow">Why people come back</p>
+    <h2>Simple things, done properly</h2>
+  </div>
+  <div class="why">
+    <article><div class="no">01</div><h3>Baked, not bought</h3><p>Bread, cakes and croissants from our own oven every morning — never reheated, never yesterday’s.</p></article>
+    <article><div class="no">02</div><h3>Stay as long as you like</h3><p>Wi-Fi, plug points and no table-turning pressure. Work, read, or just watch the street.</p></article>
+    <article><div class="no">03</div><h3>One-tap ordering</h3><p>Reserve a table or order takeaway on WhatsApp — confirmed in minutes, ready when you arrive.</p></article>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="sec-head">
+    <p class="eyebrow">Visit us · Sample details</p>
+    <h2>Find your table</h2>
+  </div>
+  <div class="visit">
+    <div class="visit-card">
+      <h3>Morning Table Café</h3>
+      <p><strong>Address:</strong> Your shop address here, with a Google Maps directions link</p>
+      <p><strong>Call / WhatsApp:</strong> 9211226933 <span>(Horizon Web Studio — this is a sample concept)</span></p>
+      <p><strong>Good to know:</strong> Family seating · Group bookings · Custom cakes on 24-hour notice <span>(sample)</span></p>
+      <a class="btn btn-green" href="https://wa.me/919211226933?text=Hello%20Narayan%2C%20I%20liked%20the%20Static%20caf%C3%A9%20example.%20I%20want%20a%20website%20like%20this%20for%20my%20business.">WhatsApp Horizon Web Studio</a>
+    </div>
+    <div class="hours">
+      <h3>Opening hours</h3>
+      <table>
+        <tr><td>Monday – Friday</td><td>8 AM – 10 PM</td></tr>
+        <tr><td>Saturday</td><td>8 AM – 11 PM</td></tr>
+        <tr><td>Sunday</td><td>9 AM – 10 PM</td></tr>
+        <tr><td>Kitchen last order</td><td>30 min before close</td></tr>
+      </table>
+      <p style="color:var(--muted);font-size:15px;margin:16px 0 0">Sample hours — your real timings would appear here.</p>
+    </div>
+  </div>
+</section>
+
+<div class="cta">
+  <p class="eyebrow" style="color:#e8cf8a">Static · Included in every package</p>
+  <h2>Want a website like this for your café?</h2>
+  <p>This page has zero animation and zero scroll effects — and still looks premium. That is the Static level, included in Starter, Business and Growth.</p>
+  <a class="btn btn-green" href="https://wa.me/919211226933?text=Hello%20Narayan%2C%20I%20liked%20the%20Static%20caf%C3%A9%20example.%20I%20want%20a%20website%20like%20this%20for%20my%20business.">WhatsApp Horizon Web Studio</a>
+  <a class="btn btn-dark" href="index.html#samples">Back to samples</a>
 </div>
 </main>
-<footer>Static website example — sample concept by Horizon Web Studio. No animation, no scroll effects: exactly what “Static” means. Prices and details are samples.<br>© 2027 Horizon Web Studio by Narayan Singh</footer>
+
+<footer>Static café example — sample concept by Horizon Web Studio. No animation, no scroll effects: exactly what “Static” means.<br>Menu, prices, hours and photos are samples. © 2027 Horizon Web Studio by Narayan Singh</footer>
+</div>
 </body>
 </html>

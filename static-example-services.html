@@ -4,66 +4,221 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
-<title>Static Services Example — Horizon Web Studio sample concept</title>
-<meta name="description" content="A genuine Static website example for a local services business by Horizon Web Studio — no animation, fast and simple. Sample concept.">
+<title>Lumière Salon &amp; Spa — Static website example · Horizon Web Studio sample concept</title>
+<meta name="description" content="A premium Static services website example by Horizon Web Studio — no animation, no scroll effects, fast and trustworthy. Sample concept with sample services and prices.">
 <style>
+:root{--ink:#1e2422;--muted:#55645e;--bg:#f4f1ec;--paper:#fffdf9;--teal:#14532d;--teal-dark:#0d3b20;--gold:#a87c2a;--line:#ddd3c2;--dark:#101613;--green:#177a45}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f4f6f5;color:#1d2a26;line-height:1.65}
-.wrap{max-width:880px;margin:0 auto;padding:0 20px}
-.label{background:#10201b;color:#a8d8c3;text-align:center;padding:10px 16px;font-size:14px;font-weight:700}
+body{margin:0;font-family:"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:17px}
+img{display:block;max-width:100%}
+a{color:var(--teal)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--dark);color:#fff;padding:12px 18px;z-index:20}
+.skip:focus{left:12px;top:12px}
+.label{background:var(--dark);color:#cfe3d4;text-align:center;padding:11px 16px;font-size:14px;font-weight:700;letter-spacing:.02em}
 .label a{color:#fff}
-header{padding:44px 0 8px}
-h1{font-size:clamp(32px,6vw,50px);margin:0 0 8px;line-height:1.15}
-.sub{color:#4c6259;font-size:18px;margin:0}
-.hero{width:100%;height:auto;border-radius:18px;margin:26px 0 6px;display:block}
-h2{font-size:26px;margin:38px 0 12px;border-bottom:2px solid #1f7a5c;padding-bottom:8px}
-.services{width:100%;border-collapse:collapse;font-size:17px;background:#fff}
-.services td{padding:12px;border-bottom:1px solid #dbe5e0}
-.services td:last-child{text-align:right;font-weight:700;white-space:nowrap}
-.cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
-.card{background:#fff;border:1px solid #dbe5e0;border-radius:14px;padding:18px}
-.card b{display:block;margin-bottom:6px}
-.info{background:#fff;border:1px solid #dbe5e0;border-radius:16px;padding:20px 22px;font-size:17px}
-.btn{display:inline-block;background:#1faa55;color:#fff;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:999px;margin:8px 8px 0 0}
-.btn.dark{background:#10201b}
-footer{margin:48px 0 0;padding:26px 0 40px;border-top:1px solid #dbe5e0;color:#4c6259;font-size:15px;text-align:center}
-@media(max-width:640px){.cards{grid-template-columns:1fr}}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px 0;border-bottom:1px solid var(--line)}
+.brand{font-family:Georgia,"Times New Roman",serif;font-size:27px;font-weight:700}
+.brand small{display:block;font-family:Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-top:2px}
+.navlinks{display:flex;gap:26px;font-size:15px;font-weight:700}
+.navlinks a{color:var(--ink);text-decoration:none;padding:12px 2px}
+.hero{display:grid;grid-template-columns:1.02fr .98fr;gap:46px;align-items:center;padding:54px 0 46px}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:0 0 16px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(44px,6.6vw,78px);line-height:1.04;font-weight:500;margin:0 0 20px}
+h1 em{font-style:italic;color:var(--teal)}
+.lede{font-size:20px;color:var(--muted);margin:0 0 28px;max-width:34em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 28px;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;margin:0 10px 10px 0}
+.btn-green{background:var(--green);color:#fff}
+.btn-dark{background:var(--dark);color:#e9f2ec}
+.btn-line{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.hero-img{border-radius:26px;width:100%;height:560px;object-fit:cover;box-shadow:0 24px 60px rgba(16,22,19,.22)}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.strip div{background:var(--paper);padding:20px 24px}
+.strip b{display:block;font-family:Georgia,serif;font-size:21px;margin-bottom:3px}
+.strip span{color:var(--muted);font-size:15px}
+section{padding:52px 0 8px}
+.sec-head{max-width:720px;margin-bottom:30px}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(32px,4.6vw,48px);font-weight:500;line-height:1.12;margin:0 0 12px}
+.sec-head p{color:var(--muted);font-size:18px;margin:0}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.svc{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:30px}
+.svc .tag{font-size:12px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.svc h3{font-family:Georgia,serif;font-size:26px;font-weight:500;margin:10px 0 8px}
+.svc p{color:var(--muted);margin:0 0 18px}
+.svc .price{font-size:19px;font-weight:800;color:var(--teal-dark)}
+.svc .price small{display:block;font-size:14px;font-weight:600;color:var(--muted)}
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.step{background:var(--paper);border-top:4px solid var(--teal);border-radius:0 0 18px 18px;padding:26px 24px;border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.step .no{font-family:Georgia,serif;font-style:italic;font-size:32px;color:var(--gold)}
+.step h3{font-family:Georgia,serif;font-size:23px;font-weight:500;margin:8px 0}
+.step p{color:var(--muted);margin:0}
+.gallery{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px}
+.gallery figure{margin:0}
+.gallery img{width:100%;height:320px;object-fit:cover;border-radius:20px}
+.gallery .tall img{height:100%;min-height:320px}
+.gallery figcaption{color:var(--muted);font-size:14px;margin-top:9px}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.why article{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:28px}
+.why h3{font-family:Georgia,serif;font-size:24px;font-weight:500;margin:0 0 8px}
+.why p{color:var(--muted);margin:0}
+.visit{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:stretch}
+.visit-card{background:var(--teal-dark);color:#e6f0e9;border-radius:24px;padding:36px}
+.visit-card h3{font-family:Georgia,serif;font-size:30px;font-weight:500;margin:0 0 16px;color:#fff}
+.visit-card p{color:#bcd2c2;margin:0 0 12px}
+.visit-card strong{color:#fff}
+.areas{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0 4px;padding:0;list-style:none}
+.areas li{border:1px solid #3f6b50;border-radius:999px;padding:7px 15px;font-size:15px;color:#e6f0e9}
+.hours{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:36px}
+.hours h3{font-family:Georgia,serif;font-size:30px;font-weight:500;margin:0 0 16px}
+.hours table{width:100%;border-collapse:collapse}
+.hours td{padding:10px 2px;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;font-weight:700}
+.cta{margin:56px 0 0;background:linear-gradient(135deg,#123524,#0a1f14);border-radius:28px;padding:52px 44px;text-align:center;color:#e6f0e9}
+.cta h2{color:#fff}
+.cta p{color:#bcd2c2;font-size:18px;max-width:640px;margin:0 auto 26px}
+footer{margin-top:56px;padding:34px 0 46px;border-top:1px solid var(--line);color:var(--muted);font-size:15px;text-align:center}
+@media(max-width:900px){
+ .hero,.visit{grid-template-columns:1fr}
+ .hero{padding-top:36px;gap:30px}
+ .hero-img{height:380px}
+ .services,.why{grid-template-columns:1fr}
+ .process{grid-template-columns:1fr 1fr}
+ .gallery{grid-template-columns:1fr 1fr}
+ .strip{grid-template-columns:1fr}
+ .navlinks{display:none}
+ .cta{padding:40px 24px}
+}
+@media(max-width:560px){
+ body{font-size:16px}
+ .process,.gallery{grid-template-columns:1fr}
+ .gallery img{height:260px}
+ .hero-img{height:320px}
+ .svc,.visit-card,.hours{padding:26px 22px}
+ .btn{width:100%;margin-right:0}
+}
 </style>
 </head>
 <body>
-<div class="label">Static website example — sample concept by Horizon Web Studio · <a href="index.html#samples">Back to samples</a></div>
-<main class="wrap">
-<header>
-<h1>Sharma Home Services</h1>
-<p class="sub">Plumbing, electrical and appliance repair at your doorstep — sample concept</p>
-<img class="hero" src="assets/img-2aabbf645e.webp" alt="Sample local services business interior" width="1200" height="675">
+<a class="skip" href="#main">Skip to content</a>
+<div class="label">Static website example — sample concept by Horizon Web Studio · No animation, exactly what “Static” means · <a href="index.html#samples">Back to samples</a></div>
+<div class="wrap">
+<nav aria-label="Salon">
+  <div class="brand">Lumière<small>Salon &amp; Spa · Sample</small></div>
+  <div class="navlinks">
+    <a href="#services">Services</a><a href="#process">How it works</a><a href="#gallery">Gallery</a><a href="#visit">Visit us</a>
+  </div>
+</nav>
+
+<main id="main">
+<header class="hero">
+  <div>
+    <p class="eyebrow">Hair · Skin · Grooming</p>
+    <h1>Look like <em>yourself,</em> on your best day.</h1>
+    <p class="lede">Senior stylists, honest advice and prices confirmed before we begin — no surprises at the counter. This is a sample concept — your salon or service business would carry your name, your team and your price list.</p>
+    <a class="btn btn-green" href="https://wa.me/919211226933?text=Hello%20Narayan%2C%20I%20liked%20the%20Static%20services%20example.%20I%20want%20a%20website%20like%20this%20for%20my%20business.">Book on WhatsApp</a>
+    <a class="btn btn-line" href="#services">See services &amp; prices</a>
+  </div>
+  <img class="hero-img" src="assets/img-2aabbf645e.webp" alt="Stylist finishing a client's hair in a sunlit premium salon (sample photo)" width="1200" height="900">
 </header>
 
-<h2>Services &amp; starting prices (sample)</h2>
-<table class="services">
-<tr><td>Tap / leakage repair visit</td><td>from ₹299</td></tr>
-<tr><td>Switch, fan &amp; light fitting</td><td>from ₹249</td></tr>
-<tr><td>RO / water purifier service</td><td>from ₹499</td></tr>
-<tr><td>Washing machine repair visit</td><td>from ₹399</td></tr>
-<tr><td>Full home deep cleaning (2BHK)</td><td>from ₹2,499</td></tr>
-</table>
-
-<h2>Why customers call us (sample)</h2>
-<div class="cards">
-<div class="card"><b>Same-day visit</b>Book on WhatsApp before 4 PM for a same-day slot in our area.</div>
-<div class="card"><b>Price before work</b>We confirm the price on WhatsApp before starting. No surprise charges.</div>
-<div class="card"><b>30-day service warranty</b>If the same problem returns within 30 days, we fix it free.</div>
+<div class="strip" aria-label="Service highlights (sample)">
+  <div><b>Price before we start</b><span>Final price confirmed on WhatsApp before your appointment</span></div>
+  <div><b>Senior stylists only</b><span>Every chair staffed by experienced, trained professionals</span></div>
+  <div><b>Hygiene, visibly</b><span>Fresh towels, sterilised tools, cleaned chairs — every guest</span></div>
 </div>
 
-<h2>Book a visit (sample details)</h2>
-<div class="info">
-<p><strong>Open:</strong> Mon–Sat, 9 AM – 8 PM<br>
-<strong>Service area:</strong> Your areas listed here, with a Google Maps link<br>
-<strong>Call / WhatsApp:</strong> 9211226933</p>
-<a class="btn" href="https://wa.me/919211226933?text=Hello%20Narayan%2C%20I%20liked%20the%20Static%20services%20example.%20I%20want%20a%20website%20like%20this%20for%20my%20business.">WhatsApp Horizon Web Studio</a>
-<a class="btn dark" href="index.html#samples">Back to samples</a>
+<section id="services">
+  <div class="sec-head">
+    <p class="eyebrow">Services &amp; starting prices · Sample</p>
+    <h2>What we do, what it costs</h2>
+    <p>Sample services with sample prices. On your website, this is your real list — the page customers check before they call.</p>
+  </div>
+  <div class="services">
+    <article class="svc"><span class="tag">Hair</span><h3>Cut &amp; finish</h3><p>Consultation, wash, precision cut and blow-dry finish for all hair types.</p><div class="price">from ₹599<small>45–60 minutes · sample price</small></div></article>
+    <article class="svc"><span class="tag">Hair</span><h3>Colour &amp; balayage</h3><p>Global colour, highlights and balayage with bond-care included, strand test first.</p><div class="price">from ₹2,999<small>2–3 hours · sample price</small></div></article>
+    <article class="svc"><span class="tag">Hair</span><h3>Keratin &amp; smoothening</h3><p>Frizz control and shine treatments matched to your hair history and routine.</p><div class="price">from ₹3,499<small>2.5–3 hours · sample price</small></div></article>
+    <article class="svc"><span class="tag">Skin</span><h3>Signature facial</h3><p>Clean-up to glow: skin analysis first, then the treatment your skin actually needs.</p><div class="price">from ₹1,499<small>60 minutes · sample price</small></div></article>
+    <article class="svc"><span class="tag">Grooming</span><h3>Beard &amp; shave ritual</h3><p>Hot-towel shave, beard shaping and finishing oils — the classic, done properly.</p><div class="price">from ₹449<small>30–40 minutes · sample price</small></div></article>
+    <article class="svc"><span class="tag">Occasions</span><h3>Bridal &amp; party looks</h3><p>Trial first, then the day itself: hair, make-up and draping by one dedicated team.</p><div class="price">from ₹7,999<small>By appointment · sample price</small></div></article>
+  </div>
+</section>
+
+<section id="process">
+  <div class="sec-head">
+    <p class="eyebrow">How it works</p>
+    <h2>Booked in a minute, relaxed in an hour</h2>
+  </div>
+  <div class="process">
+    <article class="step"><div class="no">01</div><h3>Message us</h3><p>Tell us the service and your preferred time on WhatsApp.</p></article>
+    <article class="step"><div class="no">02</div><h3>Price confirmed</h3><p>We confirm the exact price and duration before you come in.</p></article>
+    <article class="step"><div class="no">03</div><h3>Your appointment</h3><p>Consultation first — we only do what suits you, nothing pushed.</p></article>
+    <article class="step"><div class="no">04</div><h3>Aftercare</h3><p>Home-care routine on WhatsApp, and a free touch-up check in 7 days.</p></article>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="sec-head">
+    <p class="eyebrow">Gallery · Sample photos</p>
+    <h2>Inside the studio</h2>
+    <p>Your real photos go here — your space, your team, your work.</p>
+  </div>
+  <div class="gallery">
+    <figure class="tall"><img src="assets/img-16be957b03.webp" alt="Bright salon interior with styling chairs and mirrors (sample photo)" loading="lazy"><figcaption>The studio floor (sample)</figcaption></figure>
+    <figure><img src="assets/img-aabbedcba5.webp" alt="Barber shaping a client's beard (sample photo)" loading="lazy"><figcaption>Grooming ritual (sample)</figcaption></figure>
+    <figure><img src="assets/img-b1b5870388.webp" alt="Finished glossy hairstyle portrait (sample photo)" loading="lazy"><figcaption>Colour &amp; finish (sample)</figcaption></figure>
+  </div>
+</section>
+
+<section aria-label="Why choose us">
+  <div class="sec-head">
+    <p class="eyebrow">Why customers return</p>
+    <h2>Trust you can see</h2>
+  </div>
+  <div class="why">
+    <article><h3>No surprise billing</h3><p>The price on WhatsApp is the price at the counter. Extras only with your okay, quoted first.</p></article>
+    <article><h3>Advice before sales</h3><p>If a treatment will not suit your hair or skin, we say so — even if it costs us the booking.</p></article>
+    <article><h3>Clean, every time</h3><p>Sterilised tools, single-use blades and fresh linen for every guest, without exception.</p></article>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="sec-head">
+    <p class="eyebrow">Visit us · Sample details</p>
+    <h2>Book your chair</h2>
+  </div>
+  <div class="visit">
+    <div class="visit-card">
+      <h3>Lumière Salon &amp; Spa</h3>
+      <p><strong>Address:</strong> Your shop address here, with a Google Maps directions link</p>
+      <p><strong>Call / WhatsApp:</strong> 9211226933 <span>(Horizon Web Studio — this is a sample concept)</span></p>
+      <p><strong>Service area</strong> <span>(sample — your areas listed here)</span></p>
+      <ul class="areas"><li>Sector 29</li><li>Golf Course Road</li><li>Sohna Road</li><li>DLF Phase 1–4</li><li>Sushant Lok</li></ul>
+      <a class="btn btn-green" href="https://wa.me/919211226933?text=Hello%20Narayan%2C%20I%20liked%20the%20Static%20services%20example.%20I%20want%20a%20website%20like%20this%20for%20my%20business." style="margin-top:16px">WhatsApp Horizon Web Studio</a>
+    </div>
+    <div class="hours">
+      <h3>Opening hours</h3>
+      <table>
+        <tr><td>Monday – Saturday</td><td>10 AM – 8 PM</td></tr>
+        <tr><td>Sunday</td><td>10 AM – 6 PM</td></tr>
+        <tr><td>Last appointment</td><td>1 hour before close</td></tr>
+        <tr><td>Walk-ins</td><td>Welcome, booking preferred</td></tr>
+      </table>
+      <p style="color:var(--muted);font-size:15px;margin:16px 0 0">Sample hours — your real timings would appear here.</p>
+    </div>
+  </div>
+</section>
+
+<div class="cta">
+  <p class="eyebrow" style="color:#a8d8b8">Static · Included in every package</p>
+  <h2>Want a website like this for your business?</h2>
+  <p>This page has zero animation and zero scroll effects — and still looks premium. That is the Static level, included in Starter, Business and Growth.</p>
+  <a class="btn btn-green" href="https://wa.me/919211226933?text=Hello%20Narayan%2C%20I%20liked%20the%20Static%20services%20example.%20I%20want%20a%20website%20like%20this%20for%20my%20business.">WhatsApp Horizon Web Studio</a>
+  <a class="btn btn-dark" href="index.html#samples">Back to samples</a>
 </div>
 </main>
-<footer>Static website example — sample concept by Horizon Web Studio. No animation, no scroll effects: exactly what “Static” means. Prices and details are samples.<br>© 2027 Horizon Web Studio by Narayan Singh</footer>
+
+<footer>Static services example — sample concept by Horizon Web Studio. No animation, no scroll effects: exactly what “Static” means.<br>Services, prices, hours and photos are samples. © 2027 Horizon Web Studio by Narayan Singh</footer>
+</div>
 </body>
 </html>
