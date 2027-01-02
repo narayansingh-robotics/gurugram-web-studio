@@ -578,6 +578,13 @@ footer{background:var(--dark);color:#b3a48d;border-top:1px solid #2b241b;padding
 .book-card{max-width:720px;margin:0 auto;animation:none;scroll-margin-top:110px}
 .book-card-title{font-size:1.35rem;font-weight:850}
 .pkg-select{grid-template-columns:repeat(3,1fr);margin:16px 0 4px}
+.pkg-select label.pkg-custom{border-color:#8a6d2f;background:linear-gradient(145deg,#2a1e0c,#1a140e)}
+.pkg-select label.pkg-custom:hover{border-color:#c9a24b}
+.pkg-select label.pkg-custom:has(input:checked){border-color:#e3c078;background:linear-gradient(145deg,#4a3410,#2a1e0c);box-shadow:0 0 0 3px rgba(227,192,120,.22)}
+.pkg-select label.pkg-custom small{color:#e3c078}
+html[data-theme="light"] .pkg-select label.pkg-custom{background:linear-gradient(145deg,#fdf3d7,#f6efe3);border-color:#c9a24b}
+html[data-theme="light"] .pkg-select label.pkg-custom:has(input:checked){background:linear-gradient(145deg,#fbeecb,#f9e8d8)}
+html[data-theme="light"] .pkg-select label.pkg-custom small{color:#8a6d2f}
 .book-help{text-align:center;margin-top:28px;color:var(--ink2);font-size:1rem}
 .book-help a{color:var(--accent);font-weight:700;text-decoration:none}
 .book-help a:hover{text-decoration:underline}
@@ -2118,6 +2125,7 @@ html[data-theme="light"] .sample-tags .t-cat{border-color:#d8c5a3;color:#5c4a33}
       <label><input type="radio" name="pkgChoice" value="starter-dynamic" aria-label="Starter plus Dynamic package, 8,000 rupees">Starter + Dynamic<small>₹8,000 · ₹4,000 to start</small></label>
       <label><input type="radio" name="pkgChoice" value="business" aria-label="Business package, 15,000 rupees">Business<small>₹15,000 · ₹4,500 to start</small></label>
       <label><input type="radio" name="pkgChoice" value="growth" aria-label="Growth package, 20,000 rupees">Growth<small>₹20,000 · ₹6,000 to start</small></label>
+      <label class="pkg-custom"><input type="radio" name="pkgChoice" value="custom" aria-label="Custom package, 20,000 rupees plus, quoted in writing">Custom<small>₹20,000+ · quoted in writing</small></label>
     </div>
 
     <div class="summary" aria-live="polite">
@@ -2492,7 +2500,7 @@ var PRICING = {
   };
 })();
 window.PRICING = PRICING;
-/* Bookable packages (Custom is quote-only, no booking radio). */
+/* Bookable packages (Custom is quote-only: selectable card, but never a payment). */
 var PACKAGES = {
   starter: PRICING.packages.starter,
   "starter-dynamic": PRICING.packages["starter-dynamic"],
@@ -2516,7 +2524,8 @@ window.__priceRange = priceRange;
   });
   document.querySelectorAll('input[name="pkgChoice"]').forEach(function(r){
     var pk = PRICING.packages[r.value], small = r.parentElement.querySelector("small");
-    if (pk && small) small.textContent = fmt(pk.price) + " · " + fmt(pk.milestones[0].amount) + " to start";
+    if (pk && small && pk.price) small.textContent = fmt(pk.price) + " · " + fmt(pk.milestones[0].amount) + " to start";
+    else if (pk && small) small.textContent = fmt(PRICING.customFrom) + "+ · quoted in writing";
   });
 })();
 
@@ -2781,7 +2790,7 @@ function renderCheckout(){
     ["payReassureTop","beforePay","consentLine","payTermsLine"].forEach(function(id){var e=document.getElementById(id);if(e)e.hidden=true;});
     var custom = state.bookingMode==="custom";
     document.getElementById("sumPackage").textContent = custom ? "Custom" : "Choose a package";
-    document.getElementById("sumPrice").textContent = custom ? inr(PRICING.customFrom)+"+" : "—";
+    document.getElementById("sumPrice").textContent = custom ? inr(PRICING.customFrom)+"+ · quoted after scope check" : "—";
     document.getElementById("sumDueLabel").textContent = custom ? "Payment" : "First milestone";
     document.getElementById("sumDue").textContent = custom ? "Written quote first — no payment due here" : "—";
     document.getElementById("sumLater").innerHTML = "";
@@ -2789,11 +2798,11 @@ function renderCheckout(){
       notice.hidden=false;
       document.getElementById("pkgInvalidTitle").textContent = custom ? "Your project needs a written quote" : "Choose a package to continue";
       document.getElementById("pkgInvalidText").textContent = custom
-        ? "We will confirm the features, timeline and payment milestones with you first. No payment is due here. Hosting and third-party services depend on your requirements — any recurring charges will be listed in your written quote."
+        ? "Custom starts at "+inr(PRICING.customFrom)+"+ and is quoted in writing after a short scope check. Advanced features and 3D are feasibility-checked before we quote — so the price, timeline and milestones you get are real, not a guess. No payment is due here. Hosting and third-party services depend on your requirements — any recurring charges will be listed in your written quote."
         : (state.bookingMode==="invalid" ? "We couldn't identify a payable package from this link. Please choose a package to see the correct first payment." : "Please choose a package above to see the correct first payment. No payment is due until you choose.");
       var cta=document.getElementById("pkgCustomCta"); if(cta)cta.hidden=!custom;
       if(!(custom && window.__personalQuote && window.__personalQuote.plan==="custom")){
-        document.getElementById("customQuoteWa").href="https://wa.me/"+PAYMENT_CONFIG.whatsappNumber+"?text="+encodeURIComponent("Hello Narayan, I want to discuss a custom website quote for my business.");
+        document.getElementById("customQuoteWa").href="https://wa.me/"+PAYMENT_CONFIG.whatsappNumber+"?text="+encodeURIComponent("Hello Narayan, I want a custom website quote ("+inr(PRICING.customFrom)+"+, quoted in writing).\nMy business: \nWhat I need (store / dashboard / accounts / advanced 3D / other): \nPlease feasibility-check my scope and share the written quote, timeline and milestones.");
       }
       if(custom && window.__personalQuote && window.__personalQuote.plan==="custom"){
         var q=window.__personalQuote;
@@ -2843,7 +2852,7 @@ function setPackage(pkg, opts){
   if(pkg==="custom"){ state.pkg=null; state.bookingMode="custom"; }
   else if(pkg && PACKAGES[pkg]){ state.pkg=pkg; state.bookingMode="valid"; }
   else { state.pkg=null; state.bookingMode=opts.mode||"none"; }
-  document.querySelectorAll('input[name="pkgChoice"]').forEach(function(r){ r.checked = (r.value===state.pkg); });
+  document.querySelectorAll('input[name="pkgChoice"]').forEach(function(r){ r.checked = (r.value===state.pkg) || (r.value==="custom" && state.bookingMode==="custom"); });
   try { window.localStorage.removeItem("horizonPkg"); } catch (e) {}
   if (window.__syncStarterCard) window.__syncStarterCard(state.pkg === "starter-dynamic");
   if (window.__setQuotePlan && state.pkg) window.__setQuotePlan(state.pkg);
