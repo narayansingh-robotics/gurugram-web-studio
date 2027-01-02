@@ -42,6 +42,7 @@ img{display:block;max-width:100%}
 button,input,select,textarea{font:inherit;min-height:44px}
 ::selection{background:var(--accent);color:#fff}
 .wrap{width:min(1220px,100% - 40px);margin-inline:auto}
+[hidden]{display:none!important}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:14px 27px;border-radius:999px;border:1px solid transparent;font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none;transition:transform .18s ease,background .18s ease,box-shadow .18s ease,border-color .18s ease;text-align:center}
 .btn:hover{transform:translateY(-2px)}
 .btn:active{transform:translateY(0) scale(.985)}
@@ -2021,7 +2022,7 @@ html[data-theme="light"] .sample-tags .t-cat{border-color:#d8c5a3;color:#5c4a33}
           <li>Complete ownership and handover</li>
           <li>Advanced functionality is quoted individually after a short discussion — feasibility-checked, written quote before work</li>
         </ul></details>
-        <a class="btn btn-accent" href="https://wa.me/919211226933?text=Hello%20Narayan%2C%20I%20want%20to%20discuss%20a%20custom%20website%20quote%20for%20my%20business." target="_blank" rel="noopener">Request a custom quote</a>
+        <a class="btn btn-accent" id="customCardWa" href="https://wa.me/919211226933?text=Hello%20Narayan%2C%20I%20want%20to%20discuss%20a%20custom%20website%20quote%20for%20my%20business." target="_blank" rel="noopener">Request a custom quote</a>
         <p class="addon-line">Free consultation before commitment.</p>
       </article>
     </div>
@@ -2068,9 +2069,9 @@ html[data-theme="light"] .sample-tags .t-cat{border-color:#d8c5a3;color:#5c4a33}
     </div>
 
     <div class="p3-panel reveal" id="sampleQuote">
-      <p class="sec-tag">Sample quote</p><h3>See the full cost before you book</h3>
-      <p>Choose a package to preview a sample quote. This is a sample only — your written confirmation on WhatsApp/email is the final quote.</p>
-      <div class="p3-seg" role="group" aria-label="Choose package for sample quote">
+      <p class="sec-tag" id="quotePanelTag">Sample quote</p><h3 id="quotePanelTitle">See the full cost before you book</h3>
+      <p id="quotePanelIntro">Choose a package to preview a sample quote. This is a sample only — your written confirmation on WhatsApp/email is the final quote.</p>
+      <div class="p3-seg" role="group" aria-label="Choose package for quote">
         <button type="button" data-quote-plan="starter" aria-pressed="true">Starter ₹5,000</button>
         <button type="button" data-quote-plan="starter-dynamic" aria-pressed="false">Starter + Dynamic ₹8,000</button>
         <button type="button" data-quote-plan="business" aria-pressed="false">Business ₹15,000</button>
@@ -2119,11 +2120,11 @@ html[data-theme="light"] .sample-tags .t-cat{border-color:#d8c5a3;color:#5c4a33}
     <div class="summary" aria-live="polite">
       <div class="row"><span>Package</span><strong id="sumPackage">Choose a package</strong></div>
       <div class="row"><span>Package price</span><span id="sumPrice">—</span></div>
-      <div class="row total"><span id="sumDueLabel">Pay now (first milestone)</span><span id="sumDue">—</span></div>
+      <div class="row total"><span id="sumDueLabel">First milestone</span><span id="sumDue">—</span></div>
       <div id="sumLater"></div>
     </div>
 
-    <p class="pay-reassure" style="margin:0 0 22px"><strong>We never ask for full payment upfront.</strong> You pay only the first milestone now; each next milestone is due only after you approve that stage.</p>
+    <p class="pay-reassure" id="payReassureTop" style="margin:0 0 22px" hidden><strong>We never ask for full payment upfront.</strong> You pay only the first milestone now; each next milestone is due only after you approve that stage.</p>
 
     <form id="orderForm" novalidate>
       <div class="grid2">
@@ -2142,7 +2143,7 @@ html[data-theme="light"] .sample-tags .t-cat{border-color:#d8c5a3;color:#5c4a33}
       </div>
       <div class="field"><label for="fNotes">Anything I should know? (optional)</label><textarea id="fNotes" placeholder="e.g. I already have an Instagram page, I need online cake orders…"></textarea></div>
 
-      <div class="before-pay">
+      <div class="before-pay" id="beforePay" hidden>
         <h3>Before you pay</h3>
         <p>Before you pay anything, your <strong>package, total price, milestones, timeline and refund terms are confirmed in writing</strong> on WhatsApp or email — and you can first ask for a <strong>free personalised preview with your shop's own name</strong> and an <strong>optional 15-minute video call</strong>. After paying the first milestone you get an <strong>instant booking acknowledgement</strong> here; your <strong>invoice/receipt is issued on WhatsApp/email after your UTR is verified</strong>, within 2 working hours (Mon–Sat, 10 AM–10 PM). You approve the finished website on a preview link, pay the final milestone, and we launch on your domain within 4 working hours (Mon–Sat, 10 AM–10 PM) — then hand over your domain, admin/access, website files and counter QR code.</p>
       </div>
@@ -2174,15 +2175,15 @@ html[data-theme="light"] .sample-tags .t-cat{border-color:#d8c5a3;color:#5c4a33}
       <div class="field" data-field="utr" id="utrField" hidden><label for="fUtr">UPI transaction / UTR number *</label><input id="fUtr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. 512345678901"><span class="hint">You'll find this on your UPI payment receipt — usually a 12-digit number. Enter it after paying, then tap the button below for your instant booking acknowledgement.</span><span class="err">Please enter the UTR / transaction number from your UPI receipt (at least 8 letters or digits) so your payment can be matched to your booking.</span></div>
 
       <ul class="trust">
-        <li id="payTermsLine">Pay in milestones — each next payment only after you approve that stage</li>
+        <li id="payTermsLine" hidden>Pay in milestones — each next payment only after you approve that stage</li>
         <li>7-day full refund of your first payment, even if the preview has been shared (before final launch approval)</li>
         <li>We never ask for full payment upfront</li>
         <li>Domain registered in your own name</li>
         <li>Two combined revision rounds included; extra rounds quoted before work</li>
       </ul>
 
-      <p class="consent-line">By submitting, you agree to our <a href="#terms">Terms &amp; Policies</a> and <a href="#privacy">Privacy Policy</a>.</p>
-      <button class="btn btn-accent" type="submit" id="submitOrder" disabled>I've paid — get my booking acknowledgement</button>
+      <p class="consent-line" id="consentLine" hidden>By submitting, you agree to our <a href="#terms">Terms &amp; Policies</a> and <a href="#privacy">Privacy Policy</a>.</p>
+      <button class="btn btn-accent" type="submit" id="submitOrder" disabled hidden>I've paid — get my booking acknowledgement</button>
 
       <div class="receipt" id="receipt" aria-live="polite">
         <div class="receipt-top">
@@ -2773,11 +2774,12 @@ function renderCheckout(){
     clearPaymentArtefacts();
     if(payBox)payBox.hidden=true;
     if(utr)utr.hidden=true;
-    if(sub)sub.disabled=true;
+    if(sub){sub.disabled=true;sub.hidden=true;}
+    ["payReassureTop","beforePay","consentLine","payTermsLine"].forEach(function(id){var e=document.getElementById(id);if(e)e.hidden=true;});
     var custom = state.bookingMode==="custom";
     document.getElementById("sumPackage").textContent = custom ? "Custom" : "Choose a package";
     document.getElementById("sumPrice").textContent = custom ? inr(PRICING.customFrom)+"+" : "—";
-    document.getElementById("sumDueLabel").textContent = custom ? "Payment" : "Pay now (first milestone)";
+    document.getElementById("sumDueLabel").textContent = custom ? "Payment" : "First milestone";
     document.getElementById("sumDue").textContent = custom ? "Written quote first — no payment due here" : "—";
     document.getElementById("sumLater").innerHTML = "";
     if(notice){
@@ -2787,6 +2789,9 @@ function renderCheckout(){
         ? "We will confirm the features, timeline and payment milestones with you first. No payment is due here. Hosting and third-party services depend on your requirements — any recurring charges will be listed in your written quote."
         : (state.bookingMode==="invalid" ? "We couldn't identify a payable package from this link. Please choose a package to see the correct first payment." : "Please choose a package above to see the correct first payment. No payment is due until you choose.");
       var cta=document.getElementById("pkgCustomCta"); if(cta)cta.hidden=!custom;
+      if(!(custom && window.__personalQuote && window.__personalQuote.plan==="custom")){
+        document.getElementById("customQuoteWa").href="https://wa.me/"+PAYMENT_CONFIG.whatsappNumber+"?text="+encodeURIComponent("Hello Narayan, I want to discuss a custom website quote for my business.");
+      }
       if(custom && window.__personalQuote && window.__personalQuote.plan==="custom"){
         var q=window.__personalQuote;
         var txt="Hello Narayan, I want a custom website quote.\nBusiness type: "+q.business+"\nGoals: "+q.goals+"\nPreferred style: "+q.style+"\nAnimation: "+q.animation+(q.requirements?"\nRequirements: "+q.requirements:"")+"\nCustom starting point: "+inr(PRICING.customFrom)+"+ (written quote). Please discuss scope, timeline and milestones.";
@@ -2799,7 +2804,8 @@ function renderCheckout(){
   if(notice)notice.hidden=true;
   if(payBox)payBox.hidden=false;
   if(utr)utr.hidden=false;
-  if(sub)sub.disabled=false;
+  if(sub){sub.disabled=false;sub.hidden=false;}
+  ["payReassureTop","beforePay","consentLine","payTermsLine"].forEach(function(id){var e=document.getElementById(id);if(e)e.hidden=false;});
   var cp=document.getElementById("copyUpi"); if(cp)cp.disabled=false;
   document.getElementById("sumPackage").textContent = p.name;
   document.getElementById("sumPrice").textContent = inr(p.price);
@@ -3468,7 +3474,7 @@ if (!reduceMotion && finePointer) {
  function renderQuote(){
   var p=plans[current],maint=maintChoice();
   var rows=p.milestones.map(function(m){return '<tr><td>'+m[0]+'</td><td>'+(m[1]?inr(m[1]):'Quoted in writing')+'</td></tr>'}).join('');
-  var pl=personalLines();var qc2=document.getElementById('quoteCopy'),qp2=document.getElementById('quotePrint');if(qc2)qc2.textContent=pl.length?'Copy personalised quote':'Copy sample quote';if(qp2)qp2.textContent=pl.length?'Print / save personalised quote':'Print / save sample quote';document.getElementById('quoteBox').innerHTML='<p class="p3-meta">'+(pl.length?'Personalised from your Find Your Website answers · ':'Sample only · ')+p.name+'</p><h3 style="margin:8px 0">'+p.name+(pl.length?' personalised quote':' sample quote')+' — '+(p.fee?inr(p.fee):inr(PRICING.customFrom)+'+ (quoted in writing)')+'</h3>'+(pl.length?'<div class="p3-personal" id="quotePersonal">'+pl.map(function(x){return '<p style="margin:4px 0">'+x.replace(/</g,'&lt;')+'</p>'}).join('')+'</div>':'')+'<p>'+p.time+'</p><table><tbody>'+rows+'<tr><td>Domain (your name, actual cost)</td><td>₹'+PRICING.domain.min.toLocaleString('en-IN')+'–₹'+PRICING.domain.max.toLocaleString('en-IN')+'/year</td></tr><tr><td>Hosting</td><td>'+(p.fee?'No extra studio charge for standard static hosting':'Hosting and third-party services depend on your requirements — any recurring charges will be listed in your written quote')+'</td></tr><tr><td><strong>First-year total without maintenance</strong></td><td><strong>'+p.first+'</strong></td></tr><tr><td>Optional maintenance</td><td>'+(maint==='annual'?'<strong>Annual — ₹'+PRICING.maintenance.annual.toLocaleString('en-IN')+'/year</strong> (saves ₹'+(PRICING.maintenance.monthly*12-PRICING.maintenance.annual).toLocaleString('en-IN')+' vs monthly)':maint==='monthly'?'<strong>Monthly — ₹'+PRICING.maintenance.monthly+'/month</strong> (12 paid months = ₹'+(PRICING.maintenance.monthly*12).toLocaleString('en-IN')+', illustration)':'Not added')+'</td></tr><tr><td><strong>First-year total with chosen maintenance</strong></td><td><strong>'+firstWith(p)+'</strong></td></tr></tbody></table><p class="p3-note">Maintenance monthly plan instead: ₹'+PRICING.maintenance.monthly+'/month = ₹'+(PRICING.maintenance.monthly*12).toLocaleString('en-IN')+'/year. Two combined revision rounds included; extra rounds quoted before work.</p>';
+  var pl=personalLines();var qt2=document.getElementById('quotePanelTag'),qh2=document.getElementById('quotePanelTitle'),qi2=document.getElementById('quotePanelIntro');if(qt2)qt2.textContent=pl.length?'Personalised quote':'Sample quote';if(qh2)qh2.textContent=pl.length?'Your personalised quote':'See the full cost before you book';if(qi2)qi2.textContent=pl.length?'Based on your Find Your Website answers. Choose another package above to preview a sample quote instead — your written confirmation on WhatsApp/email is the final quote.':'Choose a package to preview a sample quote. This is a sample only — your written confirmation on WhatsApp/email is the final quote.';var qc2=document.getElementById('quoteCopy'),qp2=document.getElementById('quotePrint');if(qc2)qc2.textContent=pl.length?'Copy personalised quote':'Copy sample quote';if(qp2)qp2.textContent=pl.length?'Print / save personalised quote':'Print / save sample quote';document.getElementById('quoteBox').innerHTML='<p class="p3-meta">'+(pl.length?'Personalised from your Find Your Website answers · ':'Sample only · ')+p.name+'</p><h3 style="margin:8px 0">'+p.name+(pl.length?' personalised quote':' sample quote')+' — '+(p.fee?inr(p.fee):inr(PRICING.customFrom)+'+ (quoted in writing)')+'</h3>'+(pl.length?'<div class="p3-personal" id="quotePersonal">'+pl.map(function(x){return '<p style="margin:4px 0">'+x.replace(/</g,'&lt;')+'</p>'}).join('')+'</div>':'')+'<p>'+p.time+'</p><table><tbody>'+rows+'<tr><td>Domain (your name, actual cost)</td><td>₹'+PRICING.domain.min.toLocaleString('en-IN')+'–₹'+PRICING.domain.max.toLocaleString('en-IN')+'/year</td></tr><tr><td>Hosting</td><td>'+(p.fee?'No extra studio charge for standard static hosting':'Hosting and third-party services depend on your requirements — any recurring charges will be listed in your written quote')+'</td></tr><tr><td><strong>First-year total without maintenance</strong></td><td><strong>'+p.first+'</strong></td></tr><tr><td>Optional maintenance</td><td>'+(maint==='annual'?'<strong>Annual — ₹'+PRICING.maintenance.annual.toLocaleString('en-IN')+'/year</strong> (saves ₹'+(PRICING.maintenance.monthly*12-PRICING.maintenance.annual).toLocaleString('en-IN')+' vs monthly)':maint==='monthly'?'<strong>Monthly — ₹'+PRICING.maintenance.monthly+'/month</strong> (12 paid months = ₹'+(PRICING.maintenance.monthly*12).toLocaleString('en-IN')+', illustration)':'Not added')+'</td></tr><tr><td><strong>First-year total with chosen maintenance</strong></td><td><strong>'+firstWith(p)+'</strong></td></tr></tbody></table><p class="p3-note">Maintenance monthly plan instead: ₹'+PRICING.maintenance.monthly+'/month = ₹'+(PRICING.maintenance.monthly*12).toLocaleString('en-IN')+'/year. Two combined revision rounds included; extra rounds quoted before work.</p>';
  }
  function setQuotePlan(key){
   if(!plans[key])return;
@@ -3486,8 +3492,8 @@ if (!reduceMotion && finePointer) {
  /* Start in sync with the shared package state. */
  if(window.state&&state.bookingMode==='custom')setQuotePlan('custom');else if(window.state&&plans[state.pkg])setQuotePlan(state.pkg);
  document.querySelectorAll('input[name="quoteMaintenance"]').forEach(function(r){r.addEventListener('change',renderQuote);});renderQuote();
- var qr=document.getElementById('quoteReset'); if(qr)qr.addEventListener('click',function(){window.__personalQuote=null;var m=document.querySelector('input[name="quoteMaintenance"][value="none"]');if(m)m.checked=true;setQuotePlan('starter');if(window.setPackage)window.setPackage(null);if(window.__fywReset)window.__fywReset();document.getElementById('quoteStatus').textContent='Choices reset — sample quote.';});
- var qc=document.getElementById('quoteCopy'); if(qc)qc.addEventListener('click',function(){navigator.clipboard.writeText(quoteText()).then(function(){document.getElementById('quoteStatus').textContent='Sample quote copied.';});});
+ var qr=document.getElementById('quoteReset'); if(qr)qr.addEventListener('click',function(){window.__personalQuote=null;var m=document.querySelector('input[name="quoteMaintenance"][value="none"]');if(m)m.checked=true;setQuotePlan('starter');if(window.setPackage)window.setPackage(null);if(window.__fywReset)window.__fywReset();var cc=document.getElementById('customCardWa');if(cc)cc.href='https://wa.me/919211226933?text='+encodeURIComponent('Hello Narayan, I want to discuss a custom website quote for my business.');document.getElementById('quoteStatus').textContent='Choices reset — sample quote.';});
+ var qc=document.getElementById('quoteCopy'); if(qc)qc.addEventListener('click',function(){navigator.clipboard.writeText(quoteText()).then(function(){document.getElementById('quoteStatus').textContent=personalLines().length?'Personalised quote copied.':'Sample quote copied.';});});
  var qp=document.getElementById('quotePrint'); if(qp)qp.addEventListener('click',function(){var d=document.createElement('div');d.className='p3-print';d.innerHTML='<h1>Horizon Web Studio</h1><pre style="white-space:pre-wrap;font:inherit">'+quoteText().replace(/</g,'&lt;')+'</pre>';document.body.appendChild(d);window.print();setTimeout(function(){d.remove()},500);});
 })();
 </script>
@@ -3582,7 +3588,7 @@ if (!reduceMotion && finePointer) {
   var firstYear=rec<4?window.__priceRange(total,false)+' including domain (₹'+PRICING.domain.min.toLocaleString('en-IN')+'–₹'+PRICING.domain.max.toLocaleString('en-IN')+'/yr)':PKG[4].first;
   var mismatch='';
   if(rec===4){
-    mismatch='<b>Why Custom ₹20,000+:</b> you selected '+esc(customReasons.join(', '))+' — beyond one basic immersive experience / the Growth scope. Such requirements are discussed, feasibility-checked and quoted in writing before work starts; they are not promised inside the ₹20,000 Growth package. You get a written quote and milestones before any payment.'
+    mismatch='<b>Why Custom ₹20,000+:</b> you selected '+esc(customReasons.join(', '))+' — beyond the Growth package scope. Such requirements are discussed, feasibility-checked and quoted in writing before work starts; they are not promised inside the ₹20,000 Growth package. You get a written quote and milestones before any payment.'
       +(total===null&&BUDGET_CAP[budget]<PRICING.customFrom?' Your selected budget ('+BUDGET[budget].toLowerCase()+') is below the Custom starting point — we will confirm scope together, and a smaller Growth website may be the right start.':'');
   } else if(total>BUDGET_CAP[budget]){
     mismatch='<b>Honest note on budget:</b> your budget ('+BUDGET[budget].toLowerCase()+') is below this recommendation ('+inr(total)+'). '
@@ -3617,7 +3623,16 @@ if (!reduceMotion && finePointer) {
     if(a.compatible!==b.compatible)return a.compatible?-1:1;
     return b.sc-a.sc||a.i-b.i;
   });
-  return {biz:biz,goals:g,need:need,rec:rec,style:style,budget:budget,notes:notes,mismatch:mismatch,addon:addon,baseAmt:baseAmt,total:total,miles:miles,firstYear:firstYear,customReasons:customReasons,samples:scored.slice(0,3).map(function(x){var s=Object.assign({},x.sm);s.why=x.why;s.score=x.sc;return s;})};
+  var top=scored.slice(0,3);
+  /* Always show a genuine example of the chosen animation level
+     when one exists, even if it is a higher-package demo (its card
+     labels the package level/price honestly). */
+  if(!top.some(function(x){return x.sm.an===state.anim;})){
+    var alt=scored.filter(function(x){return x.sm.an===state.anim;}).sort(function(a,b){
+      return ((b.sm.biz.indexOf(biz)>-1)-(a.sm.biz.indexOf(biz)>-1))||b.sc-a.sc||a.i-b.i;})[0];
+    if(alt)top[2]=alt;
+  }
+  return {biz:biz,goals:g,need:need,rec:rec,recTier:recTier,style:style,budget:budget,notes:notes,mismatch:mismatch,addon:addon,baseAmt:baseAmt,total:total,miles:miles,firstYear:firstYear,customReasons:customReasons,samples:top.map(function(x){var s=Object.assign({},x.sm);s.why=x.why;s.score=x.sc;return s;})};
  }
  function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
  function renderResult(){
@@ -3628,7 +3643,8 @@ if (!reduceMotion && finePointer) {
     +'Goals: '+goalText+'\n'
     +'Preferred style: '+STYLE[r.style]+'\n'
     +'Animation: '+ANIM[state.anim]+'\n'
-    +(needsConditional()?'3D complexity: '+DEPTH[state.depth]+'\nAdvanced functionality: '+(Object.keys(state.advanced).filter(function(k){return state.advanced[k];}).map(function(k){return ADV[k];}).join(', ')||'None')+'\n':'')
+    +((state.anim==='immersive'||r.goals.indexOf('interactive')>-1)?'3D complexity: '+DEPTH[state.depth]+'\n':'')
+    +((Object.keys(state.advanced).filter(function(k){return state.advanced[k];}).length||r.goals.indexOf('advanced')>-1)?'Advanced functionality: '+(Object.keys(state.advanced).filter(function(k){return state.advanced[k];}).map(function(k){return ADV[k];}).join(', ')||'customer accounts / dashboard / inventory')+'\n':'')
     +'Budget: '+BUDGET[r.budget]+'\n'
     +'Recommended: '+p.name+(r.addon?' + Dynamic animation':'')+(r.rec<4?' — '+inr(r.baseAmt)+(r.addon?' + '+inr(r.addon)+' animation = '+inr(r.total)+' total':' total'):' — ₹20,000+ (quoted in writing)')+'\n'
     +'Milestones: '+r.miles+'\n'
@@ -3680,13 +3696,25 @@ if (!reduceMotion && finePointer) {
     +'<p class="fyw-note">Nothing is sent until you tap the WhatsApp button. Package, price, milestones and timeline are confirmed in writing before any payment.</p>'
     +'</div>'
     +'<div class="fyw-samples"><h5>Websites like yours — open the live demos</h5>'+samplesHtml
-    +(r.samples[0]&&r.samples[0].score<70?'<p class="fyw-note">We don\'t have an exact demo for this combination yet. We can show your preferred style in a free personalised preview.</p>':'')
+    +(r.samples.some(function(sm){return sm.t>r.recTier;})?'<p class="fyw-note">One demo above is from a higher package, shown only as a genuine '+ANIM[state.anim]+' animation example — its package level and price are labelled on the card, and your quote above is unchanged.</p>':'')
+    +(r.samples[0]&&r.samples[0].score<70&&!r.samples.some(function(sm){return sm.an===state.anim;})?'<p class="fyw-note">We don\'t have an exact demo for this combination yet. We can show your preferred style in a free personalised preview.</p>':'')
     +'<p class="fyw-note">Sample concepts built by Horizon to show quality — not client sites. Your website is customised with your name, photos and prices.</p></div></div>';
   var box=document.getElementById('fywResult');
   box.innerHTML=html; box.classList.add('on');
-  document.getElementById('fywChange').addEventListener('click',function(){window.__personalQuote=null;showStep(1);});
+  document.getElementById('fywChange').addEventListener('click',function(){window.__personalQuote=null;if(window.__refreshQuote)window.__refreshQuote();var cc=document.getElementById('customCardWa');if(cc)cc.href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hello Narayan, I want to discuss a custom website quote for my business.');showStep(1);});
   var planKey=r.rec===1?(r.addon?'starter-dynamic':'starter'):r.rec===2?'business':r.rec===3?'growth':'custom';
   window.__personalQuote={plan:planKey,business:BIZ[r.biz],goals:goalText,style:STYLE[r.style],animation:ANIM[state.anim],requirements:(r.customReasons&&r.customReasons.length?r.customReasons.join(', '):'')};
+  /* The Packages quote follows the finder result immediately, so
+     navigating via the menu can never show a stale sample quote.
+     A different sample is still available via the explicit package
+     selector above the quote / Reset choices. */
+  if(window.__setQuotePlan)window.__setQuotePlan(planKey);
+  var cc=document.getElementById('customCardWa');
+  if(cc){
+    cc.href=r.rec===4
+      ?'https://wa.me/'+WA+'?text='+encodeURIComponent('Hello Narayan, I want a custom website quote.\nBusiness type: '+BIZ[r.biz]+'\nGoals: '+goalText+'\nPreferred style: '+STYLE[r.style]+'\nAnimation: '+ANIM[state.anim]+'\nRequirements: '+r.customReasons.join(', ')+'\nCustom starting point: '+inr(PRICING.customFrom)+'+ (written quote). Please discuss scope, timeline and milestones.')
+      :'https://wa.me/'+WA+'?text='+encodeURIComponent('Hello Narayan, I want to discuss a custom website quote for my business.');
+  }
   document.getElementById('fywBook').addEventListener('click',function(){
     if(window.setPackage)window.setPackage(planKey,{updateUrl:true});
     if(typeof navigateTo==='function')navigateTo('book');
