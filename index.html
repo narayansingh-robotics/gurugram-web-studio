@@ -965,7 +965,7 @@ body[data-page="home"] .nav-links a[data-nav="home"],body[data-page="about"] .na
  .metric-v2 b{font-size:.93rem}.metric-v2 span{font-size:.75rem}
  .steps-v2{grid-template-columns:1fr}.step-v2{border-left:none!important;padding-left:0!important}
 }
-.page:target{display:block}body:has(.page:target) .page.active:not(:target){display:none}html[data-theme="light"] .case-more-btn{color:#191713!important;border-color:rgba(25,23,19,.45)!important;background:transparent!important}
+/* JS routing is authoritative (.page.active); :target removed — pushState fragment changes do not reliably update :target, which left the old page visible. */html[data-theme="light"] .case-more-btn{color:#191713!important;border-color:rgba(25,23,19,.45)!important;background:transparent!important}
 
 /* ===== Package-card refinements 2027-01-02 (preview) ===== */
 html{scroll-padding-top:104px}
@@ -1113,7 +1113,7 @@ html[data-theme="light"] .sample-tags .t-cat{border-color:#d8c5a3;color:#5c4a33}
         <a href="#samples" data-nav="samples">Samples</a>
         <a href="#packages" data-nav="packages">Packages</a>
         <a href="#qa" data-nav="qa">Q&amp;A</a>
-        <button class="btn btn-accent" data-book="starter" type="button">Book my website</button>
+        <button class="btn btn-accent" data-book="" type="button">Book my website</button>
       </div>
       <a class="nav-wa" href="https://wa.me/919211226933" target="_blank" rel="noopener">WhatsApp</a>
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
@@ -1144,7 +1144,7 @@ html[data-theme="light"] .sample-tags .t-cat{border-color:#d8c5a3;color:#5c4a33}
     <a href="#qa" data-nav="qa"><span class="s-txt"><span class="s-name">Q&amp;A</span><span class="s-sub">Common questions</span></span><span class="s-arr" aria-hidden="true">→</span></a>
   </div>
   <div class="sidebar-actions">
-    <button class="btn btn-accent" data-book="starter" type="button">Book my website <span class="arr" aria-hidden="true">→</span></button>
+    <button class="btn btn-accent" data-book="" type="button">Book my website <span class="arr" aria-hidden="true">→</span></button>
     <a class="btn btn-wa" href="https://wa.me/919211226933" target="_blank" rel="noopener">Chat on WhatsApp</a>
     <p class="sidebar-note">Websites for local businesses everywhere<br>Pay in milestones as you approve each stage<br>We never ask for full payment upfront</p>
   </div>
@@ -1456,7 +1456,7 @@ html[data-theme="light"] .sample-tags .t-cat{border-color:#d8c5a3;color:#5c4a33}
         <a href="https://wa.me/919211226933" target="_blank" rel="noopener">WhatsApp: 9211226933</a>
         <a href="mailto:hello@horizonmarketinsights.com">hello@horizonmarketinsights.com</a>
         <a href="https://www.instagram.com/horizonwebstudio.in/" target="_blank" rel="noopener">Instagram: @horizonwebstudio.in</a>
-        <a href="https://www.google.com/maps/search/?api=1&amp;query=Horizon+Web+Studio+Gurugram" target="_blank" rel="noopener">Find us on Google</a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Horizon+Web+Studio+Gurugram" target="_blank" rel="noopener">Find us on Google (search)</a>
         <span>Mon–Sat, 10 AM–10 PM</span>
       </p>
     </div>
@@ -1896,7 +1896,7 @@ html[data-theme="light"] .sample-tags .t-cat{border-color:#d8c5a3;color:#5c4a33}
     <p class="sample-more reveal">More sample websites are on the way — with more cafés, bakeries and stores to follow.</p>
     <div class="page-cta reveal">
       <a class="btn btn-accent" href="#packages">See packages <span class="arr" aria-hidden="true">→</span></a>
-      <button class="btn btn-dark" data-book="starter" type="button">Book my website</button>
+      <button class="btn btn-dark" data-book="" type="button">Book my website</button>
     </div>
   </div>
 </section>
@@ -2078,7 +2078,12 @@ html[data-theme="light"] .sample-tags .t-cat{border-color:#d8c5a3;color:#5c4a33}
         <button type="button" data-quote-plan="custom" aria-pressed="false">Custom ₹20,000+</button>
       </div>
       <div class="p3-quote" id="quoteBox" aria-live="polite"></div>
-      <label style="display:flex;gap:10px;align-items:center;margin-top:18px;font-weight:700"><input type="checkbox" id="quoteMaintenance" aria-label="Add optional maintenance to the sample quote" style="width:22px;height:22px"> Add optional maintenance to the sample (₹499/month or ₹4,999/year)</label>
+      <fieldset style="border:0;padding:0;margin:18px 0 0"><legend style="font-weight:800;margin-bottom:10px">Optional maintenance</legend>
+      <div style="display:flex;gap:10px;flex-wrap:wrap" role="radiogroup" aria-label="Optional maintenance choice">
+      <label style="display:flex;gap:8px;align-items:center;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:10px 14px;min-height:44px"><input type="radio" name="quoteMaintenance" value="none" checked style="width:20px;height:20px"> No maintenance</label>
+      <label style="display:flex;gap:8px;align-items:center;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:10px 14px;min-height:44px"><input type="radio" name="quoteMaintenance" value="monthly" style="width:20px;height:20px"> Monthly · ₹499/month</label>
+      <label style="display:flex;gap:8px;align-items:center;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:10px 14px;min-height:44px"><input type="radio" name="quoteMaintenance" value="annual" style="width:20px;height:20px"> Annual · ₹4,999/year</label>
+      </div></fieldset>
       <div class="p3-actions"><button class="btn btn-accent" id="quotePrint" type="button">Print / save sample quote</button><button class="btn btn-dark" id="quoteCopy" type="button">Copy sample quote</button><button class="btn btn-dark" id="quoteReset" type="button">Reset choices</button><span id="quoteStatus" role="status" aria-live="polite"></span></div>
       <p class="p3-note">Maintenance is optional and off by default. Domain is paid at actual cost in your name. Standard hosting carries no extra studio charge.</p>
     </div>
@@ -2105,16 +2110,16 @@ html[data-theme="light"] .sample-tags .t-cat{border-color:#d8c5a3;color:#5c4a33}
     <div class="modal book-card" id="bookCard">
     <h2 class="book-card-title">Choose your package</h2>
     <div class="pay-toggle pkg-select" role="radiogroup" aria-label="Choose your package">
-      <label><input type="radio" name="pkgChoice" value="starter" aria-label="Starter package, 5,000 rupees" checked>Starter<small>₹5,000 · ₹2,500 to start</small></label>
+      <label><input type="radio" name="pkgChoice" value="starter" aria-label="Starter package, 5,000 rupees">Starter<small>₹5,000 · ₹2,500 to start</small></label>
       <label><input type="radio" name="pkgChoice" value="starter-dynamic" aria-label="Starter plus Dynamic package, 8,000 rupees">Starter + Dynamic<small>₹8,000 · ₹4,000 to start</small></label>
       <label><input type="radio" name="pkgChoice" value="business" aria-label="Business package, 15,000 rupees">Business<small>₹15,000 · ₹4,500 to start</small></label>
       <label><input type="radio" name="pkgChoice" value="growth" aria-label="Growth package, 20,000 rupees">Growth<small>₹20,000 · ₹6,000 to start</small></label>
     </div>
 
     <div class="summary" aria-live="polite">
-      <div class="row"><span>Package</span><strong id="sumPackage">Starter</strong></div>
-      <div class="row"><span>Package price</span><span id="sumPrice">₹5,000</span></div>
-      <div class="row total"><span id="sumDueLabel">Pay now (first milestone)</span><span id="sumDue">₹2,500</span></div>
+      <div class="row"><span>Package</span><strong id="sumPackage">Choose a package</strong></div>
+      <div class="row"><span>Package price</span><span id="sumPrice">—</span></div>
+      <div class="row total"><span id="sumDueLabel">Pay now (first milestone)</span><span id="sumDue">—</span></div>
       <div id="sumLater"></div>
     </div>
 
@@ -2142,9 +2147,9 @@ html[data-theme="light"] .sample-tags .t-cat{border-color:#d8c5a3;color:#5c4a33}
         <p>Before you pay anything, your <strong>package, total price, milestones, timeline and refund terms are confirmed in writing</strong> on WhatsApp or email — and you can first ask for a <strong>free personalised preview with your shop's own name</strong> and an <strong>optional 15-minute video call</strong>. After paying the first milestone you get an <strong>instant booking acknowledgement</strong> here; your <strong>invoice/receipt is issued on WhatsApp/email after your UTR is verified</strong>, within 2 working hours (Mon–Sat, 10 AM–10 PM). You approve the finished website on a preview link, pay the final milestone, and we launch on your domain within 4 working hours (Mon–Sat, 10 AM–10 PM) — then hand over your domain, admin/access, website files and counter QR code.</p>
       </div>
 
-      <div class="pay-box" id="pkgInvalid" role="alert" hidden><h3>Please choose your package</h3><p>That booking link did not name a valid package, so nothing is selected for payment yet. Choose Starter, Starter + Dynamic, Business or Growth above — the amount will update before you pay.</p></div>
-      <div class="pay-box" id="payBox">
-        <h3>Pay <span id="payAmount">₹2,500</span> by UPI</h3>
+      <div class="pay-box" id="pkgInvalid" role="alert"><h3 id="pkgInvalidTitle">Choose a package to continue</h3><p id="pkgInvalidText">Please choose a package above to see the correct first payment. No payment is due until you choose.</p><p id="pkgCustomCta" hidden><a class="btn btn-wa" id="customQuoteWa" href="https://wa.me/919211226933?text=Hello%20Narayan%2C%20I%20want%20to%20discuss%20a%20custom%20website%20quote%20for%20my%20business." target="_blank" rel="noopener">Request a custom quote on WhatsApp</a></p></div>
+      <div class="pay-box" id="payBox" hidden>
+        <h3>Pay <span id="payAmount"></span> by UPI</h3>
         <p>Scan the QR code with GPay, PhonePe, Paytm or any UPI app — or tap the button below on this phone. The amount is filled in for you.</p>
         <div class="pay-grid">
           <ol class="pay-steps">
@@ -2155,18 +2160,18 @@ html[data-theme="light"] .sample-tags .t-cat{border-color:#d8c5a3;color:#5c4a33}
           <div class="pay-qr-col">
             <div id="qr" aria-label="UPI payment QR code"></div>
             <div class="upi-row">
-              <span class="upi-id" id="upiIdText">8929556633@kotak</span>
+              <span class="upi-id" id="upiIdText"></span>
               <button class="copy-btn" id="copyUpi" type="button">Copy UPI ID</button>
             </div>
             <p class="pay-apps">Paying to: <strong>Narayan Singh</strong> · GPay / PhonePe / Paytm / any UPI app</p>
-            <div style="margin-top:16px"><a class="btn btn-accent" id="openUpi" href="#">Open UPI app — pay <span id="openUpiAmount">₹2,500</span></a></div><p class="hint">If the payment fails or you cancel it in your UPI app, do not submit a UTR — simply try again or message us on WhatsApp. Only submit after a successful payment; duplicate payments are refunded after verification.</p>
+            <div style="margin-top:16px"><a class="btn btn-accent" id="openUpi">Open UPI app — pay <span id="openUpiAmount"></span></a></div><p class="hint">If the payment fails or you cancel it in your UPI app, do not submit a UTR — simply try again or message us on WhatsApp. Only submit after a successful payment; duplicate payments are refunded after verification.</p>
           </div>
         </div>
         <p class="payee-note"><strong>Why the numbers are different:</strong> payments are received by <strong>Narayan Singh, founder of Horizon Web Studio</strong> — that is the name your UPI app will show. Our WhatsApp business number (9211226933) is for messages; the UPI ID is linked to the founder's bank account, so the numbers are different. Always check the payee name shows <strong>Narayan Singh</strong> before confirming.</p>
         <p class="pay-reassure"><strong>Only the first milestone now — we never ask for full payment upfront.</strong> Founding-client refund: full refund of your first payment within 7 days of payment — even if your first preview has been shared — as long as the final website has not been approved for launch. Domain registration cost, once the domain is registered in your name, is not refundable.</p>
       </div>
 
-      <div class="field" data-field="utr"><label for="fUtr">UPI transaction / UTR number *</label><input id="fUtr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. 512345678901"><span class="hint">You'll find this on your UPI payment receipt — usually a 12-digit number. Enter it after paying, then tap the button below for your instant booking acknowledgement.</span><span class="err">Please enter the UTR / transaction number from your UPI receipt (at least 8 letters or digits) so your payment can be matched to your booking.</span></div>
+      <div class="field" data-field="utr" id="utrField" hidden><label for="fUtr">UPI transaction / UTR number *</label><input id="fUtr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. 512345678901"><span class="hint">You'll find this on your UPI payment receipt — usually a 12-digit number. Enter it after paying, then tap the button below for your instant booking acknowledgement.</span><span class="err">Please enter the UTR / transaction number from your UPI receipt (at least 8 letters or digits) so your payment can be matched to your booking.</span></div>
 
       <ul class="trust">
         <li id="payTermsLine">Pay in milestones — each next payment only after you approve that stage</li>
@@ -2177,7 +2182,7 @@ html[data-theme="light"] .sample-tags .t-cat{border-color:#d8c5a3;color:#5c4a33}
       </ul>
 
       <p class="consent-line">By submitting, you agree to our <a href="#terms">Terms &amp; Policies</a> and <a href="#privacy">Privacy Policy</a>.</p>
-      <button class="btn btn-accent" type="submit" id="submitOrder">I've paid — get my booking acknowledgement</button>
+      <button class="btn btn-accent" type="submit" id="submitOrder" disabled>I've paid — get my booking acknowledgement</button>
 
       <div class="receipt" id="receipt" aria-live="polite">
         <div class="receipt-top">
@@ -2242,7 +2247,7 @@ html[data-theme="light"] .sample-tags .t-cat{border-color:#d8c5a3;color:#5c4a33}
       <details><summary>Do you guarantee more sales?</summary><p>No — nobody truthfully can. What your website does is make it easy for customers who already find you on Google or Instagram to see your menu and prices and reach you in one tap, instead of going to the next shop.</p></details>
     </div>
     <div class="page-cta reveal">
-      <button class="btn btn-accent" data-book="starter" type="button">Book my website <span class="arr" aria-hidden="true">→</span></button>
+      <button class="btn btn-accent" data-book="" type="button">Book my website <span class="arr" aria-hidden="true">→</span></button>
       <a class="btn btn-wa" href="https://wa.me/919211226933?text=Hello%20Narayan%2C%20I%20want%20a%20website%20for%20my%20business." target="_blank" rel="noopener">Chat on WhatsApp</a>
     </div>
     </div>
@@ -2261,6 +2266,7 @@ html[data-theme="light"] .sample-tags .t-cat{border-color:#d8c5a3;color:#5c4a33}
 <li><a href="samples/sample-quotation.html" target="_blank" rel="noopener">Sample itemised quotation</a></li>
 <li><a href="samples/sample-invoice.html" target="_blank" rel="noopener">Sample payment invoice</a></li>
 <li><a href="samples/sample-handover-certificate.html" target="_blank" rel="noopener">Sample handover certificate</a></li></ul>
+<h2>Terms &amp; agreement</h2><p>Read our <a href="#terms">Terms &amp; Policies</a> and download the <a href="horizon-web-studio-packages-terms-policies.pdf" target="_blank" rel="noopener">packages &amp; terms agreement (PDF, Version 1.5)</a> before you pay.</p>
 <h2>Data protection</h2><p>Enquiries and orders from your website go to your own WhatsApp and accounts; customer money goes directly to you. We do not sell your data and never ask for OTP, UPI PIN or bank passwords. See our <a href="#privacy">Privacy Policy</a>.</p>
 <h2>Service commitments &amp; warranty</h2><p>First preview in 2–5 days depending on package; live in 5–10 days once complete content is received. Two combined revision rounds included. Every package includes a <strong>30-day technical warranty</strong> for defects in delivered features. Maintenance is optional at ₹499/month or ₹4,999/year.</p>
 <h2>Verification note</h2><p>Our 16 sample websites are clearly labelled interactive concepts, not client work. We do not publish invented reviews, ratings or client logos. Genuine client projects and reviews will appear here only with the client's permission as they launch. Founding prices for our first 3 clients are independent of any feedback — honest reviews are invited voluntarily, never in exchange for a discount.</p>
@@ -2424,7 +2430,7 @@ html[data-theme="light"] .sample-tags .t-cat{border-color:#d8c5a3;color:#5c4a33}
   </div>
 </div>
 
-<div class="float-book"><button class="btn btn-accent" data-book="starter" type="button">Book my website — from ₹5,000</button></div>
+<div class="float-book"><button class="btn btn-accent" data-book="" type="button">Book my website — from ₹5,000</button></div>
 
 <script>
 /* ============================================================
@@ -2510,7 +2516,7 @@ window.__priceRange = priceRange;
   });
 })();
 
-var state = { pkg: "starter", orderRef: "" };
+var state = { pkg: null, bookingMode: "none", orderRef: "" };
 
 /* ---------- dark / light mode ----------
    Dark is the default (easy on the eyes); the top-bar toggle switches
@@ -2710,7 +2716,16 @@ document.addEventListener("click", function(e){
 });
 /* Back / forward buttons and a pasted #page link still work. A hashchange
    caused by our own fallback above is ignored — the page already switched. */
+function syncPackageFromUrl(){
+  var params=null; try{params=new URLSearchParams(window.location.search);}catch(e){}
+  if(!params||!params.has("pkg"))return;
+  var v=params.get("pkg"), dup=params.getAll("pkg").length>1;
+  if(!dup&&v&&PACKAGES[v]){ if(state.pkg!==v)setPackage(v); }
+  else if(!dup&&v==="custom"){ if(state.bookingMode!=="custom")setPackage("custom"); }
+  else if(state.bookingMode!=="invalid") setPackage(null,{mode:"invalid"});
+}
 function syncFromHash(){
+  syncPackageFromUrl();
   if (window.location.hash === "#findYourWebsite") {
     showPage("home");
     var el = document.getElementById("findYourWebsite");
@@ -2743,8 +2758,49 @@ function upiLink(){
     "&am=" + amountDue() + "&cu=INR&tn=" + encodeURIComponent(note);
 }
 
+function clearPaymentArtefacts(){
+  var qr=document.getElementById("qr"); if(qr)qr.innerHTML="";
+  var u=document.getElementById("openUpi"); if(u){u.removeAttribute("href");u.setAttribute("aria-disabled","true");}
+  var t=document.getElementById("upiIdText"); if(t)t.textContent="";
+  ["payAmount","openUpiAmount"].forEach(function(id){var e=document.getElementById(id);if(e)e.textContent="";});
+  var c=document.getElementById("copyUpi"); if(c)c.disabled=true;
+}
 function renderCheckout(){
+  var valid = !!(state.pkg && PACKAGES[state.pkg]);
+  var payBox=document.getElementById("payBox"), notice=document.getElementById("pkgInvalid");
+  var utr=document.getElementById("utrField"), sub=document.getElementById("submitOrder");
+  if(!valid){
+    clearPaymentArtefacts();
+    if(payBox)payBox.hidden=true;
+    if(utr)utr.hidden=true;
+    if(sub)sub.disabled=true;
+    var custom = state.bookingMode==="custom";
+    document.getElementById("sumPackage").textContent = custom ? "Custom" : "Choose a package";
+    document.getElementById("sumPrice").textContent = custom ? inr(PRICING.customFrom)+"+" : "—";
+    document.getElementById("sumDueLabel").textContent = custom ? "Payment" : "Pay now (first milestone)";
+    document.getElementById("sumDue").textContent = custom ? "Written quote first — no payment due here" : "—";
+    document.getElementById("sumLater").innerHTML = "";
+    if(notice){
+      notice.hidden=false;
+      document.getElementById("pkgInvalidTitle").textContent = custom ? "Your project needs a written quote" : "Choose a package to continue";
+      document.getElementById("pkgInvalidText").textContent = custom
+        ? "We will confirm the features, timeline and payment milestones with you first. No payment is due here. Hosting and third-party services depend on your requirements — any recurring charges will be listed in your written quote."
+        : (state.bookingMode==="invalid" ? "We couldn't identify a payable package from this link. Please choose a package to see the correct first payment." : "Please choose a package above to see the correct first payment. No payment is due until you choose.");
+      var cta=document.getElementById("pkgCustomCta"); if(cta)cta.hidden=!custom;
+      if(custom && window.__personalQuote && window.__personalQuote.plan==="custom"){
+        var q=window.__personalQuote;
+        var txt="Hello Narayan, I want a custom website quote.\nBusiness type: "+q.business+"\nGoals: "+q.goals+"\nPreferred style: "+q.style+"\nAnimation: "+q.animation+(q.requirements?"\nRequirements: "+q.requirements:"")+"\nCustom starting point: "+inr(PRICING.customFrom)+"+ (written quote). Please discuss scope, timeline and milestones.";
+        document.getElementById("customQuoteWa").href="https://wa.me/"+PAYMENT_CONFIG.whatsappNumber+"?text="+encodeURIComponent(txt);
+      }
+    }
+    return;
+  }
   var p = PACKAGES[state.pkg], due = amountDue();
+  if(notice)notice.hidden=true;
+  if(payBox)payBox.hidden=false;
+  if(utr)utr.hidden=false;
+  if(sub)sub.disabled=false;
+  var cp=document.getElementById("copyUpi"); if(cp)cp.disabled=false;
   document.getElementById("sumPackage").textContent = p.name;
   document.getElementById("sumPrice").textContent = inr(p.price);
   document.getElementById("sumDueLabel").textContent = "Pay now (first milestone)";
@@ -2756,37 +2812,42 @@ function renderCheckout(){
   document.getElementById("payAmount").textContent = inr(due);
   document.getElementById("openUpiAmount").textContent = inr(due);
   document.getElementById("upiIdText").textContent = PAYMENT_CONFIG.upiId;
-  if (window.__invalidPkg) { document.getElementById("openUpi").removeAttribute("href"); } else { document.getElementById("openUpi").href = upiLink(); }
+  var link=upiLink(), gen=(window.__qrGen=(window.__qrGen||0)+1);
+  var ou=document.getElementById("openUpi"); ou.href=link; ou.removeAttribute("aria-disabled");
   var qrEl = document.getElementById("qr");
   qrEl.innerHTML = "";
   if (window.QRCode) {
-    new QRCode(qrEl, { text: upiLink(), width: 196, height: 196, correctLevel: QRCode.CorrectLevel.M });
-    var qrImg = qrEl.querySelector("img"); if (qrImg) qrImg.alt = "UPI QR code to pay the first milestone";
+    try{
+      new QRCode(qrEl, { text: link, width: 196, height: 196, correctLevel: QRCode.CorrectLevel.M });
+      if(gen!==window.__qrGen || !state.pkg){ qrEl.innerHTML=""; return; }
+      var qrImg = qrEl.querySelector("img"); if (qrImg) qrImg.alt = "UPI QR code to pay the first milestone";
+    }catch(e){ qrEl.innerHTML = "<p style='color:#6f675e;font-size:.9rem'>QR could not load — please use the Open UPI app button or message us on WhatsApp.</p>"; }
   } else {
-    qrEl.innerHTML = "<p style='color:#6f675e;font-size:.9rem'>QR could not load — please pay using the UPI ID below.</p>";
+    qrEl.innerHTML = "<p style='color:#6f675e;font-size:.9rem'>QR could not load — please use the Open UPI app button or message us on WhatsApp.</p>";
   }
 }
-/* One shared package state: package card toggle, sample quotation
-   generator and booking system all read/write through setPackage,
-   so they can never disagree on package or amount. The selection
-   persists across refresh (localStorage); a ?pkg= direct link wins. */
+/* One shared package state. Only an explicit valid ?pkg= link or a
+   deliberate in-flow selection activates payment; a stored/old
+   preference alone never does. Custom/invalid/none = no payment UI. */
 function setPackage(pkg, opts){
   opts = opts || {};
-  state.pkg = PACKAGES[pkg] ? pkg : "starter";
-  var pkgRadio = document.querySelector('input[name="pkgChoice"][value="' + state.pkg + '"]');
-  if (pkgRadio) pkgRadio.checked = true;
-  try { window.localStorage.setItem("horizonPkg", state.pkg); } catch (e) {}
+  if(pkg==="custom"){ state.pkg=null; state.bookingMode="custom"; }
+  else if(pkg && PACKAGES[pkg]){ state.pkg=pkg; state.bookingMode="valid"; }
+  else { state.pkg=null; state.bookingMode=opts.mode||"none"; }
+  document.querySelectorAll('input[name="pkgChoice"]').forEach(function(r){ r.checked = (r.value===state.pkg); });
+  try { window.localStorage.removeItem("horizonPkg"); } catch (e) {}
   if (window.__syncStarterCard) window.__syncStarterCard(state.pkg === "starter-dynamic");
-  if (window.__setQuotePlan) window.__setQuotePlan(state.pkg);
-  if (window.__invalidPkg) { window.__invalidPkg = false; var b=document.getElementById("pkgInvalid"); if(b)b.hidden=true; var sub=document.getElementById("submitOrder"); if(sub)sub.disabled=false; var u=document.getElementById("openUpi"); if(u)u.removeAttribute("aria-disabled"); }
+  if (window.__setQuotePlan && state.pkg) window.__setQuotePlan(state.pkg);
+  if (window.__setQuotePlan && state.bookingMode==="custom") window.__setQuotePlan("custom");
   renderCheckout();
   if (opts.updateUrl) {
-    try { window.history.pushState(null, "", "?pkg=" + state.pkg + "#book"); } catch (e) {}
+    var q = state.pkg ? ("?pkg=" + state.pkg) : (state.bookingMode==="custom" ? "?pkg=custom" : "");
+    try { window.history.pushState(null, "", q + "#book"); } catch (e) {}
   }
 }
 window.setPackage = setPackage;
 function openCheckout(pkg){
-  setPackage(pkg, { updateUrl: true });
+  setPackage(pkg || null, { updateUrl: true });
   if (typeof hideReceipt === "function") hideReceipt();
   /* Like every page navigation, booking lands at the top of the
      Book page with its heading fully visible below the nav —
@@ -3081,13 +3142,14 @@ document.getElementById("whoBook").addEventListener("click", function(){
     document.getElementById("fType").value = type;
     if (typeof setValid === "function") setValid("type", true);
   }
-  openCheckout("starter");
+  openCheckout(null);
 });
 
 document.querySelectorAll('input[name="pkgChoice"]').forEach(function(r){
   r.addEventListener("change", function(){ hideReceipt(); setPackage(r.value, { updateUrl: true }); });
 });
 document.getElementById("copyUpi").addEventListener("click", function(){
+  if(!state.pkg) return;
   var btn = this;
   function done(){ btn.textContent = "Copied ✓"; setTimeout(function(){ btn.textContent = "Copy UPI ID"; }, 2000); }
   if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -3210,6 +3272,7 @@ document.getElementById("fUtr").addEventListener("input", function(){
 
 document.getElementById("orderForm").addEventListener("submit", function(e){
   e.preventDefault();
+  if(!state.pkg || !PACKAGES[state.pkg]){ renderCheckout(); return; }
   var business = document.getElementById("fBusiness").value.trim();
   var owner = document.getElementById("fOwner").value.trim();
   var phone = document.getElementById("fPhone").value.replace(/\D/g, "").replace(/^91(?=\d{10}$)/, "");
@@ -3357,32 +3420,20 @@ if (!reduceMotion && finePointer) {
 }
 
 (function(){
-  var urlPkg = null;
-  try { urlPkg = new URLSearchParams(window.location.search).get("pkg"); } catch (e) {}
-  var storedPkg = null;
-  try { storedPkg = window.localStorage.getItem("horizonPkg"); } catch (e) {}
-  var initialPkg = (urlPkg && PACKAGES[urlPkg]) ? urlPkg
-    : (storedPkg && PACKAGES[storedPkg]) ? storedPkg : "starter";
-  setPackage(initialPkg);
-  if (!window.QRCode) {
-    document.addEventListener("DOMContentLoaded", function(){ renderCheckout(); });
-  }
-  /* Direct booking link (?pkg=...#book) lands on Book with the
-     package preselected; heading at top, clear of the sticky nav. */
-  var invalidPkg = urlPkg && !PACKAGES[urlPkg];
-  if (invalidPkg) window.__invalidPkg = true;
-  showPage((urlPkg) ? "book" : pageFromHash());
-  if (invalidPkg) {
-    document.querySelectorAll('input[name="pkgChoice"]').forEach(function(r){ r.checked = false; });
-    var b = document.getElementById("pkgInvalid"); if (b) b.hidden = false;
-    var u = document.getElementById("openUpi"); if (u) { u.removeAttribute("href"); u.setAttribute("aria-disabled","true"); }
-    var sub = document.getElementById("submitOrder"); if (sub) sub.disabled = true;
-    window.__invalidPkg = true;
-  }
+  var params=null,urlPkg=null,hasPkg=false;
+  try { params=new URLSearchParams(window.location.search); urlPkg=params.get("pkg"); hasPkg=params.has("pkg"); } catch (e) {}
+  try { window.localStorage.removeItem("horizonPkg"); } catch (e) {}
+  var dup=false; try{ dup=params && params.getAll("pkg").length>1; }catch(e){}
+  if(hasPkg && !dup && urlPkg && PACKAGES[urlPkg]) setPackage(urlPkg);
+  else if(hasPkg && !dup && urlPkg==="custom") setPackage("custom");
+  else if(hasPkg) setPackage(null,{mode:"invalid"});
+  else setPackage(null);
+  if (!window.QRCode) document.addEventListener("DOMContentLoaded", function(){ renderCheckout(); });
+  showPage(hasPkg ? "book" : pageFromHash());
   if (window.location.hash === "#findYourWebsite") {
     var scrollFinder = function(){ var el = document.getElementById("findYourWebsite"); if (el) el.scrollIntoView(); };
     setTimeout(scrollFinder, 60); setTimeout(scrollFinder, 350);
-  } else if (window.location.hash || urlPkg) { scrollTopNow(); setTimeout(scrollTopNow, 120); setTimeout(scrollTopNow, 400); }
+  } else if (window.location.hash || hasPkg) { scrollTopNow(); setTimeout(scrollTopNow, 120); setTimeout(scrollTopNow, 400); }
 })();
 </script>
 
@@ -3401,20 +3452,23 @@ if (!reduceMotion && finePointer) {
  });
  function inr(n){return '₹'+n.toLocaleString('en-IN')}
  var current='starter';
- function personalLines(){var q=window.__personalQuote;if(!q||q.plan!==current)return[];return ['Personalised for: '+q.business,'Goals: '+q.goals,'Preferred style: '+q.style,'Animation: '+q.animation];}
+ function personalLines(){var q=window.__personalQuote;if(!q||q.plan!==current)return[];var L=['Personalised for: '+q.business,'Goals: '+q.goals,'Preferred style: '+q.style,'Animation: '+q.animation];if(q.requirements)L.push('Requirements: '+q.requirements);return L;}
+ function maintChoice(){var r=document.querySelector('input[name="quoteMaintenance"]:checked');return r?r.value:'none';}
+ function maintAmt(){var c=maintChoice();return c==='annual'?PRICING.maintenance.annual:c==='monthly'?PRICING.maintenance.monthly*12:0;}
+ function firstWith(p){if(!p.fee)return p.first;var lo=p.fee+PRICING.domain.min+maintAmt(),hi=p.fee+PRICING.domain.max+maintAmt();return '₹'+lo.toLocaleString('en-IN')+'–₹'+hi.toLocaleString('en-IN');}
  function quoteText(){
-  var p=plans[current],maint=document.getElementById('quoteMaintenance').checked;
+  var p=plans[current],maint=maintChoice();
   var lines=['Horizon Web Studio — '+(personalLines().length?'Personalised quote':'Sample quote')+' (confirmed in writing before payment)'].concat(personalLines()).concat(['Package: '+p.name+' — '+(p.fee?inr(p.fee):inr(PRICING.customFrom)+'+ (quoted in writing)'),p.time,'Milestones:']);
   p.milestones.forEach(function(m){lines.push('- '+m[0]+(m[1]?': '+inr(m[1]):''))});
-  lines.push('Domain: ₹'+PRICING.domain.min.toLocaleString('en-IN')+'–₹'+PRICING.domain.max.toLocaleString('en-IN')+'/year at actual cost, in your name','Standard hosting: no extra studio charge','First-year total without maintenance: '+p.first,'First-year total with annual maintenance (₹'+PRICING.maintenance.annual.toLocaleString('en-IN')+'/year): '+p.firstMaint,'Maintenance monthly plan instead: ₹'+PRICING.maintenance.monthly+'/month = ₹'+(PRICING.maintenance.monthly*12).toLocaleString('en-IN')+'/year');
-  lines.push(maint?'Optional maintenance: ADDED to this sample (annual ₹'+PRICING.maintenance.annual.toLocaleString('en-IN')+'/year in the total above)':'Optional maintenance: not added to this sample');
+  lines.push('Domain: ₹'+PRICING.domain.min.toLocaleString('en-IN')+'–₹'+PRICING.domain.max.toLocaleString('en-IN')+'/year at actual cost, in your name',p.fee?'Standard hosting: no extra studio charge for standard static hosting':'Hosting and third-party services depend on your requirements — any recurring charges will be listed in your written quote','First-year total without maintenance: '+p.first,'First-year total with annual maintenance (₹'+PRICING.maintenance.annual.toLocaleString('en-IN')+'/year): '+p.firstMaint,'Maintenance monthly plan instead: ₹'+PRICING.maintenance.monthly+'/month = ₹'+(PRICING.maintenance.monthly*12).toLocaleString('en-IN')+'/year');
+  lines.push('Maintenance choice: '+(maint==='annual'?'Annual ₹'+PRICING.maintenance.annual.toLocaleString('en-IN')+'/year (saves ₹'+(PRICING.maintenance.monthly*12-PRICING.maintenance.annual).toLocaleString('en-IN')+' vs 12 monthly)':maint==='monthly'?'Monthly ₹'+PRICING.maintenance.monthly+'/month — 12 paid months = ₹'+(PRICING.maintenance.monthly*12).toLocaleString('en-IN')+' (illustration; paid start date confirmed in writing)':'No maintenance'),'First-year total with chosen maintenance: '+firstWith(p));
   lines.push('Two combined revision rounds included; extra rounds quoted before work.','Final quote is confirmed in writing before payment.');
   return lines.join('\n');
  }
  function renderQuote(){
-  var p=plans[current],maint=document.getElementById('quoteMaintenance').checked;
+  var p=plans[current],maint=maintChoice();
   var rows=p.milestones.map(function(m){return '<tr><td>'+m[0]+'</td><td>'+(m[1]?inr(m[1]):'Quoted in writing')+'</td></tr>'}).join('');
-  var pl=personalLines();document.getElementById('quoteBox').innerHTML='<p class="p3-meta">'+(pl.length?'Personalised from your Find Your Website answers · ':'Sample only · ')+p.name+'</p><h3 style="margin:8px 0">'+p.name+(pl.length?' personalised quote':' sample quote')+' — '+(p.fee?inr(p.fee):inr(PRICING.customFrom)+'+ (quoted in writing)')+'</h3>'+(pl.length?'<div class="p3-personal" id="quotePersonal">'+pl.map(function(x){return '<p style="margin:4px 0">'+x.replace(/</g,'&lt;')+'</p>'}).join('')+'</div>':'')+'<p>'+p.time+'</p><table><tbody>'+rows+'<tr><td>Domain (your name, actual cost)</td><td>₹'+PRICING.domain.min.toLocaleString('en-IN')+'–₹'+PRICING.domain.max.toLocaleString('en-IN')+'/year</td></tr><tr><td>Standard hosting</td><td>No extra studio charge</td></tr><tr><td><strong>First-year total without maintenance</strong></td><td><strong>'+p.first+'</strong></td></tr><tr><td>Optional maintenance (annual plan)</td><td>'+(maint?'<strong>Added — ₹'+PRICING.maintenance.annual.toLocaleString('en-IN')+'/year</strong>':'₹'+PRICING.maintenance.annual.toLocaleString('en-IN')+'/year if added')+'</td></tr><tr><td><strong>First-year total with annual maintenance</strong></td><td><strong>'+p.firstMaint+'</strong></td></tr></tbody></table><p class="p3-note">Maintenance monthly plan instead: ₹'+PRICING.maintenance.monthly+'/month = ₹'+(PRICING.maintenance.monthly*12).toLocaleString('en-IN')+'/year. Two combined revision rounds included; extra rounds quoted before work.</p>';
+  var pl=personalLines();var qc2=document.getElementById('quoteCopy'),qp2=document.getElementById('quotePrint');if(qc2)qc2.textContent=pl.length?'Copy personalised quote':'Copy sample quote';if(qp2)qp2.textContent=pl.length?'Print / save personalised quote':'Print / save sample quote';document.getElementById('quoteBox').innerHTML='<p class="p3-meta">'+(pl.length?'Personalised from your Find Your Website answers · ':'Sample only · ')+p.name+'</p><h3 style="margin:8px 0">'+p.name+(pl.length?' personalised quote':' sample quote')+' — '+(p.fee?inr(p.fee):inr(PRICING.customFrom)+'+ (quoted in writing)')+'</h3>'+(pl.length?'<div class="p3-personal" id="quotePersonal">'+pl.map(function(x){return '<p style="margin:4px 0">'+x.replace(/</g,'&lt;')+'</p>'}).join('')+'</div>':'')+'<p>'+p.time+'</p><table><tbody>'+rows+'<tr><td>Domain (your name, actual cost)</td><td>₹'+PRICING.domain.min.toLocaleString('en-IN')+'–₹'+PRICING.domain.max.toLocaleString('en-IN')+'/year</td></tr><tr><td>Hosting</td><td>'+(p.fee?'No extra studio charge for standard static hosting':'Hosting and third-party services depend on your requirements — any recurring charges will be listed in your written quote')+'</td></tr><tr><td><strong>First-year total without maintenance</strong></td><td><strong>'+p.first+'</strong></td></tr><tr><td>Optional maintenance</td><td>'+(maint==='annual'?'<strong>Annual — ₹'+PRICING.maintenance.annual.toLocaleString('en-IN')+'/year</strong> (saves ₹'+(PRICING.maintenance.monthly*12-PRICING.maintenance.annual).toLocaleString('en-IN')+' vs monthly)':maint==='monthly'?'<strong>Monthly — ₹'+PRICING.maintenance.monthly+'/month</strong> (12 paid months = ₹'+(PRICING.maintenance.monthly*12).toLocaleString('en-IN')+', illustration)':'Not added')+'</td></tr><tr><td><strong>First-year total with chosen maintenance</strong></td><td><strong>'+firstWith(p)+'</strong></td></tr></tbody></table><p class="p3-note">Maintenance monthly plan instead: ₹'+PRICING.maintenance.monthly+'/month = ₹'+(PRICING.maintenance.monthly*12).toLocaleString('en-IN')+'/year. Two combined revision rounds included; extra rounds quoted before work.</p>';
  }
  function setQuotePlan(key){
   if(!plans[key])return;
@@ -3426,13 +3480,13 @@ if (!reduceMotion && finePointer) {
  document.querySelectorAll('[data-quote-plan]').forEach(function(b){b.addEventListener('click',function(){
    setQuotePlan(b.dataset.quotePlan);
    /* Sync card + booking (Custom has no booking radio — quote only). */
-   if(window.setPackage&&b.dataset.quotePlan!=='custom')window.setPackage(b.dataset.quotePlan);
+   if(window.setPackage)window.setPackage(b.dataset.quotePlan);
    else if(b.dataset.quotePlan==='starter')window.__syncStarterCard&&window.__syncStarterCard(false);
  });});
  /* Start in sync with the shared package state. */
- if(window.state&&plans[state.pkg])setQuotePlan(state.pkg);
- var qm=document.getElementById('quoteMaintenance'); if(qm){qm.addEventListener('change',renderQuote);renderQuote();}
- var qr=document.getElementById('quoteReset'); if(qr)qr.addEventListener('click',function(){window.__personalQuote=null;var m=document.getElementById('quoteMaintenance');if(m)m.checked=false;setQuotePlan('starter');if(window.setPackage)window.setPackage('starter');document.getElementById('quoteStatus').textContent='Choices reset — sample quote.';});
+ if(window.state&&state.bookingMode==='custom')setQuotePlan('custom');else if(window.state&&plans[state.pkg])setQuotePlan(state.pkg);
+ document.querySelectorAll('input[name="quoteMaintenance"]').forEach(function(r){r.addEventListener('change',renderQuote);});renderQuote();
+ var qr=document.getElementById('quoteReset'); if(qr)qr.addEventListener('click',function(){window.__personalQuote=null;var m=document.querySelector('input[name="quoteMaintenance"][value="none"]');if(m)m.checked=true;setQuotePlan('starter');if(window.setPackage)window.setPackage(null);if(window.__fywReset)window.__fywReset();document.getElementById('quoteStatus').textContent='Choices reset — sample quote.';});
  var qc=document.getElementById('quoteCopy'); if(qc)qc.addEventListener('click',function(){navigator.clipboard.writeText(quoteText()).then(function(){document.getElementById('quoteStatus').textContent='Sample quote copied.';});});
  var qp=document.getElementById('quotePrint'); if(qp)qp.addEventListener('click',function(){var d=document.createElement('div');d.className='p3-print';d.innerHTML='<h1>Horizon Web Studio</h1><pre style="white-space:pre-wrap;font:inherit">'+quoteText().replace(/</g,'&lt;')+'</pre>';document.body.appendChild(d);window.print();setTimeout(function(){d.remove()},500);});
 })();
@@ -3484,7 +3538,17 @@ if (!reduceMotion && finePointer) {
   {n:'Static Services Example',c:'Local services · Static',t:1,img:'assets/img-2aabbf645e.webp',u:'static-example-services.html',st:'clean',an:'static',biz:['other','salon','clinic'],g:['find','menu','whatsapp','leads']}
  ];
  function goals(){return Object.keys(state.goals).filter(function(k){return state.goals[k];});}
+ function normalize(){
+  var g=goals();
+  var depthApplies=state.anim==='immersive'||g.indexOf('interactive')>-1;
+  if(!depthApplies&&state.depth!=='basic'){state.depth='basic';}
+  var advApplies=g.indexOf('advanced')>-1||g.indexOf('sell')>-1||g.indexOf('interactive')>-1||state.anim==='immersive';
+  if(!advApplies&&Object.keys(state.advanced).length){state.advanced={};}
+  document.querySelectorAll('[data-fyw-depth]').forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-fyw-depth')===state.depth?'true':'false');});
+  document.querySelectorAll('[data-fyw-adv]').forEach(function(x){var k=x.getAttribute('data-fyw-adv');x.setAttribute('aria-pressed',k==='none'?(Object.keys(state.advanced).length?'false':'true'):(state.advanced[k]?'true':'false'));});
+ }
  function recommend(){
+  normalize();
   var biz=state.biz||'other', g=goals(), need=1, notes=[];
   if(!g.length||g.indexOf('notsure')>-1){
     if(['cafe','salon','gym','clinic','boutique','property'].indexOf(biz)>-1) need=2;
@@ -3609,20 +3673,26 @@ if (!reduceMotion && finePointer) {
     +'<div class="fyw-actions">'
     +'<a class="btn btn-wa" id="fywWhatsApp" href="https://wa.me/'+WA+'?text='+encodeURIComponent(waText)+'" target="_blank" rel="noopener">Get my free personalised preview</a>'
     +'<button type="button" class="btn btn-ghost" id="fywQuote">See my personalised quote</button>'
+    +(r.rec<4?'<button type="button" class="btn btn-accent" id="fywBook">Book this package</button>':'<button type="button" class="btn btn-accent" id="fywBook">Request a custom quote</button>')
     +'<a class="btn btn-ghost" href="#samples">Explore all options</a>'
     +'<button type="button" class="btn btn-ghost" id="fywChange">Change answers</button>'
     +'</div>'
     +'<p class="fyw-note">Nothing is sent until you tap the WhatsApp button. Package, price, milestones and timeline are confirmed in writing before any payment.</p>'
     +'</div>'
     +'<div class="fyw-samples"><h5>Websites like yours — open the live demos</h5>'+samplesHtml
+    +(r.samples[0]&&r.samples[0].score<70?'<p class="fyw-note">We don\'t have an exact demo for this combination yet. We can show your preferred style in a free personalised preview.</p>':'')
     +'<p class="fyw-note">Sample concepts built by Horizon to show quality — not client sites. Your website is customised with your name, photos and prices.</p></div></div>';
   var box=document.getElementById('fywResult');
   box.innerHTML=html; box.classList.add('on');
-  document.getElementById('fywChange').addEventListener('click',function(){showStep(1);});
+  document.getElementById('fywChange').addEventListener('click',function(){window.__personalQuote=null;showStep(1);});
   var planKey=r.rec===1?(r.addon?'starter-dynamic':'starter'):r.rec===2?'business':r.rec===3?'growth':'custom';
-  window.__personalQuote={plan:planKey,business:BIZ[r.biz],goals:goalText,style:STYLE[r.style],animation:ANIM[state.anim]};
+  window.__personalQuote={plan:planKey,business:BIZ[r.biz],goals:goalText,style:STYLE[r.style],animation:ANIM[state.anim],requirements:(r.customReasons&&r.customReasons.length?r.customReasons.join(', '):'')};
+  document.getElementById('fywBook').addEventListener('click',function(){
+    if(window.setPackage)window.setPackage(planKey,{updateUrl:true});
+    if(typeof navigateTo==='function')navigateTo('book');
+  });
   document.getElementById('fywQuote').addEventListener('click',function(){
-    if(planKey!=='custom'&&window.setPackage)window.setPackage(planKey);
+    if(window.setPackage)window.setPackage(planKey);
     if(window.__setQuotePlan)window.__setQuotePlan(planKey);
     if(window.__refreshQuote)window.__refreshQuote();
     location.hash='packages';
@@ -3640,6 +3710,7 @@ if (!reduceMotion && finePointer) {
   return needsConditional()?[1,2,3,4,5,6]:[1,2,3,4,6];
  }
  function showStep(pos){
+  normalize();
   var seq=stepSequence();
   pos=Math.max(1,Math.min(pos,seq.length));
   state.step=pos;
@@ -3660,7 +3731,7 @@ if (!reduceMotion && finePointer) {
  function single(attr,key){
   document.querySelectorAll('['+attr+']').forEach(function(b){
     b.addEventListener('click',function(){
-      state[key]=b.getAttribute(attr);
+      state[key]=b.getAttribute(attr); normalize();
       document.querySelectorAll('['+attr+']').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
     });
   });
@@ -3675,6 +3746,7 @@ if (!reduceMotion && finePointer) {
     } else {
       state.goals[v]=!state.goals[v]; delete state.goals.notsure;
     }
+    normalize();
     document.querySelectorAll('[data-fyw-goal]').forEach(function(x){
       x.setAttribute('aria-pressed',state.goals[x.getAttribute('data-fyw-goal')]?'true':'false');
     });
@@ -3715,7 +3787,11 @@ if (!reduceMotion && finePointer) {
  });
  showStep(1);
  /* Exposed for QA tests only; no user data leaves the page. */
- window.__fyw={state:state,recommend:recommend,renderResult:renderResult,showStep:showStep,stepSequence:stepSequence,needsConditional:needsConditional};
+ window.__fywReset=function(){state.biz=null;state.goals={};state.style=null;state.anim='subtle';state.budget=null;state.depth='basic';state.advanced={};
+  document.querySelectorAll('[data-fyw-biz],[data-fyw-goal],[data-fyw-style],[data-fyw-budget]').forEach(function(x){x.setAttribute('aria-pressed','false');});
+  document.querySelectorAll('[data-fyw-anim]').forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-fyw-anim')==='subtle'?'true':'false');});
+  normalize();showStep(1);};
+ window.__fyw={state:state,recommend:recommend,renderResult:renderResult,showStep:showStep,stepSequence:stepSequence,needsConditional:needsConditional,normalize:normalize};
 })();
 </script>
 <script>
