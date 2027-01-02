@@ -353,8 +353,8 @@ section{padding:96px 0}
 .plan .for{color:var(--muted);font-size:.95rem;margin-top:7px;min-height:2.9em}
 .amount{margin:22px 0 4px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .amount .now{font-family:"Archivo";font-size:2.9rem;font-weight:850;line-height:1;font-stretch:116%}
-.advance{font-weight:700;color:var(--accent)}
-.plan.featured .advance{color:var(--accent-bright)}
+.milestones{font-weight:700;color:var(--accent)}
+.plan.featured .milestones{color:var(--accent-bright)}
 .plan ul{list-style:none;padding:0;margin:24px 0 28px;display:grid;gap:11px;color:var(--ink2);font-size:.97rem;border-top:1px solid var(--line);padding-top:22px}
 .plan.featured ul{border-top-color:rgba(255,255,255,.18)}
 .plan li{padding-left:27px;position:relative}
@@ -480,7 +480,7 @@ footer{background:var(--dark);color:#b3a48d;border-top:1px solid #2b241b;padding
 .pay-reassure strong{color:var(--ink)}
 .field .hint{display:block;color:var(--muted);font-size:.86rem;margin-top:6px}
 @media(max-width:620px){.pay-grid{grid-template-columns:1fr;gap:22px}}
-/* instant booking receipt */
+/* instant booking acknowledgement */
 .receipt{display:none;margin-top:24px;background:var(--paper);border:1.5px solid var(--line);border-radius:20px;padding:26px 24px;text-align:left;box-shadow:var(--shadow);scroll-margin-top:110px}
 #rUtr{font-family:"IBM Plex Mono",monospace;font-size:.92rem;white-space:nowrap}
 .receipt.show{display:block;animation:modalIn .32s cubic-bezier(.22,.9,.3,1) both}
@@ -777,6 +777,45 @@ body[data-page="privacy"] .nav-links a.active,body[data-page="terms"] .nav-links
 .payee-note strong{color:var(--ink)}
 .consent-line{margin:0 0 16px;color:var(--muted);font-size:.92rem;text-align:center}
 .consent-line a{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+/* phase-2 trust additions */
+.protect{padding:72px 0 8px;background:var(--paper)}
+.protect h2{font-size:clamp(2rem,4.4vw,3.2rem);font-weight:850}
+.protect h2 em{font-style:italic;color:var(--accent);font-stretch:100%}
+.protect .protect-sub{margin-top:14px;color:var(--ink2);max-width:62ch;font-size:1.05rem}
+.protect-grid{margin-top:32px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.protect-item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 18px}
+.protect-item .ic{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--accent-soft);color:var(--accent-dark);font-weight:800;margin-bottom:12px}
+.protect-item h3{font-size:1.02rem;margin-bottom:6px}
+.protect-item p{color:var(--ink2);font-size:.93rem}
+@media(max-width:960px){.protect-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.protect-grid{grid-template-columns:1fr}.protect{padding:56px 0 4px}}
+.first-year{margin-top:34px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 26px 20px}
+.first-year h3{font-size:1.3rem;margin-bottom:6px}
+.first-year .fy-sub{color:var(--ink2);font-size:.97rem;max-width:70ch}
+.fy-scroll{overflow-x:auto;margin-top:18px}
+.fy-table{width:100%;border-collapse:collapse;min-width:560px;font-size:.97rem}
+.fy-table th,.fy-table td{text-align:left;padding:11px 12px;border-top:1px solid var(--line);color:var(--ink2)}
+.fy-table thead th{border-top:0;color:var(--ink);font-family:"Archivo",sans-serif}
+.fy-table td:first-child{color:var(--ink);font-weight:600}
+.fy-table tr.fy-total td{color:var(--ink);font-weight:800;background:var(--accent-soft)}
+.first-year .fy-note{margin-top:14px;color:var(--ink2);font-size:.94rem}
+.first-year .fy-note strong{color:var(--ink)}
+.compare-home{padding:0 0 96px;background:var(--paper)}
+.compare-card{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:40px;box-shadow:var(--shadow)}
+.compare-card h2{font-size:clamp(1.9rem,4vw,3rem);font-weight:850}
+.compare-card h2 em{font-style:italic;color:var(--accent);font-stretch:100%}
+.compare-card p{margin-top:14px;color:var(--ink2);font-size:1.05rem;max-width:52ch}
+.compare-tiers{display:grid;gap:10px}
+.compare-tier{display:flex;justify-content:space-between;gap:14px;background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:14px 18px;color:var(--ink2);font-size:.97rem}
+.compare-tier b{color:var(--ink)}
+.compare-tier span:last-child{font-weight:800;color:var(--accent)}
+@media(max-width:860px){.compare-card{grid-template-columns:1fr;padding:30px 24px}.compare-home{padding-bottom:64px}}
+.page[data-page="samples"] .page-head-in{padding:132px 0 40px}
+.page[data-page="samples"] .page-head h1{font-size:clamp(2.2rem,4.6vw,3.6rem)}
+.page[data-page="samples"] .samples-tier-note{margin-top:16px;padding:13px 17px}
+.page[data-page="samples"] .samples-sec{padding-top:44px}
+@media(max-width:640px){.page[data-page="samples"] .page-head-in{padding:150px 0 34px}}
+
 </style>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
@@ -823,7 +862,7 @@ body[data-page="privacy"] .nav-links a.active,body[data-page="terms"] .nav-links
   <div class="sidebar-actions">
     <button class="btn btn-accent" data-book="starter" type="button">Book my website <span class="arr" aria-hidden="true">→</span></button>
     <a class="btn btn-wa" href="https://wa.me/919211226933" target="_blank" rel="noopener">Chat on WhatsApp</a>
-    <p class="sidebar-note">Websites for local businesses everywhere<br>50% advance to start, balance at launch</p>
+    <p class="sidebar-note">Websites for local businesses everywhere<br>Pay in milestones as you approve each stage<br>We never ask for full payment upfront</p>
   </div>
 </aside>
 
@@ -841,13 +880,14 @@ body[data-page="privacy"] .nav-links a.active,body[data-page="terms"] .nav-links
       <h1>Your shop, open on <em>every phone.</em></h1>
       <p class="hero-sub">One simple link with your menu or services, photos, prices, location and a WhatsApp button — so customers who find you on Google can order, book and call you in one tap. Every website is customised for your business — no two shops get the same website.</p>
       <div class="hero-cta">
-        <a class="btn btn-accent" href="#packages">See packages <span class="arr" aria-hidden="true">→</span></a>
-        <button class="btn btn-ghost" data-book="starter" type="button">Book my website</button>
+        <a class="btn btn-accent" href="https://wa.me/919211226933?text=Hello%20Narayan%2C%20I%20want%20a%20free%20personalised%20preview%20website%20for%20my%20business." target="_blank" rel="noopener">Get my free preview <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#samples">See sample websites</a>
       </div>
+      <p class="hero-sub" style="margin-top:16px;font-size:1rem">Free personalised preview with your shop's own name, and an optional 15-minute video call — before you pay anything.</p>
       <div class="hero-terms">
         <div><strong>₹5,000</strong><span>Founding price, first 3 clients</span></div>
         <div><strong>5–7 days</strong><span>Starter website, live — first preview in 2–3 days</span></div>
-        <div><strong>₹2,500</strong><span>Advance only — balance at launch</span></div>
+        <div><strong>₹2,500</strong><span>To start Starter — pay in milestones, never full upfront</span></div>
       </div>
     </div>
 
@@ -905,14 +945,35 @@ body[data-page="privacy"] .nav-links a.active,body[data-page="terms"] .nav-links
   </div>
 </section>
 
+<section class="compare-home">
+  <div class="wrap">
+    <div class="compare-card reveal">
+      <div>
+        <p class="sec-tag">Compare before you choose</p>
+        <h2>See one café in <em>all 3 plans</em></h2>
+        <p>Open the same café website as Starter, Business and Growth, side by side — so you can see exactly what each package adds before you spend anything. Then ask for a free personalised preview with your own shop's name.</p>
+        <div class="hero-cta" style="margin-top:26px">
+          <a class="btn btn-accent" href="https://narayansingh-robotics.github.io/cafe-plan-comparison/" target="_blank" rel="noopener">Compare all 3 plans live <span class="arr" aria-hidden="true">↗</span></a>
+          <a class="btn btn-ghost" href="https://wa.me/919211226933?text=Hello%20Narayan%2C%20I%20want%20a%20free%20personalised%20preview%20website%20for%20my%20business." target="_blank" rel="noopener">Get my free preview</a>
+        </div>
+      </div>
+      <div class="compare-tiers" aria-hidden="true">
+        <div class="compare-tier"><span><b>Starter</b> · one page, menu, WhatsApp</span><span>₹5,000</span></div>
+        <div class="compare-tier"><span><b>Business</b> · up to 5 pages, booking form</span><span>₹15,000</span></div>
+        <div class="compare-tier"><span><b>Growth</b> · ordering flow, payment link</span><span>₹20,000</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="contact">
   <div class="contact-bg"><img decoding="async" src="assets/img-19d698888b.jpg" alt="" loading="lazy"></div>
   <div class="wrap reveal">
     <h2>Ready to put your shop <em>online?</em></h2>
-    <p>Book your package and pay the advance by UPI on the Book my website page, or message me first if you have questions. I reply personally.</p>
+    <p>Not sure yet? Ask me for a <strong>free personalised preview with your shop's own name</strong> before you pay anything — or take a free 15-minute video call with me first. I reply personally on WhatsApp.</p>
     <div class="hero-cta">
-      <button class="btn btn-accent" data-book="starter" type="button">Book my website <span class="arr" aria-hidden="true">→</span></button>
-      <a class="btn btn-wa" href="https://wa.me/919211226933?text=Hello%20Narayan%2C%20I%20want%20a%20website%20for%20my%20business." target="_blank" rel="noopener">Chat on WhatsApp</a>
+      <a class="btn btn-accent" href="https://wa.me/919211226933?text=Hello%20Narayan%2C%20I%20want%20a%20free%20personalised%20preview%20website%20for%20my%20business." target="_blank" rel="noopener">Get my free preview <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn btn-wa" href="https://wa.me/919211226933?text=Hello%20Narayan%2C%20I%20want%20a%20free%2015-minute%20video%20call%20about%20a%20website%20for%20my%20business." target="_blank" rel="noopener">Free 15-minute video call</a>
       <a class="btn btn-ghost" href="#packages">See packages</a>
     </div>
   </div>
@@ -934,7 +995,8 @@ body[data-page="privacy"] .nav-links a.active,body[data-page="terms"] .nav-links
       <h2>Hi, I am <em>Narayan.</em></h2>
       <p class="founder-role">Website designer &amp; developer</p>
       <p>I design and build websites for local businesses — cafés, salons, bakeries, gyms and clinics. I started Horizon Web Studio to give shops like yours a proper online presence, designed around your menu, your photos and your customers — without agency prices.</p>
-      <p>Behind me is a small team that helps with design, content and support, so your website is built properly and looked after after launch. You deal directly with me on WhatsApp; we handle the rest.</p>
+      <p>Horizon is founder-led: I design and build your website myself and stay your single point of contact on WhatsApp, with support help for design, content and after-launch updates when needed. You always deal directly with me — never a call centre.</p>
+      <p><strong>Before you pay anything:</strong> ask for a free personalised preview with your shop's own name, take an optional 15-minute video call with me, and get your package, price, milestones, timeline and refund terms confirmed in writing. We never ask for full payment upfront.</p>
       <div class="sig">
         <div class="sig-photo"><img decoding="async" src="assets/img-f9a3a4daa8.jpg" alt="Narayan Singh, founder of Horizon Web Studio" width="400" height="400" loading="lazy"></div>
         <div>
@@ -942,7 +1004,7 @@ body[data-page="privacy"] .nav-links a.active,body[data-page="terms"] .nav-links
           <span>Founder, Horizon Web Studio</span>
         </div>
       </div>
-      <p class="founder-note"><strong>An honest note:</strong> we are in our launching phase. The sample websites are concepts built to show our quality — not client sites — and there are no fake reviews here. Real client websites will be shown with permission as they launch.</p>
+      <p class="founder-note"><strong>An honest note:</strong> we are in our launching phase. The sample websites are concepts built to show our quality — not client sites. Real client websites will be shown only with the client's written permission as they launch.</p>
       <p class="founder-contact">
         <a href="https://wa.me/919211226933" target="_blank" rel="noopener">WhatsApp: 9211226933</a>
         <a href="mailto:hello@horizonmarketinsights.com">hello@horizonmarketinsights.com</a>
@@ -1003,13 +1065,13 @@ body[data-page="privacy"] .nav-links a.active,body[data-page="terms"] .nav-links
     <div class="sec-head reveal">
       <p class="sec-tag">How it works</p>
       <h2>From booking to live, <em>in four steps</em></h2>
-      <p>You deal directly with me, and my team handles the design, content and support behind the scenes.</p>
+      <p>You deal directly with me, the founder, on WhatsApp — with support help for design, content and updates behind the scenes.</p>
     </div>
     <div class="steps">
-      <div class="step reveal"><div class="num"><b>1</b></div><h3>Choose &amp; pay advance</h3><p>Pick a package on the Packages page and pay the advance by UPI on the Book my website page. The balance is due only when your website goes live.</p></div>
+      <div class="step reveal"><div class="num"><b>1</b></div><h3>See a free preview first</h3><p>Ask for a free personalised preview with your shop's own name and a 15-minute video call if you like. Then pick a package — everything is confirmed in writing before you pay the first milestone by UPI. We never ask for full payment upfront.</p></div>
       <div class="step reveal" style="--d:.07s"><div class="num"><b>2</b></div><h3>Send your details</h3><p>Share your menu or services, photos and timings using a simple checklist I send you on WhatsApp.</p></div>
-      <div class="step reveal" style="--d:.14s"><div class="num"><b>3</b></div><h3>See your first preview</h3><p>We first share a design preview for your feedback, then complete the final website and testing before launch. Two rounds of changes are included.</p></div>
-      <div class="step reveal" style="--d:.21s"><div class="num"><b>4</b></div><h3>Go live</h3><p>Your website is published, you pay the balance, and you get your link and counter QR code.</p></div>
+      <div class="step reveal" style="--d:.14s"><div class="num"><b>3</b></div><h3>Approve each stage</h3><p>We share your first preview for feedback — Business and Growth pay the next milestone only after you approve it. Two rounds of changes are included, then you approve the finished website on a preview link.</p></div>
+      <div class="step reveal" style="--d:.21s"><div class="num"><b>4</b></div><h3>Launch &amp; handover</h3><p>After your final approval you pay the final milestone, we launch on your own domain within 4 working hours (Mon–Sat, 10 AM–10 PM), and hand over your domain, admin/access, website files and counter QR code.</p></div>
     </div>
     <div class="page-cta reveal">
       <a class="btn btn-accent" href="#packages">See packages <span class="arr" aria-hidden="true">→</span></a>
@@ -1026,7 +1088,7 @@ body[data-page="privacy"] .nav-links a.active,body[data-page="terms"] .nav-links
     <p class="sec-tag">Samples</p>
     <h1>See what your website <em>could look like</em></h1>
     <p class="page-head-sub">Sample concepts that show the kind of website we design for local businesses — the same care with design, photos and mobile layout goes into every shop website we build. Pick your business type below to see only samples like yours.</p>
-    <p class="samples-tier-note">Honestly: these samples show <strong>Business</strong> (₹15,000 — catalogue/gallery plus an enquiry or booking form to WhatsApp, no cart or payment) and <strong>Growth</strong> (₹20,000 — cart, online ordering/booking and payment) level websites, and each card is labelled with its level. A <strong>Starter</strong> website (₹5,000) is a simpler one-page version with your menu/services, photos, prices, WhatsApp/call buttons, Google Maps and timings.</p>
+    <p class="samples-tier-note">These samples show <strong>Business</strong> (₹15,000 — catalogue/gallery plus an enquiry or booking form to WhatsApp, no cart or payment) and <strong>Growth</strong> (₹20,000 — cart, online ordering/booking and payment-link) level websites, and each card is labelled with its level. A <strong>Starter</strong> website (₹5,000) is a simpler one-page version with your menu/services, photos, prices, WhatsApp/call buttons, Google Maps and timings.</p>
   </div>
 </header>
 <section class="samples-sec">
@@ -1089,7 +1151,7 @@ body[data-page="privacy"] .nav-links a.active,body[data-page="terms"] .nav-links
       <div class="sample-body">
         <div class="sample-tags"><span class="t-concept">Sample concept</span><span class="t-cat">Pizza / Café — QR Pickup</span><span class="t-tier t-growth" title="Growth package level: cart, online ordering/booking flow and payment">Growth level · ₹20,000</span></div>
         <h3>ANGARA — <em>Build Your Pizza</em></h3>
-        <p>A wood-fired website concept for a pizza café where customers build their own pizza, order online, pay online and pick up by QR code — a one-time code the owner scans at the counter, so every paid order is handed over once, with no scope for fraud.</p>
+        <p>A wood-fired website concept for a pizza café where customers build their own pizza, order online, pay online and pick up by QR code — a one-time code the owner scans at the counter, so each order is checked against its code at the counter before handover.</p>
         <ul class="sample-feats">
           <li>Build-your-own pizza, toppings &amp; price live</li>
           <li>Cart with sides &amp; drinks</li>
@@ -1382,10 +1444,30 @@ body[data-page="privacy"] .nav-links a.active,body[data-page="terms"] .nav-links
   <div class="page-head-bg"><img decoding="async" src="assets/img-aad95c395d.jpg" alt="" loading="lazy"></div>
   <div class="wrap page-head-in">
     <p class="sec-tag">Packages</p>
-    <h1>Simple, <em>honest pricing</em></h1>
-    <p class="page-head-sub">Every package is customised for your business — your colours, photos, menu or catalogue, services and contact details. Founding prices for my first 3 clients, in exchange for honest feedback and a testimonial. Pay securely on this website by UPI — advance now, balance at launch.</p>
+    <h1>Simple, <em>transparent pricing</em></h1>
+    <p class="page-head-sub">Every package is customised for your business — your colours, photos, menu or catalogue, services and contact details. Founding prices for my first 3 clients on every package, in exchange for your feedback and a testimonial. Pay by UPI in milestones as you approve each stage — we never ask for full payment upfront. Start with a free personalised preview with your shop's own name, or a free 15-minute video call — before you pay anything.</p>
   </div>
 </header>
+
+<section class="protect">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="sec-tag">Customer protection</p>
+      <h2>Your website. <em>Your ownership.</em></h2>
+      <p class="protect-sub">Before you pay anything: a free personalised preview with your shop's own name, an optional 15-minute video call, and everything below confirmed in writing.</p>
+    </div>
+    <div class="protect-grid reveal">
+      <div class="protect-item"><span class="ic" aria-hidden="true">◎</span><h3>Domain in your name</h3><p>Registered in your own name at actual cost — you keep control, always.</p></div>
+      <div class="protect-item"><span class="ic" aria-hidden="true">✎</span><h3>Written confirmation first</h3><p>Package, price, milestones, timeline and refund terms confirmed in writing before payment.</p></div>
+      <div class="protect-item"><span class="ic" aria-hidden="true">▦</span><h3>Milestone payments</h3><p>You pay in stages as you approve the work — never the full amount upfront.</p></div>
+      <div class="protect-item"><span class="ic" aria-hidden="true">✓</span><h3>You approve before launch</h3><p>Design preview first, finished website approved by you on a preview link before it goes live.</p></div>
+      <div class="protect-item"><span class="ic" aria-hidden="true">⧉</span><h3>Files &amp; admin handover</h3><p>Website files, admin/access and your counter QR code handed over on final payment.</p></div>
+      <div class="protect-item"><span class="ic" aria-hidden="true">↻</span><h3>Transparent renewal costs</h3><p>Next year: domain renewal at actual cost, plus optional maintenance only. No surprise charges.</p></div>
+      <div class="protect-item"><span class="ic" aria-hidden="true">▤</span><h3>Invoice for every payment</h3><p>Instant booking acknowledgement, then your invoice/receipt after payment verification.</p></div>
+      <div class="protect-item"><span class="ic" aria-hidden="true">↩</span><h3>Defined 7-day refund</h3><p>Full refund of your first payment within 7 days — even if the preview has been shared.</p></div>
+    </div>
+  </div>
+</section>
 <section class="pricing">
   <div class="wrap">
     <div class="price-grid">
@@ -1394,7 +1476,7 @@ body[data-page="privacy"] .nav-links a.active,body[data-page="terms"] .nav-links
         <h3>Starter</h3>
         <p class="for">One-page website — first preview in 2–3 days, live in 5–7 days. Perfect for most shops.</p>
         <div class="amount"><span class="now">₹5,000</span></div>
-        <p class="advance">₹2,500 advance · ₹2,500 at launch</p>
+        <p class="milestones">₹2,500 to start · ₹2,500 after you approve the finished website, before launch</p>
         <ul>
           <li>One-page website with your menu/services and prices</li>
           <li>Photo gallery, timings and offers</li>
@@ -1402,14 +1484,14 @@ body[data-page="privacy"] .nav-links a.active,body[data-page="terms"] .nav-links
           <li>Instagram link and counter QR code</li>
           <li>Two rounds of changes</li>
         </ul>
-        <button class="btn btn-dark" data-book="starter" type="button">Book Starter — pay ₹2,500 advance</button>
+        <button class="btn btn-dark" data-book="starter" type="button">Book Starter — pay ₹2,500 to start</button>
       </article>
       <article class="plan featured reveal" style="--d:.08s" data-tilt-sm>
         <span class="tag">Recommended</span>
         <h3>Business</h3>
         <p class="for">Up to 5 pages — first preview in 3–4 days, live in 7–9 days. For businesses that need more room.</p>
         <div class="amount"><span class="now">₹15,000</span></div>
-        <p class="advance">₹7,500 advance · ₹7,500 at launch</p>
+        <p class="milestones">₹4,500 to start · ₹6,000 after first-preview approval · ₹4,500 after final approval, before launch</p>
         <ul>
           <li>Everything in Starter, across up to 5 pages</li>
           <li>Bigger gallery and offers section</li>
@@ -1417,27 +1499,46 @@ body[data-page="privacy"] .nav-links a.active,body[data-page="terms"] .nav-links
           <li>Google Business Profile setup or fix</li>
           <li>Two rounds of changes</li>
         </ul>
-        <button class="btn btn-accent" data-book="business" type="button">Book Business — pay ₹7,500 advance</button>
+        <button class="btn btn-accent" data-book="business" type="button">Book Business — pay ₹4,500 to start</button>
       </article>
       <article class="plan reveal" style="--d:.16s" data-tilt-sm>
         <span class="tag">Orders &amp; bookings built in</span>
         <h3>Growth</h3>
         <p class="for">Orders and bookings built in — first preview in 4–5 days, live in 9–10 days.</p>
         <div class="amount"><span class="now">₹20,000</span></div>
-        <p class="advance">₹10,000 advance · ₹10,000 at launch</p>
+        <p class="milestones">₹6,000 to start · ₹8,000 after first-preview approval · ₹6,000 after final approval, before launch</p>
         <ul>
           <li>Everything in Business</li>
-          <li>Online order / booking flow</li>
+          <li>Online order / booking flow to your WhatsApp, with a payment link/gateway in your own account</li>
           <li>WhatsApp catalogue setup</li>
           <li>QR standee design for your counter</li>
           <li>1 month of free updates</li>
         </ul>
-        <button class="btn btn-dark" data-book="growth" type="button">Book Growth — pay ₹10,000 advance</button>
+        <button class="btn btn-dark" data-book="growth" type="button">Book Growth — pay ₹6,000 to start</button>
       </article>
     </div>
     <div class="price-notes reveal">
       <div class="price-note"><span class="ic" aria-hidden="true">↻</span><p><strong>Maintenance: ₹499/month</strong> — price, menu, photo and offer updates, plus basic support. Optional, cancel anytime.</p></div>
       <div class="price-note"><span class="ic" aria-hidden="true">◎</span><p><strong>Domain:</strong> registered in your own name at actual cost (about ₹800–₹1,500/year), not included in the package price. You own it — always.</p></div>
+      <div class="price-note"><span class="ic" aria-hidden="true">✓</span><p><strong>Before you pay:</strong> free personalised preview with your shop's own name, an optional 15-minute video call, and your package, price, milestones, timeline and refund terms confirmed in writing. We never ask for full payment upfront.</p></div>
+      <div class="price-note"><span class="ic" aria-hidden="true">↩</span><p><strong>Founding-client refund:</strong> full refund of your first payment within 7 days of payment — even if your first preview has been shared — as long as the final website has not been approved for launch.</p></div>
+    </div>
+
+    <div class="first-year reveal">
+      <h3>Your total first-year cost</h3>
+      <p class="fy-sub">Package price plus your domain — the full picture before you book. Standard hosting carries no extra studio charge. Optional maintenance (₹499/month) is not included below; payment-gateway charges and add-ons, if you choose them, are extra and told to you upfront.</p>
+      <div class="fy-scroll">
+      <table class="fy-table">
+        <thead><tr><th></th><th>Starter</th><th>Business</th><th>Growth</th></tr></thead>
+        <tbody>
+          <tr><td>Website package</td><td>₹5,000</td><td>₹15,000</td><td>₹20,000</td></tr>
+          <tr><td>Domain (your name, per year)</td><td>₹800–₹1,500</td><td>₹800–₹1,500</td><td>₹800–₹1,500</td></tr>
+          <tr><td>Standard hosting</td><td>No extra studio charge</td><td>No extra studio charge</td><td>No extra studio charge</td></tr>
+          <tr class="fy-total"><td>First-year total</td><td>₹5,800–₹6,500</td><td>₹15,800–₹16,500</td><td>₹20,800–₹21,500</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="fy-note"><strong>Next year:</strong> only your domain renewal at actual cost (about ₹800–₹1,500/year), plus maintenance at ₹499/month only if you choose it. Your website keeps running either way.</p>
     </div>
     <div class="page-cta center reveal">
       <a class="btn btn-accent" href="https://narayansingh-robotics.github.io/cafe-plan-comparison/" target="_blank" rel="noopener">Compare all 3 plans live <span class="arr" aria-hidden="true">↗</span></a>
@@ -1454,7 +1555,7 @@ body[data-page="privacy"] .nav-links a.active,body[data-page="terms"] .nav-links
   <div class="wrap page-head-in">
     <p class="sec-tag">Book my website</p>
     <h1>Book your <em>website</em></h1>
-    <p class="page-head-sub">Choose a package, fill your details, pay the advance by UPI and get your booking receipt instantly. It takes two minutes.</p>
+    <p class="page-head-sub">First ask for a free personalised preview with your shop's own name, or a free 15-minute video call — then, when you are ready, choose a package, fill your details and pay only the first milestone by UPI. You get a booking acknowledgement instantly; your invoice/receipt follows after we verify the payment. We never ask for full payment upfront.</p>
   </div>
 </header>
 <section class="book-section">
@@ -1462,22 +1563,19 @@ body[data-page="privacy"] .nav-links a.active,body[data-page="terms"] .nav-links
     <div class="modal book-card" id="bookCard">
     <h2 class="book-card-title">Choose your package</h2>
     <div class="pay-toggle pkg-select" role="radiogroup" aria-label="Choose your package">
-      <label><input type="radio" name="pkgChoice" value="starter" aria-label="Starter package, 5,000 rupees" checked>Starter<small>₹5,000 · ₹2,500 advance</small></label>
-      <label><input type="radio" name="pkgChoice" value="business" aria-label="Business package, 15,000 rupees">Business<small>₹15,000 · ₹7,500 advance</small></label>
-      <label><input type="radio" name="pkgChoice" value="growth" aria-label="Growth package, 20,000 rupees">Growth<small>₹20,000 · ₹10,000 advance</small></label>
+      <label><input type="radio" name="pkgChoice" value="starter" aria-label="Starter package, 5,000 rupees" checked>Starter<small>₹5,000 · ₹2,500 to start</small></label>
+      <label><input type="radio" name="pkgChoice" value="business" aria-label="Business package, 15,000 rupees">Business<small>₹15,000 · ₹4,500 to start</small></label>
+      <label><input type="radio" name="pkgChoice" value="growth" aria-label="Growth package, 20,000 rupees">Growth<small>₹20,000 · ₹6,000 to start</small></label>
     </div>
 
     <div class="summary" aria-live="polite">
       <div class="row"><span>Package</span><strong id="sumPackage">Starter</strong></div>
       <div class="row"><span>Package price</span><span id="sumPrice">₹5,000</span></div>
-      <div class="row total"><span id="sumDueLabel">Pay now (advance)</span><span id="sumDue">₹2,500</span></div>
-      <div class="row" id="sumBalanceRow"><span>Balance at launch</span><span id="sumBalance">₹2,500</span></div>
+      <div class="row total"><span id="sumDueLabel">Pay now (first milestone)</span><span id="sumDue">₹2,500</span></div>
+      <div id="sumLater"></div>
     </div>
 
-    <div class="pay-toggle" role="radiogroup" aria-label="How much to pay now">
-      <label><input type="radio" name="payType" value="advance" aria-label="Pay advance (50%)" checked>Pay advance (50%)<small id="advanceHint">₹2,500 now, ₹2,500 at launch</small></label>
-      <label><input type="radio" name="payType" value="full" aria-label="Pay full amount">Pay full amount<small id="fullHint">₹5,000 now, nothing at launch</small></label>
-    </div>
+    <p class="pay-reassure" style="margin:0 0 22px"><strong>We never ask for full payment upfront.</strong> You pay only the first milestone now; each next milestone is due only after you approve that stage.</p>
 
     <form id="orderForm" novalidate>
       <div class="grid2">
@@ -1498,7 +1596,7 @@ body[data-page="privacy"] .nav-links a.active,body[data-page="terms"] .nav-links
 
       <div class="before-pay">
         <h3>Before you pay</h3>
-        <p>Before you pay anything, your <strong>package, total price, advance, balance, timeline and refund terms are confirmed in writing</strong> on WhatsApp or email. After payment you get an <strong>instant booking receipt</strong> right here — an <strong>invoice/receipt for every payment</strong> — and confirmation on WhatsApp once your UTR is verified (within 2 working hours, 9 AM–9 PM). <strong>Balance is due only when your website goes live.</strong></p>
+        <p>Before you pay anything, your <strong>package, total price, milestones, timeline and refund terms are confirmed in writing</strong> on WhatsApp or email — and you can first ask for a <strong>free personalised preview with your shop's own name</strong> and an <strong>optional 15-minute video call</strong>. After paying the first milestone you get an <strong>instant booking acknowledgement</strong> here; your <strong>invoice/receipt is issued on WhatsApp/email after your UTR is verified</strong>, within 2 working hours (Mon–Sat, 10 AM–10 PM). You approve the finished website on a preview link, pay the final milestone, and we launch on your domain within 4 working hours (Mon–Sat, 10 AM–10 PM) — then hand over your domain, admin/access, website files and counter QR code.</p>
       </div>
 
       <div class="pay-box" id="payBox">
@@ -1506,9 +1604,9 @@ body[data-page="privacy"] .nav-links a.active,body[data-page="terms"] .nav-links
         <p>Scan the QR code with GPay, PhonePe, Paytm or any UPI app — or tap the button below on this phone. The amount is filled in for you.</p>
         <div class="pay-grid">
           <ol class="pay-steps">
-            <li><span class="ps-num" aria-hidden="true">1</span><div><strong>Scan &amp; pay the advance</strong><span>The payee name in your UPI app will show as <strong>Narayan Singh</strong>. Check it before you confirm.</span></div></li>
+            <li><span class="ps-num" aria-hidden="true">1</span><div><strong>Scan &amp; pay the first milestone</strong><span>The payee name in your UPI app will show as <strong>Narayan Singh</strong>. Check it before you confirm.</span></div></li>
             <li><span class="ps-num" aria-hidden="true">2</span><div><strong>Enter your UTR / transaction number</strong><span>Copy it from your UPI payment receipt into the box below — this is how your payment is matched to your booking.</span></div></li>
-            <li><span class="ps-num" aria-hidden="true">3</span><div><strong>Get your booking receipt instantly</strong><span>Your receipt with a booking reference appears right here, and your confirmation follows on WhatsApp.</span></div></li>
+            <li><span class="ps-num" aria-hidden="true">3</span><div><strong>Get your booking acknowledgement instantly</strong><span>Your acknowledgement with a booking reference appears right here. Your invoice/receipt and confirmation follow on WhatsApp after we verify your UTR, within 2 working hours.</span></div></li>
           </ol>
           <div class="pay-qr-col">
             <div id="qr" aria-label="UPI payment QR code"></div>
@@ -1521,50 +1619,51 @@ body[data-page="privacy"] .nav-links a.active,body[data-page="terms"] .nav-links
           </div>
         </div>
         <p class="payee-note"><strong>Why the numbers are different:</strong> payments are received by <strong>Narayan Singh, founder of Horizon Web Studio</strong> — that is the name your UPI app will show. Our WhatsApp business number (9211226933) is for messages; the UPI ID is linked to the founder's bank account, so the numbers are different. Always check the payee name shows <strong>Narayan Singh</strong> before confirming.</p>
-        <p class="pay-reassure"><strong>Only 50% advance now.</strong> Full refund of your advance within 7 days, anytime before we share your first website preview. After that, you only pay the balance when you approve the finished website.</p>
+        <p class="pay-reassure"><strong>Only the first milestone now — we never ask for full payment upfront.</strong> Founding-client refund: full refund of your first payment within 7 days of payment — even if your first preview has been shared — as long as the final website has not been approved for launch. Domain registration cost, once the domain is registered in your name, is not refundable.</p>
       </div>
 
-      <div class="field" data-field="utr"><label for="fUtr">UPI transaction / UTR number *</label><input id="fUtr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. 512345678901"><span class="hint">You'll find this on your UPI payment receipt — usually a 12-digit number. Enter it after paying, then tap the button below for your instant receipt.</span><span class="err">Please enter the UTR / transaction number from your UPI receipt (at least 8 letters or digits) so your payment can be matched to your booking.</span></div>
+      <div class="field" data-field="utr"><label for="fUtr">UPI transaction / UTR number *</label><input id="fUtr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. 512345678901"><span class="hint">You'll find this on your UPI payment receipt — usually a 12-digit number. Enter it after paying, then tap the button below for your instant booking acknowledgement.</span><span class="err">Please enter the UTR / transaction number from your UPI receipt (at least 8 letters or digits) so your payment can be matched to your booking.</span></div>
 
       <ul class="trust">
-        <li id="payTermsLine">50% advance to start — balance only when your website goes live</li>
-        <li>7-day advance refund before first preview · Balance only after you approve</li>
+        <li id="payTermsLine">Pay in milestones — each next payment only after you approve that stage</li>
+        <li>7-day full refund of your first payment, even if the preview has been shared (before final launch approval)</li>
+        <li>We never ask for full payment upfront</li>
         <li>Domain registered in your own name</li>
         <li>Two rounds of changes included</li>
       </ul>
 
       <p class="consent-line">By submitting, you agree to our <a href="#terms">Terms &amp; Policies</a> and <a href="#privacy">Privacy Policy</a>.</p>
-      <button class="btn btn-accent" type="submit" id="submitOrder">I've paid — get my booking receipt</button>
+      <button class="btn btn-accent" type="submit" id="submitOrder">I've paid — get my booking acknowledgement</button>
 
       <div class="receipt" id="receipt" aria-live="polite">
         <div class="receipt-top">
           <div class="receipt-brand">Horizon Web Studio<small>Narayan Singh · Founder</small></div>
-          <span class="receipt-status">Payment submitted — confirmation in progress</span>
+          <span class="receipt-status">Booking acknowledgement — payment confirmation in progress</span>
         </div>
-        <h3 id="receiptTitle" tabindex="-1">Your booking receipt</h3>
+        <h3 id="receiptTitle" tabindex="-1">Your booking acknowledgement</h3>
         <p class="receipt-ref" id="rRef">HWS-00000000-0000</p>
-        <p class="receipt-note">Thank you — your booking is recorded. <strong>We will confirm on WhatsApp shortly after verifying your UTR</strong> against the payment received. Please keep this receipt and send it to us on WhatsApp using the button below, so your confirmation reaches you faster.</p>
+        <p class="receipt-note">Thank you — your booking is recorded. This acknowledgement is <strong>not yet your invoice/receipt</strong>: <strong>we will verify your UTR and send your invoice/receipt and confirmation on WhatsApp/email within 2 working hours</strong> (Mon–Sat, 10 AM–10 PM). Please send this acknowledgement to us on WhatsApp using the button below, so your confirmation reaches you faster.</p>
         <div class="receipt-rows">
           <div class="rrow"><span>Date &amp; time</span><strong id="rDate"></strong></div>
           <div class="rrow"><span>Client</span><strong id="rClient"></strong></div>
           <div class="rrow"><span>Business</span><strong id="rBusiness"></strong></div>
           <div class="rrow"><span>Package</span><strong id="rPackage"></strong></div>
           <div class="rrow"><span>Package total</span><strong id="rTotal"></strong></div>
-          <div class="rrow total"><span id="rPaidLabel">Advance paid</span><strong id="rPaid"></strong></div>
-          <div class="rrow"><span>Balance remaining</span><strong id="rBalance"></strong></div>
+          <div class="rrow total"><span id="rPaidLabel">First milestone paid</span><strong id="rPaid"></strong></div>
+          <div class="rrow"><span>Remaining milestones</span><strong id="rBalance"></strong></div>
           <div class="rrow"><span>UPI transaction / UTR</span><strong id="rUtr"></strong></div>
-          <div class="rrow"><span>Status</span><strong>Payment submitted — confirmation in progress</strong></div>
+          <div class="rrow"><span>Status</span><strong>Booking acknowledgement — payment confirmation in progress</strong></div>
         </div>
-        <p class="receipt-foot">Horizon Web Studio · Narayan Singh, Founder<br>WhatsApp: 9211226933 · horizonmarketinsights.com<br><span id="rBalanceNote">Full refund of your advance within 7 days, anytime before we share your first website preview. After that, you only pay the balance when you approve the finished website.</span></p>
+        <p class="receipt-foot">Horizon Web Studio · Narayan Singh, Founder<br>WhatsApp: 9211226933 · horizonmarketinsights.com<br><span id="rBalanceNote">Founding-client refund: full refund of your first payment within 7 days of payment — even if your first preview has been shared — as long as the final website has not been approved for launch. Domain registration cost, once the domain is registered in your name, is not refundable. You approve the finished website on a preview link, pay the final milestone, and we launch on your domain within 4 working hours (Mon–Sat, 10 AM–10 PM) — then hand over your domain, admin/access, website files and counter QR code.</span></p>
         <div class="receipt-actions">
-          <a class="btn btn-wa" id="receiptWa" href="https://wa.me/919211226933" target="_blank" rel="noopener">Send receipt on WhatsApp</a>
-          <button class="btn receipt-btn" id="receiptDownload" type="button">Download receipt</button>
-          <button class="btn receipt-btn" id="receiptCopy" type="button">Copy receipt details</button>
+          <a class="btn btn-wa" id="receiptWa" href="https://wa.me/919211226933" target="_blank" rel="noopener">Send acknowledgement on WhatsApp</a>
+          <button class="btn receipt-btn" id="receiptDownload" type="button">Download acknowledgement</button>
+          <button class="btn receipt-btn" id="receiptCopy" type="button">Copy acknowledgement details</button>
         </div>
       </div>
     </form>
     </div>
-    <p class="book-help">Questions before you book, or prefer to talk first? <a href="https://wa.me/919211226933?text=Hello%20Narayan%2C%20I%20want%20a%20website%20for%20my%20business." target="_blank" rel="noopener">Chat on WhatsApp instead</a> — I reply personally.</p>
+    <p class="book-help">Prefer to see before you pay? Ask for a <strong>free personalised preview with your shop's own name</strong> or a <strong>15-minute video call</strong> first. Questions before you book? <a href="https://wa.me/919211226933?text=Hello%20Narayan%2C%20I%20want%20a%20website%20for%20my%20business." target="_blank" rel="noopener">Chat on WhatsApp instead</a> — I reply personally.</p>
   </div>
 </section>
 </div>
@@ -1581,13 +1680,21 @@ body[data-page="privacy"] .nav-links a.active,body[data-page="terms"] .nav-links
   <div class="wrap">
     <div class="qa-wrap">
     <div class="faq reveal">
-      <details><summary>How do I pay?</summary><p>Securely on this website by UPI — GPay, PhonePe, Paytm or any UPI app. Choose a package, scan the QR code or tap “Open UPI app”, and the exact amount is filled in for you. You pay 50% advance to start and the remaining 50% only when your website goes live.</p></details>
+      <details><summary>Can I see my website before I pay?</summary><p>Yes. Ask on WhatsApp for a <strong>free personalised preview with your shop's own name</strong> before you pay anything, and take an optional <strong>15-minute video call</strong> with me, Narayan Singh, the founder. Your package, total price, milestones, timeline and refund terms are also confirmed in writing before any payment.</p></details>
+      <details><summary>How do I pay?</summary><p>By UPI on this website — GPay, PhonePe, Paytm or any UPI app. Choose a package, scan the QR code or tap “Open UPI app”, and the exact first-milestone amount is filled in for you. <strong>We never ask for full payment upfront.</strong> Starter: ₹2,500 to start, ₹2,500 after you approve the finished website, before launch. Business: ₹4,500 to start, ₹6,000 after you approve the first preview, ₹4,500 after final approval, before launch. Growth: ₹6,000 / ₹8,000 / ₹6,000 at the same stages. After each payment you get a receipt once we verify it, within 2 working hours.</p></details>
+      <details><summary>What if I change my mind?</summary><p>Founding-client refund: full refund of your first payment within 7 days of payment — even if your first preview has been shared — as long as the final website has not been approved for launch. Domain registration cost, once the domain is registered in your name, is not refundable.</p></details>
       <details><summary>What do I need to provide?</summary><p>Just your menu or service list with prices, a few good photos of your shop or work, your timings and your location. I will send you a simple checklist on WhatsApp — phone photos are fine.</p></details>
       <details><summary>How long will it take?</summary><p>We first share a design preview, take your feedback, then complete the final website and testing before launch. Starter: first preview in 2–3 days, live in 5–7 days. Business: first preview in 3–4 days, live in 7–9 days. Growth: first preview in 4–5 days, live in 9–10 days. Timelines start once we receive your complete details and photos.</p></details>
-      <details><summary>Who owns the domain?</summary><p>You do. The domain (your website address) is registered in your own name at actual cost, about ₹800–₹1,500 per year. It is never held by me.</p></details>
+      <details><summary>Who owns the domain and website?</summary><p>You do. The domain (your website address) is registered in your own name at actual cost, about ₹800–₹1,500 per year — it is never held by me. You own your content and photos. You approve the finished website on a preview link, pay the final milestone, and we launch on your domain within 4 working hours (Mon–Sat, 10 AM–10 PM) — then hand over your domain, admin/access, website files and counter QR code. Standard static hosting carries no extra studio charge; if a feature needs a paid third-party service, its cost is told to you upfront and the account is opened in your name.</p></details>
+      <details><summary>What does Growth ordering actually include?</summary><p>An online order/booking flow that sends orders to your WhatsApp, plus a payment link/gateway in your own account so customer money goes directly to you. Gateway charges (charged by the gateway, roughly 2% + GST per transaction) are extra and told to you upfront. A custom backend/database — your own order dashboard, accounts or inventory system — is quoted separately before we start.</p></details>
       <details><summary>Can I get changes according to my need?</summary><p>Yes. Every website is customised for your business — your colours, logo and photos, menu, price list or catalogue, services and contact details, plus features like WhatsApp ordering, a booking or enquiry form, Google Maps and reviews, or UPI payment if you need it. Tell us what your business needs and we will customise the design and features for you. Extra features outside your package will be quoted clearly before we start — no surprise charges.</p></details>
       <details><summary>What if I want changes?</summary><p>Two rounds of changes are included before launch. After that, small updates like prices, photos and offers are covered by the ₹499/month maintenance plan, or can be done one at a time.</p></details>
-      <details><summary>Do you guarantee more sales?</summary><p>Honestly, no — nobody truthfully can. What your website does is make it easy for customers who already find you on Google or Instagram to see your menu and prices and reach you in one tap, instead of going to the next shop.</p></details>
+      <details><summary>What if my website is delivered late?</summary><p>If anything is delayed from our side, we will inform you on WhatsApp before the deadline. Timelines pause only while we are waiting for your details, photos or feedback. Your 7-day refund right on the first payment stays exactly as written.</p></details>
+      <details><summary>Can I move to another developer later?</summary><p>Yes — there is no lock-in. Your domain is registered in your name, and on final payment you receive your website files and admin/access, so another developer can take over whenever you choose.</p></details>
+      <details><summary>What will I pay next year?</summary><p>Only your domain renewal at actual cost (about ₹800–₹1,500/year), plus maintenance at ₹499/month only if you choose it. Standard hosting carries no extra studio charge, and your website keeps running without maintenance.</p></details>
+      <details><summary>How do I request a refund?</summary><p>Message us on WhatsApp (9211226933) or email hello@horizonmarketinsights.com within 7 days of your first payment. Approved refunds are sent to your original UPI account within 3 working days of approval. Domain registration cost, once the domain is registered in your name, is not refundable.</p></details>
+      <details><summary>How is my customers' information protected?</summary><p>Enquiries and orders from your website go to your own WhatsApp and your own accounts — customer money goes directly to you. We do not sell your data or your customers' data, and we never ask for anyone's OTP, UPI PIN or bank password.</p></details>
+      <details><summary>Do you guarantee more sales?</summary><p>No — nobody truthfully can. What your website does is make it easy for customers who already find you on Google or Instagram to see your menu and prices and reach you in one tap, instead of going to the next shop.</p></details>
     </div>
     <div class="page-cta reveal">
       <button class="btn btn-accent" data-book="starter" type="button">Book my website <span class="arr" aria-hidden="true">→</span></button>
@@ -1621,18 +1728,18 @@ body[data-page="privacy"] .nav-links a.active,body[data-page="terms"] .nav-links
         <li>Your email address, if you choose to give it (optional)</li>
         <li>Your city / area</li>
         <li>The package you selected</li>
-        <li>Your UPI transaction / UTR number, after you pay the advance</li>
+        <li>Your UPI transaction / UTR number, after you pay the first milestone</li>
         <li>Any notes you write in the form</li>
       </ul>
       <p>That is all. We never ask for your UPI PIN, card details, bank password or OTP — payment happens inside your own UPI app, and we only see the UTR number you enter so we can match your payment to your booking.</p>
       <h2>Why we use it</h2>
       <ul>
-        <li>To match your advance payment to your booking and confirm it</li>
+        <li>To match your milestone payment to your booking and confirm it</li>
         <li>To contact you about your website — preview, changes and launch</li>
         <li>To build your website with your correct business details</li>
         <li>To support you after launch</li>
       </ul>
-      <p>Your UTR / transaction number is used <strong>only to verify your advance payment</strong>. Nothing else.</p>
+      <p>Your UTR / transaction number is used <strong>only to verify your milestone payment</strong>. Nothing else.</p>
       <h2>What we never do</h2>
       <p>We do not sell your personal data to anyone. We do not send spam. Your details are not shared with advertisers or other businesses.</p>
       <h2>How long we keep it</h2>
@@ -1660,17 +1767,22 @@ body[data-page="privacy"] .nav-links a.active,body[data-page="terms"] .nav-links
 <section class="legal-sec">
   <div class="wrap">
     <div class="legal-wrap legal">
-      <p class="legal-meta">Horizon Web Studio · Founded by Narayan Singh · Effective 30 December 2026</p>
+      <p class="legal-meta">Horizon Web Studio · Founded by Narayan Singh · Effective 2 January 2027</p>
       <h2>Who you are dealing with</h2>
       <p>Horizon Web Studio is founded by Narayan Singh. Payments are received by Narayan Singh, so that is the payee name your UPI app will show. Reach us on WhatsApp at <a href="https://wa.me/919211226933" target="_blank" rel="noopener">9211226933</a> or by email at <a href="mailto:hello@horizonmarketinsights.com">hello@horizonmarketinsights.com</a> (Mon–Sat, 10 AM–10 PM).</p>
       <h2>Packages and prices</h2>
+      <p>Founding prices for our first 3 clients, on every package.</p>
       <ul>
-        <li><strong>Starter — ₹5,000</strong> (founding price for our first 3 clients) · ₹2,500 advance</li>
-        <li><strong>Business — ₹15,000</strong> · ₹7,500 advance</li>
-        <li><strong>Growth — ₹20,000</strong> · ₹10,000 advance</li>
+        <li><strong>Starter — ₹5,000</strong> · ₹2,500 to start · ₹2,500 after you approve the finished website, before launch</li>
+        <li><strong>Business — ₹15,000</strong> · ₹4,500 to start · ₹6,000 after first-preview approval · ₹4,500 after final approval, before launch</li>
+        <li><strong>Growth — ₹20,000</strong> · ₹6,000 to start · ₹8,000 after first-preview approval · ₹6,000 after final approval, before launch</li>
       </ul>
+      <h2>Before you pay</h2>
+      <p>Ask for a <strong>free personalised preview with your shop's own name</strong> and an <strong>optional 15-minute video call</strong> with the founder before paying anything. Your package, total price, milestones, timeline and refund terms are <strong>confirmed in writing</strong> on WhatsApp or email before payment.</p>
       <h2>Payment</h2>
-      <p>You pay <strong>50% advance to start</strong> and the <strong>balance only when your website goes live</strong> and you approve it. Before you pay anything, your package, total price, advance, balance, timeline and refund terms are <strong>confirmed in writing</strong> on WhatsApp or email. After payment you get an instant booking receipt on this website — an <strong>invoice/receipt for every payment</strong> — and confirmation on WhatsApp once your UTR is verified (within 2 working hours, 9 AM–9 PM).</p>
+      <p>You pay by UPI in milestones as you approve each stage — <strong>we never ask for full payment upfront</strong>. Payments are received by Narayan Singh, founder of Horizon Web Studio; that is the payee name your UPI app will show, so check it before confirming. After paying a milestone on this website you get an instant <strong>booking acknowledgement</strong>; your <strong>invoice/receipt is issued on WhatsApp/email after your UTR is verified</strong>, within 2 working hours (Mon–Sat, 10 AM–10 PM). You receive a receipt for every payment after verification.</p>
+      <p>You approve the finished website on a preview link, pay the final milestone, and we launch on your domain within 4 working hours (Mon–Sat, 10 AM–10 PM) — then hand over your domain, admin/access, website files and counter QR code.</p>
+      <p><strong>Growth ordering:</strong> an online order/booking flow to your WhatsApp plus a payment link/gateway in your own account, so customer money goes directly to you. Gateway charges are extra and told to you upfront. A custom backend/database is quoted separately before we start.</p>
       <h2>Timelines</h2>
       <ul>
         <li><strong>Starter:</strong> first preview in 2–3 days, live in 5–7 days</li>
@@ -1681,14 +1793,14 @@ body[data-page="privacy"] .nav-links a.active,body[data-page="terms"] .nav-links
       <h2>Changes</h2>
       <p><strong>Two rounds of changes</strong> are included in every package before launch. Extra features outside your package are <strong>quoted clearly before we start</strong> — no surprise charges.</p>
       <h2>Domain and ownership</h2>
-      <p>Your domain (website address) is <strong>registered in your own name</strong> at actual cost, about ₹800–₹1,500 per year; the domain cost is not included in the package price. <strong>You own your domain, your content and your photos.</strong></p>
+      <p>Your domain (website address) is <strong>registered in your own name</strong> at actual cost, about ₹800–₹1,500 per year; the domain cost is not included in the package price and is renewed yearly. <strong>You own your domain, your content and your photos.</strong> On final payment and launch you receive your website files and admin/access as applicable, plus your counter QR code. Standard static hosting carries no extra studio charge; any paid third-party service is told to you upfront, with the account in your name.</p>
       <h2>Maintenance</h2>
       <p>Maintenance is <strong>₹499/month, optional</strong>, and you can cancel anytime. It covers small updates like prices, photos and offers.</p>
       <h2>Refunds</h2>
-      <p><strong>Full refund of your advance within 7 days, anytime before we share your first website preview.</strong> After the first preview, you pay the balance only after you approve the finished website.</p>
+      <p><strong>Founding-client refund: full refund of your first payment within 7 days of payment — even if your first preview has been shared — as long as the final website has not been approved for launch. Domain registration cost, once the domain is registered in your name, is not refundable.</strong> To request a refund, message us on WhatsApp or email within 7 days of your first payment; approved refunds are sent to your original UPI account within 3 working days of approval.</p>
       <h2>Samples</h2>
-      <p>The sample websites on this site are <strong>concepts built to show our quality — they are not client sites</strong>, and each one is labelled as a sample concept. We show no fake reviews. Real client websites will be shown with permission as they launch.</p>
-      <h2>Honest limits</h2>
+      <p>The sample websites on this site are <strong>concepts built to show our quality — they are not client sites</strong>, and each one is labelled as a sample concept. Real client websites will be shown only with the client's written permission as they launch.</p>
+      <h2>What we do not promise</h2>
       <p>We do not guarantee more sales or Google rankings — nobody truthfully can. Your website makes it easy for customers who find you to see your menu, prices and timings and reach you in one tap.</p>
       <h2>Contact</h2>
       <p>Horizon Web Studio · Narayan Singh<br>Email: <a href="mailto:hello@horizonmarketinsights.com">hello@horizonmarketinsights.com</a><br>WhatsApp: <a href="https://wa.me/919211226933" target="_blank" rel="noopener">9211226933</a></p>
@@ -1714,7 +1826,7 @@ body[data-page="privacy"] .nav-links a.active,body[data-page="terms"] .nav-links
         <span class="foot-hours">Hours: Mon–Sat, 10 AM–10 PM</span>
       </div>
     </div>
-    <p class="terms">Simple terms: <span id="footerTermsPay">50% advance to start, balance only at launch</span>. Two rounds of changes included in every package. Your domain is registered in your own name at actual cost. Maintenance (₹499/month) is optional. Prices above are founding prices for the first 3 clients.</p>
+    <p class="terms">Simple terms: <span id="footerTermsPay">pay in milestones as you approve each stage — never full payment upfront</span>. Two rounds of changes included in every package. Your domain is registered in your own name at actual cost. Maintenance (₹499/month) is optional. Prices above are founding prices for the first 3 clients.</p>
     <p class="foot-legal"><a href="#privacy">Privacy Policy</a><span aria-hidden="true">·</span><a href="#terms">Terms &amp; Policies</a></p>
     <p class="foot-copy">© 2027 Horizon Web Studio by Narayan Singh</p>
   </div>
@@ -1758,12 +1870,20 @@ var PAYMENT_CONFIG = {
 };
 
 var PACKAGES = {
-  starter:  { name: "Starter",  price: 5000,  advance: 2500 },
-  business: { name: "Business", price: 15000, advance: 7500 },
-  growth:   { name: "Growth",   price: 20000, advance: 10000 }
+  starter:  { name: "Starter",  price: 5000,  milestones: [
+    { label: "To start", amount: 2500 },
+    { label: "After you approve the finished website, before launch", amount: 2500 } ] },
+  business: { name: "Business", price: 15000, milestones: [
+    { label: "To start", amount: 4500 },
+    { label: "After first-preview approval", amount: 6000 },
+    { label: "After final approval, before launch", amount: 4500 } ] },
+  growth:   { name: "Growth",   price: 20000, milestones: [
+    { label: "To start", amount: 6000 },
+    { label: "After first-preview approval", amount: 8000 },
+    { label: "After final approval, before launch", amount: 6000 } ] }
 };
 
-var state = { pkg: "starter", payType: "advance", orderRef: "" };
+var state = { pkg: "starter", orderRef: "" };
 
 /* ---------- dark / light mode ----------
    Dark is the default (easy on the eyes); the top-bar toggle switches
@@ -1972,10 +2092,12 @@ window.addEventListener("hashchange", syncFromHash);
 window.addEventListener("popstate", syncFromHash);
 
 function inr(n){ return "₹" + n.toLocaleString("en-IN"); }
-function amountDue(){ var p = PACKAGES[state.pkg]; return state.payType === "full" ? p.price : p.advance; }
+function amountDue(){ return PACKAGES[state.pkg].milestones[0].amount; }
+function remainingMilestones(){ return PACKAGES[state.pkg].milestones.slice(1); }
+function remainingText(){ return remainingMilestones().map(function(m){ return inr(m.amount) + " — " + m.label.charAt(0).toLowerCase() + m.label.slice(1); }).join(" · "); }
 function upiLink(){
   var p = PACKAGES[state.pkg];
-  var note = "Horizon Web Studio " + p.name + (state.payType === "full" ? " full payment" : " advance");
+  var note = "Horizon Web Studio " + p.name + " first milestone";
   return "upi://pay?pa=" + PAYMENT_CONFIG.upiId +
     "&pn=" + encodeURIComponent(PAYMENT_CONFIG.payeeName) +
     "&am=" + amountDue() + "&cu=INR&tn=" + encodeURIComponent(note);
@@ -1985,22 +2107,12 @@ function renderCheckout(){
   var p = PACKAGES[state.pkg], due = amountDue();
   document.getElementById("sumPackage").textContent = p.name;
   document.getElementById("sumPrice").textContent = inr(p.price);
-  document.getElementById("sumDueLabel").textContent = state.payType === "full" ? "Pay now (full amount)" : "Pay now (advance)";
+  document.getElementById("sumDueLabel").textContent = "Pay now (first milestone)";
   document.getElementById("sumDue").textContent = inr(due);
-  document.getElementById("sumBalanceRow").style.display = "flex";
-  document.getElementById("sumBalance").textContent = state.payType === "full" ? inr(0) : inr(p.price - p.advance);
-  /* The "what happens next" line and the terms follow the selected
-     payment type: paying in full means nothing is due at launch. */
-  var payTermsLine = document.getElementById("payTermsLine");
-  if (payTermsLine) payTermsLine.textContent = state.payType === "full"
-    ? "Paid in full to start — nothing more to pay when your website goes live"
-    : "50% advance to start — balance only when your website goes live";
-  var footerTermsPay = document.getElementById("footerTermsPay");
-  if (footerTermsPay) footerTermsPay.textContent = state.payType === "full"
-    ? "paid in full to start, nothing due at launch"
-    : "50% advance to start, balance only at launch";
-  document.getElementById("advanceHint").textContent = inr(p.advance) + " now, " + inr(p.price - p.advance) + " at launch";
-  document.getElementById("fullHint").textContent = inr(p.price) + " now, nothing at launch";
+  document.getElementById("sumLater").innerHTML = remainingMilestones().map(function(m){
+    return '<div class="row"><span>Then: ' + m.label.charAt(0).toLowerCase() + m.label.slice(1) +
+      '</span><span>' + inr(m.amount) + '</span></div>';
+  }).join("");
   document.getElementById("payAmount").textContent = inr(due);
   document.getElementById("openUpiAmount").textContent = inr(due);
   document.getElementById("upiIdText").textContent = PAYMENT_CONFIG.upiId;
@@ -2015,8 +2127,6 @@ function renderCheckout(){
 }
 function openCheckout(pkg){
   state.pkg = PACKAGES[pkg] ? pkg : "starter";
-  state.payType = "advance";
-  document.querySelector('input[name="payType"][value="advance"]').checked = true;
   var pkgRadio = document.querySelector('input[name="pkgChoice"][value="' + state.pkg + '"]');
   if (pkgRadio) pkgRadio.checked = true;
   if (typeof hideReceipt === "function") hideReceipt();
@@ -2316,9 +2426,6 @@ document.getElementById("whoBook").addEventListener("click", function(){
   openCheckout("starter");
 });
 
-document.querySelectorAll('input[name="payType"]').forEach(function(r){
-  r.addEventListener("change", function(){ state.payType = r.value; hideReceipt(); renderCheckout(); });
-});
 document.querySelectorAll('input[name="pkgChoice"]').forEach(function(r){
   r.addEventListener("change", function(){ state.pkg = r.value; hideReceipt(); renderCheckout(); });
 });
@@ -2334,12 +2441,12 @@ document.getElementById("copyUpi").addEventListener("click", function(){
   }
 });
 
-/* validation + instant booking receipt (Route 1 payment trust).
-   UPI cannot notify this website, so the receipt honestly says
+/* validation + instant booking acknowledgement (payment trust).
+   UPI cannot notify this website, so the acknowledgement honestly says
    "Payment submitted — confirmation in progress": Narayan verifies
    the UTR against the payment received, then confirms personally
-   on WhatsApp. The receipt is generated only after a UTR is
-   entered, and the WhatsApp send lives on the receipt itself. */
+   on WhatsApp. The acknowledgement is generated only after a UTR is
+   entered, and the WhatsApp send lives on the acknowledgement itself. */
 function setValid(name, ok){
   var f = document.querySelector('[data-field="' + name + '"]');
   if (f) f.classList.toggle("invalid", !ok);
@@ -2365,25 +2472,23 @@ function makeBookingRef(now){
 }
 function receiptText(d){
   return [
-    "HORIZON WEB STUDIO — BOOKING RECEIPT",
+    "HORIZON WEB STUDIO — BOOKING ACKNOWLEDGEMENT",
     "Narayan Singh · Founder",
     "",
     "Booking reference: " + d.ref,
-    "Status: Payment submitted — confirmation in progress",
+    "Status: Booking acknowledgement — payment confirmation in progress",
     "Date & time: " + d.dateTime,
     "",
     "Client: " + d.owner,
     "Business: " + d.business,
     "Package: " + d.packageName,
     "Package total: " + inr(d.total),
-    (d.payType === "full" ? "Amount paid (full): " : "Advance paid: ") + inr(d.paid),
-    "Balance remaining: " + inr(d.balance),
+    "First milestone paid: " + inr(d.paid),
+    "Remaining milestones: " + d.remaining,
     "UPI transaction / UTR: " + d.utr,
     "",
-    "We will confirm on WhatsApp shortly after verifying your UTR.",
-    d.payType === "full"
-      ? "Paid in full — nothing more to pay when your website goes live."
-      : "Full refund of your advance within 7 days, anytime before we share your first website preview. After that, you only pay the balance when you approve the finished website.",
+    "This acknowledgement is not yet your invoice/receipt. We will verify your UTR and send your invoice/receipt and confirmation on WhatsApp/email within 2 working hours (Mon–Sat, 10 AM–10 PM).",
+    "Founding-client refund: full refund of your first payment within 7 days of payment — even if your first preview has been shared — as long as the final website has not been approved for launch. Domain registration cost, once the domain is registered in your name, is not refundable. You approve the finished website on a preview link, pay the final milestone, and we launch on your domain within 4 working hours (Mon–Sat, 10 AM–10 PM) — then hand over your domain, admin/access, website files and counter QR code.",
     "",
     "Horizon Web Studio · WhatsApp: 9211226933 · horizonmarketinsights.com"
   ].join("\n");
@@ -2408,34 +2513,33 @@ document.getElementById("receiptDownload").addEventListener("click", function(){
   var rows = [
     ["Date & time", d.dateTime], ["Client", d.owner], ["Business", d.business],
     ["Package", d.packageName], ["Package total", inr(d.total)],
-    [d.payType === "full" ? "Amount paid (full)" : "Advance paid", inr(d.paid)],
-    ["Balance remaining", inr(d.balance)], ["UPI transaction / UTR", d.utr],
-    ["Status", "Payment submitted — confirmation in progress"]
+    ["First milestone paid", inr(d.paid)],
+    ["Remaining milestones", d.remaining], ["UPI transaction / UTR", d.utr],
+    ["Status", "Booking acknowledgement — payment confirmation in progress"]
   ].map(function(r){
     return "<tr><td style='padding:10px 0;color:#8a7355;border-bottom:1px solid #e0d2ba'>" + escHtml(r[0]) +
       "</td><td style='padding:10px 0;text-align:right;font-weight:700;border-bottom:1px solid #e0d2ba'>" + escHtml(r[1]) + "</td></tr>";
   }).join("");
   var html = "<!doctype html><html lang='en'><head><meta charset='utf-8'>" +
     "<meta name='viewport' content='width=device-width,initial-scale=1'>" +
-    "<title>Booking receipt " + escHtml(d.ref) + " — Horizon Web Studio</title></head>" +
+    "<title>Booking acknowledgement " + escHtml(d.ref) + " — Horizon Web Studio</title></head>" +
     "<body style='margin:0;padding:28px 18px;background:#f6efe3;font-family:system-ui,sans-serif;color:#2a1d10'>" +
     "<main style='max-width:560px;margin:auto;background:#fdfaf3;border:1px solid #e0d2ba;border-radius:20px;padding:30px 28px'>" +
     "<p style='margin:0;font-size:20px;font-weight:800'>Horizon Web Studio</p>" +
     "<p style='margin:3px 0 0;color:#8a7355;font-size:14px;font-weight:600'>Narayan Singh · Founder</p>" +
-    "<p style='display:inline-block;margin:18px 0 0;background:#f6e3cf;color:#6e501f;font-weight:800;font-size:13px;padding:8px 13px;border-radius:999px'>Payment submitted — confirmation in progress</p>" +
-    "<h1 style='margin:16px 0 0;font-size:26px'>Your booking receipt</h1>" +
+    "<p style='display:inline-block;margin:18px 0 0;background:#f6e3cf;color:#6e501f;font-weight:800;font-size:13px;padding:8px 13px;border-radius:999px'>Booking acknowledgement — payment confirmation in progress</p>" +
+    "<h1 style='margin:16px 0 0;font-size:26px'>Your booking acknowledgement</h1>" +
     "<p style='margin:6px 0 0;font-family:monospace;font-size:20px;font-weight:700;color:#8a6527'>" + escHtml(d.ref) + "</p>" +
-    "<p style='line-height:1.6;color:#5c4a33'>Thank you — your booking is recorded. We will confirm on WhatsApp shortly after verifying your UTR against the payment received.</p>" +
+    "<p style='line-height:1.6;color:#5c4a33'>Thank you — your booking is recorded. This acknowledgement is not yet your invoice/receipt: we will verify your UTR and send your invoice/receipt and confirmation on WhatsApp/email within 2 working hours (Mon–Sat, 10 AM–10 PM).</p>" +
     "<table style='width:100%;border-collapse:collapse'>" + rows + "</table>" +
     "<p style='line-height:1.6;color:#5c4a33;font-size:14px'>" +
-    (d.payType === "full" ? "Paid in full — nothing more to pay when your website goes live."
-      : "Full refund of your advance within 7 days, anytime before we share your first website preview. After that, you only pay the balance when you approve the finished website.") +
+    "Founding-client refund: full refund of your first payment within 7 days of payment — even if your first preview has been shared — as long as the final website has not been approved for launch. Domain registration cost, once the domain is registered in your name, is not refundable. You approve the finished website on a preview link, pay the final milestone, and we launch on your domain within 4 working hours (Mon–Sat, 10 AM–10 PM) — then hand over your domain, admin/access, website files and counter QR code." +
     "<br><br>Horizon Web Studio · WhatsApp: 9211226933 · horizonmarketinsights.com</p>" +
     "</main></body></html>";
   var blob = new Blob([html], { type: "text/html" });
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "Horizon-Web-Studio-receipt-" + d.ref + ".html";
+  a.download = "Horizon-Web-Studio-acknowledgement-" + d.ref + ".html";
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
   setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
 });
@@ -2475,13 +2579,13 @@ document.getElementById("orderForm").addEventListener("submit", function(e){
   }
 
   var p = PACKAGES[state.pkg], due = amountDue();
-  var balance = state.payType === "full" ? 0 : p.price - p.advance;
+  var remaining = remainingText();
   var now = new Date();
   state.orderRef = makeBookingRef(now);
   receiptData = {
     ref: state.orderRef, owner: owner, business: business,
-    packageName: p.name, total: p.price, paid: due, balance: balance,
-    payType: state.payType, utr: utr,
+    packageName: p.name, total: p.price, paid: due, remaining: remaining,
+    utr: utr,
     dateTime: now.toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", hour12: true })
   };
   var d = receiptData;
@@ -2491,23 +2595,21 @@ document.getElementById("orderForm").addEventListener("submit", function(e){
   document.getElementById("rBusiness").textContent = d.business;
   document.getElementById("rPackage").textContent = d.packageName;
   document.getElementById("rTotal").textContent = inr(d.total);
-  document.getElementById("rPaidLabel").textContent = d.payType === "full" ? "Amount paid (full)" : "Advance paid";
+  document.getElementById("rPaidLabel").textContent = "First milestone paid";
   document.getElementById("rPaid").textContent = inr(d.paid);
-  document.getElementById("rBalance").textContent = inr(d.balance);
+  document.getElementById("rBalance").textContent = d.remaining;
   document.getElementById("rUtr").textContent = d.utr;
-  document.getElementById("rBalanceNote").textContent = d.payType === "full"
-    ? "Paid in full — nothing more to pay when your website goes live."
-    : "Full refund of your advance within 7 days, anytime before we share your first website preview. After that, you only pay the balance when you approve the finished website.";
+  document.getElementById("rBalanceNote").textContent = "Founding-client refund: full refund of your first payment within 7 days of payment — even if your first preview has been shared — as long as the final website has not been approved for launch. Domain registration cost, once the domain is registered in your name, is not refundable. You approve the finished website on a preview link, pay the final milestone, and we launch on your domain within 4 working hours (Mon–Sat, 10 AM–10 PM) — then hand over your domain, admin/access, website files and counter QR code.";
 
   var lines = [
-    "Hello Narayan, I just booked a website on Horizon Web Studio and paid by UPI. Please confirm my payment.",
+    "Hello Narayan, I just booked a website on Horizon Web Studio and paid the first milestone by UPI. Please verify my UTR and send my invoice/receipt.",
     "",
     "Booking reference: " + d.ref,
     "Name: " + owner,
     "Business: " + business,
     "Package: " + p.name + " (" + inr(p.price) + ")",
-    (state.payType === "full" ? "Paid in full: " : "Advance paid: ") + inr(due),
-    "Balance remaining: " + inr(balance),
+    "First milestone paid: " + inr(due),
+    "Remaining milestones: " + remaining,
     "UPI transaction / UTR: " + utr,
     "",
     "Phone / WhatsApp: " + phone,
